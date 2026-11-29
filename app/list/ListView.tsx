@@ -714,18 +714,18 @@ export default function ListView({ token }: { token: string }) {
   const active = activeList();
   const done = doneList();
 
-  // The strip between bucket sets. At rest the "side" strip folds the side
-  // grid open and closed. During a drag, holding the task over a strip
-  // for a second swaps which set is on screen; a fill sweeps across the
-  // strip so the hold has visible progress.
-  const sideStrip = (zone: "side" | "main") => {
+  // The tile that leads to the other bucket set. It sits in the grid like
+  // a bucket: last slot for "Side projects", first slot for "Main
+  // projects" (the back position). At rest the side tile folds the side
+  // grid open and closed. During a drag, holding the task over the tile
+  // for a second swaps sets; a fill sweeps across it as progress.
+  const switchTile = (zone: "side" | "main") => {
     const label = zone === "side" ? "Side projects" : "Main projects";
     const count = buckets.filter((b) => (zone === "side" ? b.hidden : !b.hidden)).length;
     const holding = dragging && hoverZone === zone;
-    const hint = dragging ? "hold here to switch" : null;
     return (
       <button
-        key={`strip-${zone}`}
+        key={`switch-${zone}`}
         data-drop-zone={zone}
         onClick={() => !dragging && zone === "side" && setSideOpen((o) => !o)}
         onDragOver={(e) => {
@@ -737,23 +737,26 @@ export default function ListView({ token }: { token: string }) {
           e.preventDefault();
           setHoverZone(null);
         }}
-        className={`relative mb-3 flex w-full items-center gap-2 overflow-hidden rounded-md border border-dashed px-3 py-1.5 text-left text-xs ${
+        className={`relative flex min-h-16 flex-col items-start justify-between overflow-hidden rounded-lg border border-dashed p-3 text-left transition-all duration-150 ${
           holding
-            ? "border-neutral-400 text-neutral-200"
-            : "border-neutral-800 text-neutral-500 hover:border-neutral-600 hover:text-neutral-300"
+            ? "scale-105 border-neutral-300 text-neutral-100"
+            : sideOpen && !dragging && zone === "side"
+              ? "border-neutral-500 text-neutral-300"
+              : "border-neutral-700 text-neutral-500 hover:-translate-y-px hover:border-neutral-500 hover:text-neutral-300"
         }`}
         title={zone === "side" ? (sideOpen ? "Collapse side projects" : "Show side projects") : "Back to main projects"}
       >
         <span
-          className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-700/40"
+          className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-600/40"
           style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1s linear" : "none" }}
         />
-        <span className="relative w-3 text-center">
-          {zone === "main" ? "^" : sideOpen && !dragging ? "v" : ">"}
+        <span className="relative text-sm">
+          {zone === "main" ? "↑ " : ""}
+          {label}
         </span>
-        <span className="relative">{label}</span>
-        <span className="relative text-neutral-600">{count}</span>
-        {hint && <span className="relative ml-auto text-neutral-600">{hint}</span>}
+        <span className="relative text-xs text-neutral-500">
+          {dragging ? "hold to switch" : count}
+        </span>
       </button>
     );
   };
@@ -1291,16 +1294,14 @@ export default function ListView({ token }: { token: string }) {
               dragSide). At rest, the main grid shows and the side row
               folds open on tap. */}
           {dragging && dragSide ? (
-            <>
-              {sideStrip("main")}
-              <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-                {buckets
-                  .filter((b) => b.hidden)
-                  .map((b) =>
-                    chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
-                  )}
-              </div>
-            </>
+            <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+              {switchTile("main")}
+              {buckets
+                .filter((b) => b.hidden)
+                .map((b) =>
+                  chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                )}
+            </div>
           ) : (
             <>
               <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
@@ -1311,19 +1312,15 @@ export default function ListView({ token }: { token: string }) {
                   .map((b) =>
                     chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
                   )}
+                {buckets.some((b) => b.hidden) && switchTile("side")}
               </div>
-              {buckets.some((b) => b.hidden) && (
-                <div className="mb-3">
-                  {sideStrip("side")}
-                  {sideOpen && !dragging && (
-                    <div className="mt-2 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
-                      {buckets
-                        .filter((b) => b.hidden)
-                        .map((b) =>
-                          chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
-                        )}
-                    </div>
-                  )}
+              {sideOpen && !dragging && buckets.some((b) => b.hidden) && (
+                <div className="mb-3 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
+                  {buckets
+                    .filter((b) => b.hidden)
+                    .map((b) =>
+                      chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                    )}
                 </div>
               )}
             </>
