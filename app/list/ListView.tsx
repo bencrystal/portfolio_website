@@ -134,6 +134,21 @@ export default function ListView({ token }: { token: string }) {
   // can still be a drop target without permanently taking up the screen.
   const [sideOpen, setSideOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
+  // While dragging, the grid shows ONE set of buckets at a time so it
+  // stays short: main buckets with a "Side projects" strip beneath, or the
+  // side buckets with a "Main projects" strip above. Holding the dragged
+  // task over a strip for a second swaps sets.
+  const [dragSide, setDragSide] = useState(false);
+  const [hoverZone, setHoverZone] = useState<"side" | "main" | null>(null);
+  useEffect(() => {
+    if (!dragging || !hoverZone) return;
+    const zone = hoverZone;
+    const t = setTimeout(() => {
+      setDragSide(zone === "side");
+      setHoverZone(null);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [dragging, hoverZone]);
   // iOS Safari never fires HTML5 drag events, so touch dragging runs on
   // pointer events instead: the drag handle captures the pointer and
   // elementFromPoint hit-tests chips and rows under the finger.
@@ -145,22 +160,31 @@ export default function ListView({ token }: { token: string }) {
   // capture), slide them from where they were instead of snapping.
   useLayoutEffect(() => {
     const tops = new Map<string, number>();
+    // Where each row currently sits in the slide animation, if one is in
+    // flight. Measured positions include this transform, so it has to be
+    // removed to get the layout position, and carried over so a re-render
+    // mid-slide (touch moves re-render every frame) continues the slide
+    // instead of snapping back to the start and replaying it.
+    const inFlight = new Map<string, number>();
     rowRefs.current.forEach((el, id) => {
       if (!el.isConnected) {
         rowRefs.current.delete(id);
         return;
       }
+      const t = getComputedStyle(el).transform;
+      const ty = t && t !== "none" ? new DOMMatrixReadOnly(t).m42 : 0;
+      inFlight.set(id, ty);
       // Document-relative, not viewport-relative: scrolling between
       // renders must not look like every row moved (it made the whole
       // list lurch vertically on the next interaction).
-      tops.set(id, el.getBoundingClientRect().top + window.scrollY);
+      tops.set(id, el.getBoundingClientRect().top + window.scrollY - ty);
     });
     tops.forEach((top, id) => {
       const prev = prevTops.current.get(id);
       const el = rowRefs.current.get(id);
       if (!el || prev === undefined || Math.abs(prev - top) < 1) return;
       el.style.transition = "none";
-      el.style.transform = `translateY(${prev - top}px)`;
+      el.style.transform = `translateY(${prev - top + (inFlight.get(id) ?? 0)}px)`;
       requestAnimationFrame(() => {
         el.style.transition = "transform 0.3s ease";
         el.style.transform = "";
@@ -459,8 +483,12 @@ export default function ListView({ token }: { token: string }) {
     const el = document.elementFromPoint(x, y);
     const chipId = el?.closest<HTMLElement>("[data-chip-id]")?.dataset.chipId ?? null;
     const rowId = el?.closest<HTMLElement>("[data-row-id]")?.dataset.rowId ?? null;
+    const zone = (el?.closest<HTMLElement>("[data-drop-zone]")?.dataset.dropZone ?? null) as
+      | "side"
+      | "main"
+      | null;
     // The All chip is not a drop target (dropping there changes nothing).
-    return { chipId: chipId === ALL ? null : chipId, rowId };
+    return { chipId: chipId === ALL ? null : chipId, rowId, zone };
   }
 
   function touchDragStart(e: React.PointerEvent, todo: Todo) {
@@ -468,15 +496,17 @@ export default function ListView({ token }: { token: string }) {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragId.current = todo.id;
     setDragging(true);
+    setDragSide(sideOpen);
     setTouchGhost({ text: todo.text, x: e.clientX, y: e.clientY });
   }
 
   function touchDragMove(e: React.PointerEvent) {
     if (!dragId.current || !touchGhost) return;
     setTouchGhost((g) => (g ? { ...g, x: e.clientX, y: e.clientY } : g));
-    const { chipId, rowId } = dropTargetAt(e.clientX, e.clientY);
+    const { chipId, rowId, zone } = dropTargetAt(e.clientX, e.clientY);
     setDragOverChip(chipId);
     setDragOverRow(chipId ? null : rowId !== dragId.current ? rowId : null);
+    setHoverZone(zone);
   }
 
   function touchDragEnd(e: React.PointerEvent) {
@@ -484,6 +514,8 @@ export default function ListView({ token }: { token: string }) {
     if (!id || !touchGhost) return;
     dragId.current = null;
     setDragging(false);
+    setDragSide(false);
+    setHoverZone(null);
     setTouchGhost(null);
     setDragOverChip(null);
     setDragOverRow(null);
@@ -665,6 +697,50 @@ export default function ListView({ token }: { token: string }) {
   const active = activeList();
   const done = doneList();
 
+  // The strip between bucket sets. At rest the "side" strip folds the side
+  // grid open and closed. During a drag, holding the task over a strip
+  // for a second swaps which set is on screen; a fill sweeps across the
+  // strip so the hold has visible progress.
+  const sideStrip = (zone: "side" | "main") => {
+    const label = zone === "side" ? "Side projects" : "Main projects";
+    const count = buckets.filter((b) => (zone === "side" ? b.hidden : !b.hidden)).length;
+    const holding = dragging && hoverZone === zone;
+    const hint = dragging ? "hold here to switch" : null;
+    return (
+      <button
+        key={`strip-${zone}`}
+        data-drop-zone={zone}
+        onClick={() => !dragging && zone === "side" && setSideOpen((o) => !o)}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setHoverZone(zone);
+        }}
+        onDragLeave={() => setHoverZone((z) => (z === zone ? null : z))}
+        onDrop={(e) => {
+          e.preventDefault();
+          setHoverZone(null);
+        }}
+        className={`relative mb-3 flex w-full items-center gap-2 overflow-hidden rounded-md border border-dashed px-3 py-1.5 text-left text-xs ${
+          holding
+            ? "border-neutral-400 text-neutral-200"
+            : "border-neutral-800 text-neutral-500 hover:border-neutral-600 hover:text-neutral-300"
+        }`}
+        title={zone === "side" ? (sideOpen ? "Collapse side projects" : "Show side projects") : "Back to main projects"}
+      >
+        <span
+          className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-700/40"
+          style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1s linear" : "none" }}
+        />
+        <span className="relative w-3 text-center">
+          {zone === "main" ? "^" : sideOpen && !dragging ? "v" : ">"}
+        </span>
+        <span className="relative">{label}</span>
+        <span className="relative text-neutral-600">{count}</span>
+        {hint && <span className="relative ml-auto text-neutral-600">{hint}</span>}
+      </button>
+    );
+  };
+
   // The All tile is not a drop target: dropping there would not change
   // which bucket an item belongs to. Bucket tiles highlight in their own
   // color when selected or when a dragged task hovers over them.
@@ -758,10 +834,13 @@ export default function ListView({ token }: { token: string }) {
         onDragStart={() => {
           dragId.current = todo.id;
           setDragging(true);
+          setDragSide(sideOpen);
         }}
         onDragEnd={() => {
           dragId.current = null;
           setDragging(false);
+          setDragSide(false);
+          setHoverZone(null);
           setDragOverRow(null);
         }}
         className={`group relative flex items-center gap-3 border-b border-neutral-800 py-3 transition-colors duration-1000 ${
@@ -1167,41 +1246,46 @@ export default function ListView({ token }: { token: string }) {
         </section>
       ) : (
         <>
-          <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-            {chip(ALL, "All", todos.filter((t) => !t.done && !isQuiet(t.bucket_id)).length)}
-            {chip(UNSORTED, "Unsorted", todos.filter((t) => !t.done && t.bucket_id === null).length)}
-            {buckets
-              .filter((b) => !b.hidden)
-              .map((b) =>
-                chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
-              )}
-          </div>
-          {buckets.some((b) => b.hidden) && (
-            <div className="mb-3">
-              <button
-                onClick={() => setSideOpen((o) => !o)}
-                className="flex w-full items-center gap-2 rounded-md border border-dashed border-neutral-800 px-3 py-1.5 text-left text-xs text-neutral-500 hover:border-neutral-600 hover:text-neutral-300"
-                title={sideOpen ? "Collapse side projects" : "Show side projects"}
-              >
-                <span className="w-3 text-center">{sideOpen || dragging ? "v" : ">"}</span>
-                <span>Side projects</span>
-                <span className="text-neutral-600">
-                  {buckets.filter((b) => b.hidden).length}
-                </span>
-                {dragging && !sideOpen && (
-                  <span className="ml-auto text-neutral-600">drop into a side project below</span>
-                )}
-              </button>
-              {(sideOpen || dragging) && (
-                <div className="mt-2 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
-                  {buckets
-                    .filter((b) => b.hidden)
-                    .map((b) =>
-                      chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
-                    )}
+          {/* While dragging, only one set of buckets is on screen (see
+              dragSide). At rest, the main grid shows and the side row
+              folds open on tap. */}
+          {dragging && dragSide ? (
+            <>
+              {sideStrip("main")}
+              <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+                {buckets
+                  .filter((b) => b.hidden)
+                  .map((b) =>
+                    chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                  )}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+                {chip(ALL, "All", todos.filter((t) => !t.done && !isQuiet(t.bucket_id)).length)}
+                {chip(UNSORTED, "Unsorted", todos.filter((t) => !t.done && t.bucket_id === null).length)}
+                {buckets
+                  .filter((b) => !b.hidden)
+                  .map((b) =>
+                    chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                  )}
+              </div>
+              {buckets.some((b) => b.hidden) && (
+                <div className="mb-3">
+                  {sideStrip("side")}
+                  {sideOpen && !dragging && (
+                    <div className="mt-2 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
+                      {buckets
+                        .filter((b) => b.hidden)
+                        .map((b) =>
+                          chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                        )}
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
+            </>
           )}
 
           <div className="mb-3 flex gap-2">
