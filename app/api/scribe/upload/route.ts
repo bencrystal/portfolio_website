@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb } from "@/lib/scribe-db";
 import { routeCapture } from "@/lib/scribe-routing";
-import { maybeCreateCalendarEvent } from "@/lib/scribe-calendar";
+import { maybeCreateCalendarEvent, scheduleFallback } from "@/lib/scribe-calendar";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -56,6 +56,8 @@ export async function POST(req: NextRequest) {
   // the transcript files the todo automatically (see lib/scribe-routing).
   const { data: routable } = await scribeDb.from("buckets").select("id, name, aliases");
   const routed = routeCapture(transcript, routable ?? []);
+  // Still unsorted but carrying a clock time: file it as an event.
+  routed.bucketId = scheduleFallback(routed.text, routed.bucketId, routable ?? []);
 
   // Calendar bucket: quickAdd parses the text's natural-language date and
   // the todo keeps a link to the created event.

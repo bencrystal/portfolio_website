@@ -78,6 +78,31 @@ export function calendarBucketId(buckets: NamedBucket[]): string | null {
   return buckets.find((b) => b.name.trim().toLowerCase() === wanted)?.id ?? null;
 }
 
+// A clock time is the signal that a capture is an appointment rather than
+// a task: "tomorrow at 1 pm eat lunch", "dentist 9:30", "call at noon".
+// A bare day ("dentist on tuesday") stays a todo; quickAdd would turn it
+// into an all-day event, which is rarely what a spoken reminder means.
+const CLOCK_TIME =
+  /\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(?:a\.?m\.?|p\.?m\.?)(?![a-z0-9])|\b(?:[01]?\d|2[0-3]):[0-5]\d\b|\b(?:noon|midnight)\b/i;
+
+export function looksScheduled(text: string): boolean {
+  return CLOCK_TIME.test(text);
+}
+
+// Unsorted captures that carry a clock time fall through to the calendar
+// bucket, so a reminder with a time becomes an event without needing the
+// "calendar" trigger word. Explicit keyword routes always win: a capture
+// that already matched a bucket is left alone.
+export function scheduleFallback(
+  text: string,
+  bucketId: string | null,
+  buckets: NamedBucket[],
+): string | null {
+  if (bucketId) return bucketId;
+  if (!looksScheduled(text)) return null;
+  return calendarBucketId(buckets);
+}
+
 let cachedToken: { token: string; expiresAt: number } | null = null;
 
 async function accessToken(): Promise<string> {

@@ -19,10 +19,13 @@ type Bucket = {
   id: string;
   name: string;
   position: number;
+  // Side buckets (column is still `hidden`) are parked projects: their
+  // tile moves into the collapsed "Side projects" row under the main grid
+  // and the watch skips them. Their tasks are otherwise unaffected.
   hidden?: boolean;
-  // Quiet buckets keep their tile but their tasks never appear in the
-  // All view (list, count, or search): lyrics and other personal notes
-  // stay off the front page.
+  // Private buckets (column is still `quiet`) keep their tile but their
+  // tasks never appear in the All view (list, count, or search) and stay
+  // out of anything AI drafts from the pool: lyrics and personal notes.
   quiet?: boolean;
   color?: string | null;
   // Comma-separated routing keywords; null/empty means the bucket name
@@ -126,6 +129,11 @@ export default function ListView({ token }: { token: string }) {
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const undoClearTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [dragOverRow, setDragOverRow] = useState<string | null>(null);
+  // Side projects sit in a collapsed row under the main grid. The row
+  // opens on tap, and also for the duration of any drag so a side bucket
+  // can still be a drop target without permanently taking up the screen.
+  const [sideOpen, setSideOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
   // iOS Safari never fires HTML5 drag events, so touch dragging runs on
   // pointer events instead: the drag handle captures the pointer and
   // elementFromPoint hit-tests chips and rows under the finger.
@@ -276,9 +284,10 @@ export default function ListView({ token }: { token: string }) {
     };
   }, [refresh, flushQueue]);
 
-  // If the selected bucket disappears or gets hidden, fall back to All.
+  // If the selected bucket is deleted, fall back to All. Moving a bucket
+  // to Side keeps it selectable, so that alone does not reset the view.
   useEffect(() => {
-    if (view !== ALL && view !== UNSORTED && !buckets.some((b) => b.id === view && !b.hidden)) {
+    if (view !== ALL && view !== UNSORTED && !buckets.some((b) => b.id === view)) {
       setView(ALL);
     }
   }, [buckets, view]);
@@ -458,6 +467,7 @@ export default function ListView({ token }: { token: string }) {
     if (e.pointerType !== "touch") return; // mouse keeps the HTML5 path
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragId.current = todo.id;
+    setDragging(true);
     setTouchGhost({ text: todo.text, x: e.clientX, y: e.clientY });
   }
 
@@ -473,6 +483,7 @@ export default function ListView({ token }: { token: string }) {
     const id = dragId.current;
     if (!id || !touchGhost) return;
     dragId.current = null;
+    setDragging(false);
     setTouchGhost(null);
     setDragOverChip(null);
     setDragOverRow(null);
@@ -744,9 +755,13 @@ export default function ListView({ token }: { token: string }) {
       />
       <div
         draggable
-        onDragStart={() => (dragId.current = todo.id)}
+        onDragStart={() => {
+          dragId.current = todo.id;
+          setDragging(true);
+        }}
         onDragEnd={() => {
           dragId.current = null;
+          setDragging(false);
           setDragOverRow(null);
         }}
         className={`group relative flex items-center gap-3 border-b border-neutral-800 py-3 transition-colors duration-1000 ${
@@ -1004,21 +1019,29 @@ export default function ListView({ token }: { token: string }) {
               />
               <button
                 onClick={() => setBucketQuiet(b.id, !b.quiet)}
-                title={b.quiet ? "Tasks stay out of the All view; tap to include them" : "Tasks appear in the All view; tap to keep them out"}
+                title={
+                  b.quiet
+                    ? "Private: tasks stay out of the All view, search, and AI planning. Tap to make them searchable."
+                    : "Searchable: tasks appear in the All view, search, and AI planning. Tap to make them private."
+                }
                 className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
-                  b.quiet ? "border-neutral-800 text-neutral-600 hover:text-neutral-400" : "border-neutral-600 text-neutral-300"
+                  b.quiet ? "border-purple-900 text-purple-400 hover:text-purple-300" : "border-neutral-600 text-neutral-300"
                 }`}
               >
-                {b.quiet ? "Quiet" : "In All"}
+                {b.quiet ? "Private" : "Searchable"}
               </button>
               <button
                 onClick={() => setBucketHidden(b.id, !b.hidden)}
-                title={b.hidden ? "Bucket is off the grid; tap to bring it back" : "Bucket shows on the grid; tap to tuck it away"}
+                title={
+                  b.hidden
+                    ? "Side project: tile lives in the collapsed Side projects row. Tap to move it back to the main grid."
+                    : "Main project: tile shows on the main grid. Tap to park it under Side projects."
+                }
                 className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
-                  b.hidden ? "border-neutral-800 text-neutral-600 hover:text-neutral-400" : "border-neutral-600 text-neutral-300"
+                  b.hidden ? "border-neutral-800 text-neutral-500 hover:text-neutral-300" : "border-neutral-600 text-neutral-300"
                 }`}
               >
-                {b.hidden ? "Hidden" : "Visible"}
+                {b.hidden ? "Side" : "Main"}
               </button>
               <button
                 onClick={() => setBucketMenuId((x) => (x === b.id ? null : b.id))}
@@ -1153,6 +1176,33 @@ export default function ListView({ token }: { token: string }) {
                 chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
               )}
           </div>
+          {buckets.some((b) => b.hidden) && (
+            <div className="mb-3">
+              <button
+                onClick={() => setSideOpen((o) => !o)}
+                className="flex w-full items-center gap-2 rounded-md border border-dashed border-neutral-800 px-3 py-1.5 text-left text-xs text-neutral-500 hover:border-neutral-600 hover:text-neutral-300"
+                title={sideOpen ? "Collapse side projects" : "Show side projects"}
+              >
+                <span className="w-3 text-center">{sideOpen || dragging ? "v" : ">"}</span>
+                <span>Side projects</span>
+                <span className="text-neutral-600">
+                  {buckets.filter((b) => b.hidden).length}
+                </span>
+                {dragging && !sideOpen && (
+                  <span className="ml-auto text-neutral-600">drop into a side project below</span>
+                )}
+              </button>
+              {(sideOpen || dragging) && (
+                <div className="mt-2 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
+                  {buckets
+                    .filter((b) => b.hidden)
+                    .map((b) =>
+                      chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
+                    )}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="mb-3 flex gap-2">
             <input
@@ -1204,6 +1254,17 @@ export default function ListView({ token }: { token: string }) {
                           {b.name}
                         </option>
                       ))}
+                    {buckets.some((b) => b.hidden) && (
+                      <optgroup label="Side projects">
+                        {buckets
+                          .filter((b) => b.hidden)
+                          .map((b) => (
+                            <option key={b.id} value={b.id}>
+                              {b.name}
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
                   </select>
                   <button
                     onClick={() => dismissRepo(r.repo)}

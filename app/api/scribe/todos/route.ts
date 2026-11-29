@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
 import { routeCapture } from "@/lib/scribe-routing";
-import { maybeCreateCalendarEvent } from "@/lib/scribe-calendar";
+import { maybeCreateCalendarEvent, scheduleFallback } from "@/lib/scribe-calendar";
 
 function unauthorized() {
   return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -61,6 +61,8 @@ export async function POST(req: NextRequest) {
   const { data: routable } = await scribeDb.from("buckets").select("id, name, aliases");
   if (!finalBucket) {
     ({ text: finalText, bucketId: finalBucket } = routeCapture(finalText, routable ?? []));
+    // Still unsorted but carrying a clock time: file it as an event.
+    finalBucket = scheduleFallback(finalText, finalBucket, routable ?? []);
   }
   // Anything landing in the calendar bucket (routed or added there
   // directly) also becomes a Google Calendar event the todo links to.
