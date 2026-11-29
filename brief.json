@@ -1,34 +1,33 @@
 {
-  "date": "2026-11-28", "written_at": "2026-11-28T12:40:00Z",
-  "headline": "Seven uploads, no failures, and Pokémon-or-X explorers are still beating base Shorts.",
+  "date": "2026-11-29",
+  "written_at": "2026-11-29T12:45:00Z",
+  "headline": "Six uploads, no failures, subscribers up five, no explorer verdicts yet.",
   "metrics": [
-    {"label": "Subscribers", "value": "83", "delta": "+3"},
-    {"label": "Views · Nov 24", "value": "4,185"},
-    {"label": "Uploads · last 24 h", "value": "7"},
+    {"label": "Subscribers", "value": "88", "delta": "+5"},
+    {"label": "Views · Nov 25", "value": "5,099"},
+    {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "187,485", "delta": "+7,493"},
-    {"label": "ElevenLabs credits used", "value": "4,773 / 31,496"}
+    {"label": "Instagram views", "value": "192,482", "delta": "+4,997"},
+    {"label": "ElevenLabs credits used", "value": "4,878 / 31,496"}
   ],
   "happened": [
-    "Two Shorts and five rapid-fires went out.",
-    "Shorts Ep. 103 and Ep. 104 were Psychic and Water types.",
-    "The first Which Pokémon is it? explorer rapid-fire went live.",
-    "No explorer concept has been judged yet."
+    "Shorts Ep. 105 and Ep. 106 were Grass type and Generation 4.",
+    "Four rapid-fires went out, including slowed cries, shadows and medicine.",
+    "Which Pokémon is it? had a rapid-fire slot again.",
+    "Last night's judging promoted and dropped no explorer concept."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Hint count", "a": "two 71.7 (13)", "b": "one 65.5 (6)", "status": "early"},
-    {"name": "Order", "a": "cry 68.4 (6)", "b": "dex 67.4 (6)", "status": "early"},
-    {"name": "Rapid ending", "a": "spoken 65.4 (24)", "b": "loop 62.6 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "coral 66.7 (9)", "b": "liam 65.3 (13)", "status": "early"}
+    {"name": "Hint count", "a": "two 70.3 (15)", "b": "one 65.9 (6)", "status": "early"},
+    {"name": "Order", "a": "cry 68.2 (7)", "b": "dex 65.8 (7)", "status": "early"},
+    {"name": "Rapid ending", "a": "spoken 65.5 (24)", "b": "loop 62.7 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "coral 66.9 (9)", "b": "liam 65.2 (13)", "status": "early"}
   ],
+  "ideas": [],
   "watch": [
-    "Viewers on the medicine rapid-fire call the AI voice bad.",
-    "Explorer Shorts for cheese and tech company are above the base median."
+    "Medicine rapid-fire comments still call the AI voice bad.",
+    "Shorts Ep. 103 got almost no views.",
+    "IKEA, dinosaur and tech explorers beat the base Shorts median."
   ],
-  "changes": [
-    "Which Pokémon is it? joined the explore lane.",
-    "The corpus study now filters by channel size.",
-    "The roadmap now lists general formats after the first explorer verdicts."
-  ]
+  "changes": []
 }
