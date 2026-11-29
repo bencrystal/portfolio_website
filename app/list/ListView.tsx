@@ -1047,12 +1047,25 @@ export default function ListView({ token }: { token: string }) {
         className="mb-1.5 rounded-md border border-neutral-800 bg-neutral-900/60 px-3 py-1.5 text-sm"
         style={{ borderLeft: `3px solid ${c}` }}
       >
-        <button onClick={() => toggleRepo(r.repo)} className="flex w-full items-center gap-2 text-left">
-          <span className="inline-block w-3 text-neutral-500">{open ? "\u25be" : "\u25b8"}</span>
-          <span className="truncate font-medium text-neutral-300">{r.repo}</span>
-          {r.dirty && <span className="shrink-0 rounded bg-amber-950/60 px-1.5 py-0.5 text-[11px] text-amber-500">{r.dirty}</span>}
-          <span className="ml-auto shrink-0 text-xs text-neutral-600">{fmtDate(r.updated_at)}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => toggleRepo(r.repo)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+            <span className="inline-block w-3 text-neutral-500">{open ? "\u25be" : "\u25b8"}</span>
+            <span className="truncate font-medium text-neutral-300">{r.repo}</span>
+            {r.dirty && <span className="shrink-0 rounded bg-amber-950/60 px-1.5 py-0.5 text-[11px] text-amber-500">{r.dirty}</span>}
+          </button>
+          {/* Repos parked in the side projects bucket can be split out
+              into a side bucket of their own. */}
+          {sideBucket && r.bucket_id === sideBucket.id && (
+            <button
+              onClick={() => bucketFromRepo(r.repo)}
+              className="shrink-0 rounded border border-neutral-700 px-1.5 py-0.5 text-[11px] text-neutral-400 hover:border-neutral-500 hover:text-neutral-200"
+              title={`Make a side bucket named "${r.repo}" and move this repo into it`}
+            >
+              + bucket
+            </button>
+          )}
+          <span className="shrink-0 text-xs text-neutral-600">{fmtDate(r.updated_at)}</span>
+        </div>
         {open && (
           <div className="mt-1 space-y-1 pl-5 text-xs text-neutral-400">
             {r.summary &&
