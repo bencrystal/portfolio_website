@@ -134,6 +134,12 @@ export default function ListView({ token }: { token: string }) {
   // can still be a drop target without permanently taking up the screen.
   const [sideOpen, setSideOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
+  // The bucket named "side projects" doubles as the gateway tile: it files
+  // tasks like any bucket, and selecting it (or holding a drag over it)
+  // reveals the Side set. Without such a bucket a plain switch tile stands
+  // in and sideOpen tracks its fold state instead.
+  const sideBucket = buckets.find((b) => b.name.trim().toLowerCase() === "side projects") ?? null;
+  const sideShown = sideBucket ? view === sideBucket.id : sideOpen;
   // While dragging, the grid shows ONE set of buckets at a time so it
   // stays short: main buckets with a "Side projects" strip beneath, or the
   // side buckets with a "Main projects" strip above. Holding the dragged
@@ -496,7 +502,7 @@ export default function ListView({ token }: { token: string }) {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     dragId.current = todo.id;
     setDragging(true);
-    setDragSide(sideOpen);
+    setDragSide(sideShown);
     setTouchGhost({ text: todo.text, x: e.clientX, y: e.clientY });
   }
 
@@ -720,42 +726,84 @@ export default function ListView({ token }: { token: string }) {
   // grid open and closed. During a drag, holding the task over the tile
   // for a second swaps sets; a fill sweeps across it as progress.
   const switchTile = (zone: "side" | "main") => {
-    const label = zone === "side" ? "Side projects" : "Main projects";
-    const count = buckets.filter((b) => (zone === "side" ? b.hidden : !b.hidden)).length;
+    // The side tile is the real "side projects" bucket when one exists:
+    // same color dot, count, selection, and drop filing as any chip.
+    const bucket = zone === "side" ? sideBucket : null;
+    const c = bucket ? colorOf(bucket.id) : null;
+    const label = bucket ? bucket.name : zone === "side" ? "Side projects" : "Main projects";
+    const count = bucket
+      ? todos.filter((t) => !t.done && t.bucket_id === bucket.id).length
+      : buckets.filter((b) => (zone === "side" ? b.hidden : !b.hidden)).length;
     const holding = dragging && hoverZone === zone;
+    const over = !!bucket && dragOverChip === bucket.id;
+    const selected = !!bucket && view === bucket.id;
+    const open = zone === "side" && !dragging && sideShown;
     return (
       <button
         key={`switch-${zone}`}
+        data-chip-id={bucket?.id}
         data-drop-zone={zone}
-        onClick={() => !dragging && zone === "side" && setSideOpen((o) => !o)}
+        onClick={() => {
+          if (dragging) return;
+          if (bucket) setView(bucket.id);
+          else if (zone === "side") setSideOpen((o) => !o);
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setHoverZone(zone);
+          if (bucket) setDragOverChip(bucket.id);
         }}
-        onDragLeave={() => setHoverZone((z) => (z === zone ? null : z))}
+        onDragLeave={() => {
+          setHoverZone((z) => (z === zone ? null : z));
+          if (bucket) setDragOverChip((x) => (x === bucket.id ? null : x));
+        }}
         onDrop={(e) => {
           e.preventDefault();
           setHoverZone(null);
+          setDragOverChip(null);
+          if (bucket && dragId.current) moveToBucket(dragId.current, bucket.id);
         }}
         className={`relative flex min-h-16 flex-col items-start justify-between overflow-hidden rounded-lg border border-dashed p-3 text-left transition-all duration-150 ${
-          holding
-            ? "scale-105 border-neutral-300 text-neutral-100"
-            : sideOpen && !dragging && zone === "side"
-              ? "border-neutral-500 text-neutral-300"
-              : "border-neutral-700 text-neutral-500 hover:-translate-y-px hover:border-neutral-500 hover:text-neutral-300"
+          holding || over ? "scale-105" : "hover:-translate-y-px"
+        } ${
+          c
+            ? "text-neutral-200 hover:brightness-125"
+            : holding
+              ? "border-neutral-300 text-neutral-100"
+              : open
+                ? "border-neutral-500 text-neutral-300"
+                : "border-neutral-700 text-neutral-500 hover:border-neutral-500 hover:text-neutral-300"
         }`}
-        title={zone === "side" ? (sideOpen ? "Collapse side projects" : "Show side projects") : "Back to main projects"}
+        style={
+          c
+            ? holding || over
+              ? { borderColor: c, backgroundColor: `${c}59` }
+              : selected
+                ? { borderColor: c, backgroundColor: `${c}2e` }
+                : { borderColor: "#525252", backgroundColor: "#171717" }
+            : undefined
+        }
+        title={
+          zone === "main"
+            ? "Back to main projects"
+            : bucket
+              ? `${bucket.name}: tap to open, hold a dragged task here to show the side buckets`
+              : sideShown
+                ? "Collapse side projects"
+                : "Show side projects"
+        }
       >
         <span
-          className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-600/40"
+          className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-400/30"
           style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1s linear" : "none" }}
         />
-        <span className="relative text-sm">
+        <span className="relative flex items-center gap-1.5 text-sm font-medium leading-tight">
+          {c && <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
           {zone === "main" ? "↑ " : ""}
           {label}
         </span>
-        <span className="relative text-xs text-neutral-500">
-          {dragging ? "hold to switch" : count}
+        <span className="relative text-xs opacity-60">
+          {dragging ? "hold to switch" : count > 0 ? count : " "}
         </span>
       </button>
     );
@@ -854,7 +902,7 @@ export default function ListView({ token }: { token: string }) {
         onDragStart={() => {
           dragId.current = todo.id;
           setDragging(true);
-          setDragSide(sideOpen);
+          setDragSide(sideShown);
         }}
         onDragEnd={() => {
           dragId.current = null;
@@ -1297,7 +1345,7 @@ export default function ListView({ token }: { token: string }) {
             <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
               {switchTile("main")}
               {buckets
-                .filter((b) => b.hidden)
+                .filter((b) => b.hidden && b.id !== sideBucket?.id)
                 .map((b) =>
                   chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
                 )}
@@ -1308,16 +1356,18 @@ export default function ListView({ token }: { token: string }) {
                 {chip(ALL, "All", todos.filter((t) => !t.done && !isQuiet(t.bucket_id)).length)}
                 {chip(UNSORTED, "Unsorted", todos.filter((t) => !t.done && t.bucket_id === null).length)}
                 {buckets
-                  .filter((b) => !b.hidden)
+                  .filter((b) => !b.hidden && b.id !== sideBucket?.id)
                   .map((b) =>
                     chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
                   )}
-                {buckets.some((b) => b.hidden) && switchTile("side")}
+                {/* The gateway tile is always in the main set, even if the
+                    bucket itself was flipped to Side. */}
+                {(sideBucket || buckets.some((b) => b.hidden)) && switchTile("side")}
               </div>
-              {sideOpen && !dragging && buckets.some((b) => b.hidden) && (
+              {sideShown && !dragging && buckets.some((b) => b.hidden && b.id !== sideBucket?.id) && (
                 <div className="mb-3 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
                   {buckets
-                    .filter((b) => b.hidden)
+                    .filter((b) => b.hidden && b.id !== sideBucket?.id)
                     .map((b) =>
                       chip(b.id, b.name, todos.filter((t) => !t.done && t.bucket_id === b.id).length)
                     )}
