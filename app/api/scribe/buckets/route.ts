@@ -78,14 +78,21 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   if (!validListToken(req.nextUrl.searchParams.get("token"))) return unauthorized();
-  const { name } = await req.json();
+  // POST { name, hidden? } -> { bucket }. hidden: true creates it straight
+  // into the Side set (used when a repo is turned into a bucket).
+  const { name, hidden } = await req.json();
   if (!name?.trim()) return NextResponse.json({ error: "missing name" }, { status: 400 });
   // Hidden buckets still count as occupied hues: they keep their items
   // and can be shown again at any time.
   const { data: existing } = await scribeDb.from("buckets").select("id, color");
   const { data, error } = await scribeDb
     .from("buckets")
-    .insert({ name: name.trim(), position: Date.now() / 1000, color: nextColor(existing ?? []) })
+    .insert({
+      name: name.trim(),
+      position: Date.now() / 1000,
+      color: nextColor(existing ?? []),
+      hidden: hidden === true,
+    })
     .select()
     .single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

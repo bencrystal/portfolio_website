@@ -46,6 +46,8 @@ type RepoNote = {
 
 const ALL = "all";
 const UNSORTED = "unsorted";
+// Sentinel value in the repo picker that creates a bucket named after the repo.
+const NEW_BUCKET = "__new_bucket__";
 
 // Mutations that fail because the network is down get queued here and
 // replayed in order once the connection returns.
@@ -707,6 +709,20 @@ export default function ListView({ token }: { token: string }) {
     await call("repos", "PATCH", { repo, bucket_id });
   }
 
+  // Shortcut for the picker: a repo becomes its own bucket, named after
+  // it and filed as Side so it does not crowd the main grid, then the
+  // repo's recaps are assigned to it.
+  async function bucketFromRepo(repo: string) {
+    const res = await call("buckets", "POST", { name: repo, hidden: true });
+    if (!res.ok) return;
+    const data = (await res.json()) as { bucket?: Bucket };
+    const bucket = data.bucket;
+    if (!bucket) return;
+    setBuckets((bs) => [...bs, bucket]);
+    await assignRepo(repo, bucket.id);
+    refresh();
+  }
+
   // Drop a recap entirely (archived or irrelevant repo). It reappears as
   // unassigned if the scanner sees new activity there.
   async function dismissRepo(repo: string) {
@@ -1365,7 +1381,7 @@ export default function ListView({ token }: { token: string }) {
                 {(sideBucket || buckets.some((b) => b.hidden)) && switchTile("side")}
               </div>
               {sideShown && !dragging && buckets.some((b) => b.hidden && b.id !== sideBucket?.id) && (
-                <div className="mb-3 grid grid-cols-3 gap-2 opacity-80 sm:grid-cols-4 md:grid-cols-5">
+                <div className="mb-3 grid grid-cols-3 gap-2 border-t border-neutral-800 pt-3 opacity-80 sm:grid-cols-4 md:grid-cols-5">
                   {buckets
                     .filter((b) => b.hidden && b.id !== sideBucket?.id)
                     .map((b) =>
@@ -1412,13 +1428,17 @@ export default function ListView({ token }: { token: string }) {
                   {r.dirty && <span className="shrink-0 text-[11px] text-amber-600">{r.dirty}</span>}
                   <select
                     defaultValue=""
-                    onChange={(e) => e.target.value && assignRepo(r.repo, e.target.value)}
+                    onChange={(e) => {
+                      if (e.target.value === NEW_BUCKET) bucketFromRepo(r.repo);
+                      else if (e.target.value) assignRepo(r.repo, e.target.value);
+                    }}
                     className="ml-auto shrink-0 rounded border border-neutral-700 bg-neutral-900 px-1.5 py-0.5 text-xs text-neutral-400"
                     title="File this repo's recaps into a bucket"
                   >
                     <option value="" disabled>
                       Pick bucket
                     </option>
+                    <option value={NEW_BUCKET}>+ New side bucket &quot;{r.repo}&quot;</option>
                     {buckets
                       .filter((b) => !b.hidden)
                       .map((b) => (
