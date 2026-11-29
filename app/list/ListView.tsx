@@ -593,6 +593,23 @@ export default function ListView({ token }: { token: string }) {
 
   // Drag a settings row onto another to reorder the bucket grid.
   // Fractional positions mean no other rows need updating.
+  // One-step reorder from the arrow buttons: works on touch, where the
+  // HTML5 drag handle does nothing, and is more precise than dragging.
+  async function moveBucket(id: string, dir: -1 | 1) {
+    const idx = buckets.findIndex((b) => b.id === id);
+    const swapIdx = idx + dir;
+    if (idx < 0 || swapIdx < 0 || swapIdx >= buckets.length) return;
+    const neighbor = buckets[swapIdx];
+    const beyond = buckets[swapIdx + dir] as Bucket | undefined;
+    // Land between the neighbor and whatever lies beyond it, or past the
+    // neighbor when it is the first or last bucket.
+    const position = beyond ? (neighbor.position + beyond.position) / 2 : neighbor.position + dir;
+    setBuckets((bs) =>
+      bs.map((b) => (b.id === id ? { ...b, position } : b)).sort((a, b) => a.position - b.position),
+    );
+    await call("buckets", "PATCH", { id, position });
+  }
+
   async function reorderBucket(id: string, overId: string) {
     if (id === overId) return;
     const rest = buckets.filter((b) => b.id !== id);
@@ -1037,7 +1054,7 @@ export default function ListView({ token }: { token: string }) {
             </div>
           )}
 
-          {buckets.map((b) => (
+          {buckets.map((b, i) => (
             <div
               key={b.id}
               onDragOver={(e) => {
@@ -1052,9 +1069,33 @@ export default function ListView({ token }: { token: string }) {
                 bucketDragId.current = null;
                 setBucketDragOver(null);
               }}
-              className={`border-b py-2 ${bucketDragOver === b.id ? "border-neutral-400" : "border-neutral-800"}`}
+              className={`border-b py-2 transition-[border-color,box-shadow] ${
+                bucketDragOver === b.id ? "border-neutral-300 shadow-[0_-2px_0_0_theme(colors.neutral.300)]" : "border-neutral-800"
+              }`}
             >
               <div className="flex items-center gap-2">
+              {/* Reorder controls: arrows for one-step moves (the only way
+                  on touch), and a wide drag handle for longer hops. */}
+              <div className="flex shrink-0 flex-col">
+                <button
+                  onClick={() => moveBucket(b.id, -1)}
+                  disabled={i === 0}
+                  className="px-1 text-[10px] leading-3 text-neutral-500 hover:text-neutral-200 disabled:opacity-20 disabled:hover:text-neutral-500"
+                  title="Move up"
+                  aria-label="Move bucket up"
+                >
+                  &#9650;
+                </button>
+                <button
+                  onClick={() => moveBucket(b.id, 1)}
+                  disabled={i === buckets.length - 1}
+                  className="px-1 text-[10px] leading-3 text-neutral-500 hover:text-neutral-200 disabled:opacity-20 disabled:hover:text-neutral-500"
+                  title="Move down"
+                  aria-label="Move bucket down"
+                >
+                  &#9660;
+                </button>
+              </div>
               <span
                 draggable
                 onDragStart={(e) => {
@@ -1065,10 +1106,10 @@ export default function ListView({ token }: { token: string }) {
                   bucketDragId.current = null;
                   setBucketDragOver(null);
                 }}
-                className="cursor-grab select-none text-neutral-700"
-                title="Drag onto another bucket to reorder"
+                className="-my-2 flex cursor-grab select-none items-center self-stretch px-2 text-base text-neutral-600 hover:text-neutral-300"
+                title="Drag onto another bucket to place this one above it"
               >
-                ::
+                &#8942;&#8942;
               </span>
               <input
                 type="color"
