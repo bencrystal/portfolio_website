@@ -854,8 +854,8 @@ export default function ListView({ token }: { token: string }) {
           {zone === "main" ? "↑ " : ""}
           {label}
         </span>
-        <span className="relative text-xs opacity-60">
-          {dragging ? "hold to switch" : count > 0 ? count : " "}
+        <span className="pointer-events-none absolute right-2 top-1.5 text-[10px] tabular-nums opacity-55">
+          {dragging ? "hold" : count > 0 ? count : ""}
         </span>
       </button>
     );
