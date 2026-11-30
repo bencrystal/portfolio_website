@@ -816,7 +816,7 @@ export default function ListView({ token }: { token: string }) {
           setDragOverChip(null);
           if (bucket && dragId.current) moveToBucket(dragId.current, bucket.id);
         }}
-        className={`relative flex h-[76px] flex-col items-start justify-between overflow-hidden rounded-lg border border-dashed p-3 text-left transition-all duration-150 ${
+        className={`relative flex h-16 items-start overflow-hidden rounded-lg border-[1.5px] border-dashed p-3 text-left transition-all duration-150 ${
           holding || over ? "scale-105" : "hover:-translate-y-px"
         } ${
           c
@@ -833,7 +833,7 @@ export default function ListView({ token }: { token: string }) {
               ? { borderColor: c, backgroundColor: `${c}59` }
               : selected
                 ? { borderColor: c, backgroundColor: `${c}2e` }
-                : { borderColor: "#525252", backgroundColor: "#171717" }
+                : { borderColor: `${c}99`, backgroundColor: "#171717" }
             : undefined
         }
         title={
@@ -850,12 +850,9 @@ export default function ListView({ token }: { token: string }) {
           className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-400/30"
           style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1s linear" : "none" }}
         />
-        <span className="relative flex items-start gap-1.5 text-sm font-medium leading-tight">
-          {c && <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
-          <span className="line-clamp-2">
-            {zone === "main" ? "↑ " : ""}
-            {label}
-          </span>
+        <span className="relative line-clamp-2 pr-4 text-sm font-medium leading-tight">
+          {zone === "main" ? "↑ " : ""}
+          {label}
         </span>
         <span className="relative text-xs opacity-60">
           {dragging ? "hold to switch" : count > 0 ? count : " "}
@@ -894,7 +891,10 @@ export default function ListView({ token }: { token: string }) {
                 if (dragId.current) moveToBucket(dragId.current, id === UNSORTED ? null : id);
               }
         }
-        className={`flex h-[76px] flex-col items-start justify-between rounded-lg border p-3 text-left transition-all duration-150 ${
+        // Fixed height so every tile is the same drop target. The bucket
+        // color is the border; the name has the full width for two lines
+        // and the count is a small corner number that costs no layout.
+        className={`relative flex h-16 items-start rounded-lg border-[1.5px] p-3 text-left transition-all duration-150 ${
           over ? "scale-105" : "hover:-translate-y-px"
         } ${
           c
@@ -911,17 +911,14 @@ export default function ListView({ token }: { token: string }) {
               ? { borderColor: c, backgroundColor: `${c}59` }
               : selected
                 ? { borderColor: c, backgroundColor: `${c}2e` }
-                : { borderColor: "#404040", backgroundColor: "#171717" }
+                : { borderColor: `${c}8c`, backgroundColor: "#171717" }
             : undefined
         }
       >
-        <span className="flex items-start gap-1.5 text-sm font-medium leading-tight">
-          {c && <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
-          {/* Two lines then an ellipsis; the tile height is fixed so long
-              names never make one tile taller than its neighbours. */}
-          <span className="line-clamp-2">{label}</span>
+        <span className="line-clamp-2 pr-4 text-sm font-medium leading-tight">{label}</span>
+        <span className="pointer-events-none absolute right-2 top-1.5 text-[10px] tabular-nums opacity-55">
+          {count > 0 ? count : ""}
         </span>
-        <span className="text-xs opacity-60">{count > 0 ? count : "\u00A0"}</span>
       </button>
     );
   };
