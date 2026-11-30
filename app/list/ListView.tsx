@@ -816,7 +816,7 @@ export default function ListView({ token }: { token: string }) {
           setDragOverChip(null);
           if (bucket && dragId.current) moveToBucket(dragId.current, bucket.id);
         }}
-        className={`relative flex min-h-16 flex-col items-start justify-between overflow-hidden rounded-lg border border-dashed p-3 text-left transition-all duration-150 ${
+        className={`relative flex h-[76px] flex-col items-start justify-between overflow-hidden rounded-lg border border-dashed p-3 text-left transition-all duration-150 ${
           holding || over ? "scale-105" : "hover:-translate-y-px"
         } ${
           c
@@ -850,10 +850,12 @@ export default function ListView({ token }: { token: string }) {
           className="pointer-events-none absolute inset-y-0 left-0 bg-neutral-400/30"
           style={{ width: holding ? "100%" : "0%", transition: holding ? "width 1s linear" : "none" }}
         />
-        <span className="relative flex items-center gap-1.5 text-sm font-medium leading-tight">
-          {c && <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
-          {zone === "main" ? "↑ " : ""}
-          {label}
+        <span className="relative flex items-start gap-1.5 text-sm font-medium leading-tight">
+          {c && <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
+          <span className="line-clamp-2">
+            {zone === "main" ? "↑ " : ""}
+            {label}
+          </span>
         </span>
         <span className="relative text-xs opacity-60">
           {dragging ? "hold to switch" : count > 0 ? count : " "}
@@ -892,7 +894,7 @@ export default function ListView({ token }: { token: string }) {
                 if (dragId.current) moveToBucket(dragId.current, id === UNSORTED ? null : id);
               }
         }
-        className={`flex min-h-16 flex-col items-start justify-between rounded-lg border p-3 text-left transition-all duration-150 ${
+        className={`flex h-[76px] flex-col items-start justify-between rounded-lg border p-3 text-left transition-all duration-150 ${
           over ? "scale-105" : "hover:-translate-y-px"
         } ${
           c
@@ -913,9 +915,11 @@ export default function ListView({ token }: { token: string }) {
             : undefined
         }
       >
-        <span className="flex items-center gap-1.5 text-sm font-medium leading-tight">
-          {c && <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
-          {label}
+        <span className="flex items-start gap-1.5 text-sm font-medium leading-tight">
+          {c && <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />}
+          {/* Two lines then an ellipsis; the tile height is fixed so long
+              names never make one tile taller than its neighbours. */}
+          <span className="line-clamp-2">{label}</span>
         </span>
         <span className="text-xs opacity-60">{count > 0 ? count : "\u00A0"}</span>
       </button>
