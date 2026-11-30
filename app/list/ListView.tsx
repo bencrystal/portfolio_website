@@ -1266,7 +1266,17 @@ export default function ListView({ token }: { token: string }) {
                 }`}
               />
               <button
-                onClick={() => setBucketQuiet(b.id, !b.quiet)}
+                onClick={() => {
+                  // Leaving Private re-exposes the tasks to All, search, the
+                  // planner, and anything AI drafts from the pool.
+                  if (
+                    b.quiet &&
+                    !window.confirm(`Make "${b.name}" searchable again? Its tasks will show in All, search, the planner, and AI drafts.`)
+                  ) {
+                    return;
+                  }
+                  setBucketQuiet(b.id, !b.quiet);
+                }}
                 title={
                   b.quiet
                     ? "Private: tasks stay out of the All view, search, and AI planning. Tap to make them searchable."

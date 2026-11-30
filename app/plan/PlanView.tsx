@@ -222,9 +222,12 @@ export default function PlanView({ token }: { token: string }) {
 
   // ---- pool filtering ----
 
-  const visibleBuckets = buckets.filter((b) => !b.hidden);
+  // Private buckets stay out of the planner entirely: no chip, no tasks.
+  const quietIds = useMemo(() => new Set(buckets.filter((b) => b.quiet).map((b) => b.id)), [buckets]);
+  const visibleBuckets = buckets.filter((b) => !b.hidden && !b.quiet);
   const pool = todos
     .filter((t) => !scheduledIds.has(t.id))
+    .filter((t) => !t.bucket_id || !quietIds.has(t.bucket_id))
     .filter((t) => (poolBucket === "all" ? true : poolBucket === "none" ? !t.bucket_id : t.bucket_id === poolBucket))
     .filter((t) => (query && picker ? t.text.toLowerCase().includes(query.toLowerCase()) : true));
 

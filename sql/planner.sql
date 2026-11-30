@@ -36,6 +36,10 @@ create table if not exists planner_drafts (
   resolved_at timestamptz
 );
 
+-- The API connects with the Supabase service key; the new tables need the
+-- same privileges the existing scribe tables have.
+grant all on table planner_goals, planner_slots, planner_drafts to service_role, authenticated, anon;
+
 -- Rollback (removes the planner entirely, nothing else is touched):
 -- drop table if exists planner_drafts;
 -- drop table if exists planner_slots;
