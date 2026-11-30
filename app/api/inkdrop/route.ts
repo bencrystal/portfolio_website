@@ -1,45 +1,42 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
-import { convert, sanitizeFilename, ConvertInput } from "@/lib/inkdrop-convert";
+import { convert, sanitizeFilename, guessKind, contentTypeFor, inputExt, ConvertInput } from "@/lib/inkdrop-convert";
+import { isKind, isSheetFit, type Kind, type SheetFit } from "@/lib/inkdrop-types";
+import { INKDROP_BUCKET as BUCKET, ITEM_COLUMNS, uniqueFilename } from "@/lib/inkdrop-db";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const BUCKET = "inkdrop";
-
 // GET /api/inkdrop?token= -> flat item list; consumed by the e-reader's
-// background sync, so keep it small and stable.
+// background sync, so keep it small and stable. `kind` picks the folder the
+// device files the item into.
 export async function GET(req: NextRequest) {
   if (!validListToken(req.nextUrl.searchParams.get("token"))) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const { data, error } = await scribeDb
     .from("inkdrop_items")
-    .select("id, title, filename, size, status, created_at")
+    .select(ITEM_COLUMNS)
     .order("created_at", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ items: data });
 }
 
-async function uniqueFilename(desired: string): Promise<string> {
-  const { data } = await scribeDb.from("inkdrop_items").select("filename");
-  const taken = new Set((data ?? []).map((r) => r.filename));
-  if (!taken.has(desired)) return desired;
-  const stem = desired.replace(/\.epub$/, "");
-  for (let i = 2; ; i++) {
-    const candidate = `${stem}-${i}.epub`;
-    if (!taken.has(candidate)) return candidate;
-  }
+function parseFit(v: unknown): SheetFit {
+  return isSheetFit(v) ? v : "page";
 }
 
 // POST /api/inkdrop?token=
-// multipart/form-data with "file", OR JSON {"url": "..."}
+// multipart/form-data with "file" (+ optional "kind", "fit"), OR JSON
+// {"url": "...", "kind"?: ...}. kind "auto" or absent = guess from the input.
 export async function POST(req: NextRequest) {
   if (!validListToken(req.nextUrl.searchParams.get("token"))) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
   let input: ConvertInput;
+  let kindRaw: unknown;
+  let fitRaw: unknown;
   const contentType = req.headers.get("content-type") || "";
   if (contentType.includes("multipart/form-data")) {
     const form = await req.formData();
@@ -48,35 +45,49 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "missing file" }, { status: 400 });
     }
     input = { kind: "file", name: file.name, buf: Buffer.from(await file.arrayBuffer()) };
+    kindRaw = form.get("kind");
+    fitRaw = form.get("fit");
   } else {
-    const body = (await req.json().catch(() => null)) as { url?: string } | null;
+    const body = (await req.json().catch(() => null)) as { url?: string; kind?: string } | null;
     if (!body?.url || !/^https?:\/\//i.test(body.url)) {
       return NextResponse.json({ error: "missing or invalid url" }, { status: 400 });
     }
     input = { kind: "url", url: body.url };
+    kindRaw = body.kind;
   }
+  const kind: Kind = isKind(kindRaw) ? kindRaw : guessKind(input);
+  const fit = parseFit(fitRaw);
 
-  let title: string;
-  let epub: Buffer;
+  let converted;
   try {
-    ({ title, epub } = await convert(input));
+    converted = await convert(input, kind, fit);
   } catch (e) {
     return NextResponse.json({ error: `conversion failed: ${(e as Error).message}` }, { status: 422 });
   }
+  const { title, data, ext, pages } = converted;
 
-  const filename = await uniqueFilename(sanitizeFilename(title));
-  const { error: upErr } = await scribeDb.storage
-    .from(BUCKET)
-    .upload(filename, epub, { contentType: "application/epub+zip" });
+  const filename = await uniqueFilename(sanitizeFilename(title, ext));
+  const { error: upErr } = await scribeDb.storage.from(BUCKET).upload(filename, data, { contentType: contentTypeFor(ext) });
   if (upErr) return NextResponse.json({ error: upErr.message }, { status: 500 });
+
+  // Keep the original PDF so the kind or fit can be changed later without a
+  // re-upload. Other sources are not kept; they re-convert the same way.
+  let sourceName: string | null = null;
+  if (input.kind === "file" && inputExt(input) === "pdf") {
+    sourceName = `src/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.pdf`;
+    const { error: srcErr } = await scribeDb.storage
+      .from(BUCKET)
+      .upload(sourceName, input.buf, { contentType: "application/pdf" });
+    if (srcErr) sourceName = null;
+  }
 
   const { data: item, error: dbErr } = await scribeDb
     .from("inkdrop_items")
-    .insert({ title, filename, size: epub.length })
-    .select()
+    .insert({ title, filename, size: data.length, kind, fit: kind === "sheet" ? fit : null, pages: pages ?? null, source_name: sourceName })
+    .select(ITEM_COLUMNS)
     .single();
   if (dbErr) {
-    await scribeDb.storage.from(BUCKET).remove([filename]);
+    await scribeDb.storage.from(BUCKET).remove([filename, ...(sourceName ? [sourceName] : [])]);
     return NextResponse.json({ error: dbErr.message }, { status: 500 });
   }
   return NextResponse.json({ item });

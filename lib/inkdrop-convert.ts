@@ -3,19 +3,46 @@ import { JSDOM } from "jsdom";
 import { Readability } from "@mozilla/readability";
 import { marked } from "marked";
 import mammoth from "mammoth";
+import { pdfToXtc } from "./inkdrop-xtc";
+import { type Kind, type SheetFit } from "./inkdrop-types";
+
+export type { Kind };
 
 export interface ConvertResult {
   title: string;
-  epub: Buffer;
+  data: Buffer;
+  ext: "epub" | "xtc";
+  pages?: number; // screens, for sheet music
 }
 
 export type ConvertInput =
   | { kind: "file"; name: string; buf: Buffer }
   | { kind: "url"; url: string };
 
-// SD-safe ASCII filename ending in .epub. De-duping against existing names
-// is the caller's job (DB unique constraint backs it up).
-export function sanitizeFilename(title: string): string {
+export function inputExt(input: ConvertInput): string {
+  if (input.kind === "url") return "";
+  return (input.name.match(/\.([^.]+)$/)?.[1] || "").toLowerCase();
+}
+
+// Default kind for a drop, changeable with one tap before upload: links are
+// articles, EPUBs are books, PDFs are sheet music (the format scores, tabs and
+// lead sheets arrive in), everything else is other.
+export function guessKind(input: ConvertInput): Kind {
+  if (input.kind === "url") return "article";
+  const ext = inputExt(input);
+  if (ext === "epub") return "book";
+  if (ext === "pdf") return "sheet";
+  if (ext === "md" || ext === "markdown" || ext === "txt" || ext === "html" || ext === "htm") return "article";
+  return "other";
+}
+
+export function contentTypeFor(ext: string): string {
+  return ext === "xtc" ? "application/octet-stream" : "application/epub+zip";
+}
+
+// SD-safe ASCII filename with the given extension. De-duping against
+// existing names is the caller's job (DB unique constraint backs it up).
+export function sanitizeFilename(title: string, ext: "epub" | "xtc" = "epub"): string {
   const base = title
     .normalize("NFKD")
     .replace(/[^\x20-\x7E]/g, "")
@@ -24,7 +51,7 @@ export function sanitizeFilename(title: string): string {
     .trim()
     .slice(0, 60)
     .trim();
-  return `${base || `inkdrop-${Date.now()}`}.epub`;
+  return `${base || `inkdrop-${Date.now()}`}.${ext}`;
 }
 
 function escapeXml(s: string): string {
@@ -166,14 +193,24 @@ async function convertUrl(url: string): Promise<ConvertResult> {
   const article = new Readability(dom.window.document).parse();
   if (!article || !article.content) throw new Error("could not extract article");
   const title = article.title?.trim() || new URL(url).hostname;
-  return { title, epub: await htmlToEpub(title, article.content) };
+  return { title, data: await htmlToEpub(title, article.content), ext: "epub" };
 }
 
-export async function convert(input: ConvertInput): Promise<ConvertResult> {
+// Sheet music keeps the page images: PDF only, rendered to XTC screens.
+export async function convertSheet(pdf: Buffer, title: string, fit: SheetFit): Promise<ConvertResult> {
+  const { xtc, pages } = await pdfToXtc(pdf, title, fit);
+  return { title, data: xtc, ext: "xtc", pages };
+}
+
+export async function convert(input: ConvertInput, kind: Kind = "article", fit: SheetFit = "page"): Promise<ConvertResult> {
+  if (kind === "sheet") {
+    if (input.kind !== "file" || inputExt(input) !== "pdf") throw new Error("sheet music needs a PDF");
+    return convertSheet(input.buf, titleFromName(input.name), fit);
+  }
   if (input.kind === "url") return convertUrl(input.url);
 
   const { name, buf } = input;
-  const ext = (name.match(/\.([^.]+)$/)?.[1] || "").toLowerCase();
+  const ext = inputExt(input);
   const title = titleFromName(name);
 
   switch (ext) {
@@ -181,15 +218,15 @@ export async function convert(input: ConvertInput): Promise<ConvertResult> {
       if (buf.length < 4 || buf.readUInt32BE(0) !== 0x504b0304) {
         throw new Error("not a valid EPUB (zip signature missing)");
       }
-      return { title, epub: buf };
+      return { title, data: buf, ext: "epub" };
     }
     case "md":
     case "markdown": {
       const html = await marked.parse(buf.toString("utf8"));
-      return { title, epub: await htmlToEpub(title, html) };
+      return { title, data: await htmlToEpub(title, html), ext: "epub" };
     }
     case "txt":
-      return { title, epub: await htmlToEpub(title, textToHtml(buf.toString("utf8"))) };
+      return { title, data: await htmlToEpub(title, textToHtml(buf.toString("utf8"))), ext: "epub" };
     case "html":
     case "htm": {
       // Readability strips nav/boilerplate; fall back to raw body.
@@ -197,11 +234,11 @@ export async function convert(input: ConvertInput): Promise<ConvertResult> {
       const article = new Readability(dom.window.document).parse();
       const content = article?.content || dom.window.document.body.innerHTML;
       const t = article?.title?.trim() || title;
-      return { title: t, epub: await htmlToEpub(t, content) };
+      return { title: t, data: await htmlToEpub(t, content), ext: "epub" };
     }
     case "docx": {
       const { value } = await mammoth.convertToHtml({ buffer: buf });
-      return { title, epub: await htmlToEpub(title, value) };
+      return { title, data: await htmlToEpub(title, value), ext: "epub" };
     }
     case "pdf": {
       // Lazy import: pdfjs-dist is fragile under serverless bundling; keep it
@@ -212,7 +249,7 @@ export async function convert(input: ConvertInput): Promise<ConvertResult> {
       await parser.destroy();
       if (!text.trim()) throw new Error("no extractable text in PDF");
       const t = `[PDF] ${title}`;
-      return { title: t, epub: await htmlToEpub(t, textToHtml(text)) };
+      return { title: t, data: await htmlToEpub(t, textToHtml(text)), ext: "epub" };
     }
     default:
       throw new Error(`unsupported file type: .${ext || "?"}`);

@@ -27,6 +27,15 @@ const nextConfig = {
     // that Vercel's file tracing misses, so the native binary never ships and
     // prod PDF conversion dies with "DOMMatrix is not defined". Force it in.
     outputFileTracingIncludes: {
+      '/api/inkdrop/[id]': [
+        './node_modules/@napi-rs/canvas/**/*',
+        './node_modules/@napi-rs/canvas-linux-x64-gnu/**/*',
+        './node_modules/pdfjs-dist/legacy/build/**/*',
+      ],
+      '/api/inkdrop/preview/[id]': [
+        './node_modules/@napi-rs/canvas/**/*',
+        './node_modules/@napi-rs/canvas-linux-x64-gnu/**/*',
+      ],
       '/api/inkdrop': [
         './node_modules/@napi-rs/canvas/**/*',
         './node_modules/@napi-rs/canvas-linux-x64-gnu/**/*',
