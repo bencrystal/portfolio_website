@@ -87,10 +87,10 @@ export default function LiveMicSupportPage() {
           <p>
             Found a bug or have a feature request? Email{' '}
             <a
-              href="mailto:benjamincrystal8@gmail.com"
+              href="mailto:support@bencrystal.me"
               className="text-white underline underline-offset-2 hover:text-neutral-300"
             >
-              benjamincrystal8@gmail.com
+              support@bencrystal.me
             </a>{' '}
             and I&apos;ll get back to you.
           </p>

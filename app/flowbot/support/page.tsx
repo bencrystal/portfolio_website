@@ -196,8 +196,8 @@ export default function FlowBotSupportPage() {
         <Section title="Contact">
           <p>
             Questions or feedback? Email{' '}
-            <a href="mailto:benjamincrystal8@gmail.com" className={LINK}>
-              benjamincrystal8@gmail.com
+            <a href="mailto:support@bencrystal.me" className={LINK}>
+              support@bencrystal.me
             </a>
             .
           </p>
