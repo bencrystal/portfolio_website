@@ -1128,15 +1128,25 @@ export default function ListView({ token }: { token: string }) {
       )}
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-xl font-semibold">Todos</h1>
-        <button
-          onClick={() => {
-            setSettingsOpen((o) => !o);
-            if (!settingsOpen) loadDeleted();
-          }}
-          className="rounded-md border border-neutral-700 px-3 py-1 text-sm text-neutral-400 hover:text-neutral-200"
-        >
-          {settingsOpen ? "Close" : "Settings"}
-        </button>
+        <div className="flex items-center gap-2">
+          {process.env.NEXT_PUBLIC_PLANNER_ENABLED !== "0" && (
+            <a
+              href="/plan"
+              className="rounded-md border border-neutral-700 px-3 py-1 text-sm text-neutral-400 hover:text-neutral-200"
+            >
+              Plan
+            </a>
+          )}
+          <button
+            onClick={() => {
+              setSettingsOpen((o) => !o);
+              if (!settingsOpen) loadDeleted();
+            }}
+            className="rounded-md border border-neutral-700 px-3 py-1 text-sm text-neutral-400 hover:text-neutral-200"
+          >
+            {settingsOpen ? "Close" : "Settings"}
+          </button>
+        </div>
       </div>
 
       {settingsOpen ? (

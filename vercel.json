@@ -3,5 +3,9 @@
     "deploymentEnabled": {
       "quizbot-data": false
     }
-  }
+  },
+  "crons": [
+    { "path": "/api/scribe/planner/cron/carry", "schedule": "30 8 * * *" },
+    { "path": "/api/scribe/planner/cron/draft", "schedule": "0 10 * * 0" }
+  ]
 }
