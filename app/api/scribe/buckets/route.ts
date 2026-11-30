@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
+import { allBuckets } from "@/lib/scribe-buckets";
 
 function unauthorized() {
   return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -68,11 +69,10 @@ function nextColor(existing: { id: string; color: string | null }[]): string {
 
 export async function GET(req: NextRequest) {
   if (!validListToken(req.nextUrl.searchParams.get("token"))) return unauthorized();
-  const { data, error } = await scribeDb
-    .from("buckets")
-    .select("id, name, position, hidden, color, quiet, aliases")
-    .order("position", { ascending: true });
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  // Archived buckets are included here (with the flag) so the web can
+  // list them for restoring; the todos payload is what omits them.
+  const { data, error } = await allBuckets();
+  if (error || !data) return NextResponse.json({ error: error?.message ?? "buckets failed" }, { status: 500 });
   return NextResponse.json({ buckets: data });
 }
 
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ bucket: data });
 }
 
-// PATCH { id, name?, position?, hidden?, quiet?, aliases? (string or null),
+// PATCH { id, name?, position?, hidden?, quiet?, archived?, aliases? (string or null),
 //         color? ("#rrggbb" or null for auto) }
 export async function PATCH(req: NextRequest) {
   if (!validListToken(req.nextUrl.searchParams.get("token"))) return unauthorized();
@@ -109,6 +109,7 @@ export async function PATCH(req: NextRequest) {
   if (typeof fields.position === "number") updates.position = fields.position;
   if (typeof fields.hidden === "boolean") updates.hidden = fields.hidden;
   if (typeof fields.quiet === "boolean") updates.quiet = fields.quiet;
+  if (typeof fields.archived === "boolean") updates.archived = fields.archived;
   // Comma-separated routing keywords; empty/null falls back to the name.
   if ("aliases" in fields) {
     if (fields.aliases === null) updates.aliases = null;

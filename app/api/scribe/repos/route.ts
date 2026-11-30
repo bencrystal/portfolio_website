@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
+import { activeBuckets } from "@/lib/scribe-buckets";
 
 function unauthorized() {
   return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -14,8 +15,7 @@ function normalize(s: string) {
 // routing word matches the repo name; ambiguity (VAW vs VAW DEMO) stays
 // unassigned so Ben can pick from the web dropdown.
 async function matchBucket(repo: string): Promise<string | null> {
-  const { data: buckets } = await scribeDb.from("buckets").select("id, name, aliases");
-  if (!buckets) return null;
+  const buckets = await activeBuckets();
   const target = normalize(repo);
   const hits = buckets.filter((b) => {
     if (normalize(b.name) === target) return true;

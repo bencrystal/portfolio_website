@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
+import { activeBuckets } from "@/lib/scribe-buckets";
 
 function unauthorized() {
   return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
   if (!bucketId) return NextResponse.json({ error: "missing bucketId" }, { status: 400 });
 
   const [bucketsRes, tasksRes] = await Promise.all([
-    scribeDb.from("buckets").select("id, name, aliases"),
+    activeBuckets().then((data) => ({ data, error: null })),
     scribeDb
       .from("todos")
       .select("text")

@@ -23,6 +23,9 @@ type Bucket = {
   // tile moves into the collapsed "Side projects" row under the main grid
   // and the watch skips them. Their tasks are otherwise unaffected.
   hidden?: boolean;
+  // Archived: done project. Only ever present on entries of the
+  // `archived` list from the todos payload; never shown anywhere else.
+  archived?: boolean;
   // Private buckets (column is still `quiet`) keep their tile but their
   // tasks never appear in the All view (list, count, or search) and stay
   // out of anything AI drafts from the pool: lyrics and personal notes.
@@ -84,6 +87,8 @@ function bucketColor(id: string) {
 export default function ListView({ token }: { token: string }) {
   const [todos, setTodos] = useState<Todo[] | null>(null);
   const [buckets, setBuckets] = useState<Bucket[]>([]);
+  const [archivedBuckets, setArchivedBuckets] = useState<Bucket[]>([]);
+  const [archivedOpen, setArchivedOpen] = useState(false);
   // Repo recaps; cards start collapsed, this tracks which are expanded.
   const [repos, setRepos] = useState<RepoNote[]>([]);
   const [repoOpen, setRepoOpen] = useState<Set<string>>(new Set());
@@ -268,6 +273,7 @@ export default function ListView({ token }: { token: string }) {
       const data = await res.json();
       setTodos(data.todos);
       setBuckets(data.buckets ?? []);
+      setArchivedBuckets(data.archived ?? []);
       setError(null);
       // Briefly highlight captures that just arrived from a recording.
       const idList = (data.todos as Todo[]).map((t) => t.id);
@@ -630,6 +636,37 @@ export default function ListView({ token }: { token: string }) {
     await call("buckets", "PATCH", { id, position });
   }
 
+  // Archive: the bucket and its tasks leave every view and every client,
+  // but nothing is lost. Reversible from the Archived section below.
+  async function archiveBucket(id: string) {
+    const bucket = buckets.find((b) => b.id === id);
+    if (!bucket) return;
+    setBucketMenuId(null);
+    setBuckets((bs) => bs.filter((b) => b.id !== id));
+    setArchivedBuckets((as) => [...as, { ...bucket, archived: true }]);
+    setTodos((ts) => ts!.filter((t) => t.bucket_id !== id));
+    if (view === id) setView(ALL);
+    await call("buckets", "PATCH", { id, archived: true });
+    refresh();
+  }
+
+  async function restoreBucket(id: string) {
+    const bucket = archivedBuckets.find((b) => b.id === id);
+    if (!bucket) return;
+    setArchivedBuckets((as) => as.filter((b) => b.id !== id));
+    setBuckets((bs) => [...bs, { ...bucket, archived: false }].sort((a, b) => a.position - b.position));
+    await call("buckets", "PATCH", { id, archived: false });
+    refresh();
+  }
+
+  // Deleting an archived bucket releases its items back to Unsorted.
+  async function deleteArchivedBucket(id: string) {
+    if (!confirm("Delete this archived bucket? Its items go back to Unsorted.")) return;
+    setArchivedBuckets((as) => as.filter((b) => b.id !== id));
+    await call("buckets", "DELETE", { id });
+    refresh();
+  }
+
   async function deleteBucket(id: string) {
     if (!confirm("Delete this bucket? Its items go back to Unsorted.")) return;
     setBuckets((bs) => bs.filter((b) => b.id !== id));
@@ -677,7 +714,7 @@ export default function ListView({ token }: { token: string }) {
   }
   // Stored custom color wins; otherwise the stable hash-derived one.
   function colorOf(id: string) {
-    return buckets.find((b) => b.id === id)?.color || bucketColor(id);
+    return (buckets.find((b) => b.id === id) ?? archivedBuckets.find((b) => b.id === id))?.color || bucketColor(id);
   }
   // The routing keywords a bucket answers to; its name when none are set.
   function wordsOf(b: Bucket) {
@@ -1272,6 +1309,13 @@ export default function ListView({ token }: { token: string }) {
                   >
                     Suggest words
                   </button>
+                  <button
+                    onClick={() => archiveBucket(b.id)}
+                    className="text-neutral-500 hover:text-neutral-300"
+                    title="Done project: keep its tasks but take the bucket out of every list, grid, and AI pool. Restore any time from Archived below."
+                  >
+                    Archive
+                  </button>
                   <button onClick={() => deleteBucket(b.id)} className="text-red-900 hover:text-red-600">
                     Delete
                   </button>
@@ -1348,6 +1392,38 @@ export default function ListView({ token }: { token: string }) {
               Add
             </button>
           </div>
+
+          {archivedBuckets.length > 0 && (
+            <>
+              <button
+                onClick={() => setArchivedOpen((o) => !o)}
+                className="mb-2 mt-8 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-neutral-500 hover:text-neutral-300"
+              >
+                <span className="inline-block w-3 text-xs">{archivedOpen ? "\u25be" : "\u25b8"}</span>
+                Archived
+                <span className="font-normal normal-case tracking-normal text-neutral-600">{archivedBuckets.length}</span>
+              </button>
+              {archivedOpen && (
+                <>
+                  <p className="mb-2 text-xs text-neutral-600">
+                    Done projects. Their tasks are kept but shown nowhere until restored.
+                  </p>
+                  {archivedBuckets.map((b) => (
+                    <div key={b.id} className="flex items-center gap-3 border-b border-neutral-800 py-2">
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: colorOf(b.id) }} />
+                      <span className="flex-1 truncate text-neutral-400">{b.name}</span>
+                      <button onClick={() => restoreBucket(b.id)} className="text-sm text-blue-500 hover:text-blue-300">
+                        Restore
+                      </button>
+                      <button onClick={() => deleteArchivedBucket(b.id)} className="text-xs text-red-900 hover:text-red-600">
+                        Delete
+                      </button>
+                    </div>
+                  ))}
+                </>
+              )}
+            </>
+          )}
 
           <h2 className="mb-2 mt-8 text-sm font-semibold uppercase tracking-wide text-neutral-500">
             Recently deleted

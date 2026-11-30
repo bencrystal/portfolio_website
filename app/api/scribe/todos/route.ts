@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb, validListToken } from "@/lib/scribe-db";
 import { routeCapture } from "@/lib/scribe-routing";
+import { activeBuckets, allBuckets, publicBucket } from "@/lib/scribe-buckets";
 import { maybeCreateCalendarEvent, scheduleFallback } from "@/lib/scribe-calendar";
 
 function unauthorized() {
@@ -40,14 +41,23 @@ export async function GET(req: NextRequest) {
       .select("id, created_at, text, done, bucket_id, event_url, position, all_position")
       .is("deleted_at", null)
       .order("position", { ascending: false }),
-    scribeDb
-      .from("buckets")
-      .select("id, name, position, hidden, quiet, color, aliases")
-      .order("position", { ascending: true }),
+    allBuckets(),
   ]);
   if (todosRes.error) return NextResponse.json({ error: todosRes.error.message }, { status: 500 });
-  if (bucketsRes.error) return NextResponse.json({ error: bucketsRes.error.message }, { status: 500 });
-  return NextResponse.json({ todos: todosRes.data, buckets: bucketsRes.data });
+  if (bucketsRes.error || !bucketsRes.data) {
+    return NextResponse.json({ error: bucketsRes.error?.message ?? "buckets failed" }, { status: 500 });
+  }
+  // Archived buckets and their todos leave the payload entirely, so the
+  // iOS app, watch, widgets, and X4 drop them with no changes of their
+  // own. The web Settings panel gets the archived list for restoring.
+  const archived = bucketsRes.data.filter((b) => b.archived);
+  const archivedIds = new Set(archived.map((b) => b.id));
+  const todos = todosRes.data.filter((t) => !t.bucket_id || !archivedIds.has(t.bucket_id));
+  return NextResponse.json({
+    todos,
+    buckets: bucketsRes.data.filter((b) => !b.archived).map(publicBucket),
+    archived: archived.map(publicBucket),
+  });
 }
 
 export async function POST(req: NextRequest) {
@@ -58,7 +68,7 @@ export async function POST(req: NextRequest) {
   // adds made from inside a bucket keep their explicit bucket.
   let finalText = text.trim();
   let finalBucket: string | null = bucket_id ?? null;
-  const { data: routable } = await scribeDb.from("buckets").select("id, name, aliases");
+  const routable = await activeBuckets();
   if (!finalBucket) {
     ({ text: finalText, bucketId: finalBucket } = routeCapture(finalText, routable ?? []));
     // Still unsorted but carrying a clock time: file it as an event.

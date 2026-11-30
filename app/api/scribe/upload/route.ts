@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { scribeDb } from "@/lib/scribe-db";
 import { routeCapture } from "@/lib/scribe-routing";
+import { activeBuckets } from "@/lib/scribe-buckets";
 import { maybeCreateCalendarEvent, scheduleFallback } from "@/lib/scribe-calendar";
 
 export const runtime = "nodejs";
@@ -54,7 +55,7 @@ export async function POST(req: NextRequest) {
 
   // Keyword routing: a leading trigger word or a unique bucket alias in
   // the transcript files the todo automatically (see lib/scribe-routing).
-  const { data: routable } = await scribeDb.from("buckets").select("id, name, aliases");
+  const routable = await activeBuckets();
   const routed = routeCapture(transcript, routable ?? []);
   // Still unsorted but carrying a clock time: file it as an event.
   routed.bucketId = scheduleFallback(routed.text, routed.bucketId, routable ?? []);
