@@ -1,37 +1,33 @@
 {
-  "date": "2026-11-30",
-  "written_at": "2026-11-30T12:50:00Z",
-  "headline": "Eight uploads, no failures, marathon uploaded twice, subscribers up four.",
+  "date": "2026-12-01", "written_at": "2026-12-01T12:45:00Z",
+  "headline": "Seven uploads, no failures, hints test ended in a tie.",
   "metrics": [
-    {"label": "Subscribers", "value": "92", "delta": "+4"},
-    {"label": "Views · Nov 26", "value": "4,183"},
-    {"label": "Uploads · since yesterday", "value": "8"},
+    {"label": "Subscribers", "value": "94", "delta": "+2"},
+    {"label": "Views · Nov 27", "value": "5,063"},
+    {"label": "Uploads · since yesterday", "value": "7"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "202,348", "delta": "+9,866"},
-    {"label": "ElevenLabs credits used", "value": "5,018 / 31,496"}
+    {"label": "Instagram views", "value": "212,103", "delta": "+9,755"},
+    {"label": "ElevenLabs credits used", "value": "6,197 / 31,496"}
   ],
   "happened": [
-    "Shorts Ep. 107, 108 and 109 were Starter, Fire and Ghost.",
-    "The Pokémon or…? 50 Names marathon went public.",
-    "Pokédex-only and IKEA explorers went out with no verdict yet.",
-    "Voice and points-display re-tests are now live as voice2 and ladder2."
+    "The Water-type long-form went public.",
+    "Shorts Ep. 110 and 111 were Psychic and Dragon.",
+    "The hints test ended in a tie, so two hints stay.",
+    "A new title test, question against challenge, is now running."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Hint count", "a": "two 70.5 (16)", "b": "one 66.7 (7)", "status": "early"},
-    {"name": "Order", "a": "cry 68.8 (8)", "b": "dex 66.6 (8)", "status": "tie"},
-    {"name": "Rapid ending", "a": "spoken 64.2 (26)", "b": "loop 62.7 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "coral 64.3 (10)", "b": "liam 64.3 (14)", "status": "tie"}
+    {"name": "Hints", "a": "two 75.0 (16)", "b": "one 77.1 (9)", "status": "decided", "note": "two kept on a tie"},
+    {"name": "Order", "a": "cry 80.0 (9)", "b": "dex 73.0 (9)", "status": "tie"},
+    {"name": "Rapid ending", "a": "spoken 59.7 (26)", "b": "loop 58.5 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "coral 60.3 (10)", "b": "liam 59.7 (14)", "status": "tie"},
+    {"name": "Title", "a": "question (0)", "b": "challenge (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Marathon was uploaded twice, at 17:11 and 19:02 UTC.",
-    "Shadows comments say Ditto and Alakazam were mispronounced.",
-    "Shorts Ep. 105 got almost no views."
+    "Facebook shows 3 views across 232 posts.",
+    "Voice2 and ladder2 have no scored Shorts yet.",
+    "Analytics only run through Nov 27."
   ],
-  "changes": [
-    "Tests are now judged day-relative, removing weekday and holiday effects.",
-    "Binary quizzes now say the name itself and check every spoken name.",
-    "Voice and points display are re-tested as fresh day-relative tests."
-  ]
+  "changes": []
 }
