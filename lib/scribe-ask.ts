@@ -31,9 +31,10 @@ const SCHEMA = {
       description:
         "Plain text answer. Short paragraphs separated by blank lines; a line starting with '- ' is a bullet. No markdown headings or bold.",
     },
+    // No maxItems: the structured-output schema rejects it; the cap of
+    // six is enforced after parsing instead.
     actions: {
       type: "array",
-      maxItems: 6,
       items: {
         type: "object",
         additionalProperties: false,
@@ -44,7 +45,7 @@ const SCHEMA = {
           todo_id: { type: ["string", "null"], description: "complete, move, schedule: id of a task from the pool" },
           bucket_id: { type: ["string", "null"], description: "move: destination bucket; add: bucket for the new task (or null)" },
           day: { type: ["string", "null"], description: "schedule: YYYY-MM-DD within the week" },
-          slot: { type: ["string", "null"], enum: ["morning", "afternoon", null] },
+          slot: { type: ["string", "null"], description: "schedule: 'morning' or 'afternoon'" },
           text: { type: ["string", "null"], description: "add: the new task text, written the way this person writes tasks" },
         },
       },
