@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { readdirSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import Background from '@/components/Background'
 
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ const GROUPS: IndexGroup[] = [
     title: 'Personal tools',
     entries: [
       { href: '/list', label: '/list', note: 'Scribe — todo buckets (alias: /scribe, token via /list/<token>)' },
+      { href: '/plan', label: '/plan', note: 'Scribe planner — rolling week of Morning / Afternoon slots' },
       { href: '/inkdrop', label: '/inkdrop', note: 'Token-gated notes (token via /inkdrop/<token>)' },
       { href: '/practice', label: '/practice', note: 'Guitar practice tools landing' },
       { href: '/practice/log', label: '/practice/log', note: 'Full practice log' },
@@ -74,6 +77,73 @@ const GROUPS: IndexGroup[] = [
     ],
   },
 ]
+
+// Discovery reads the filesystem, so render once at build time; every deploy
+// re-scans and any new route lands in "Not sorted yet".
+export const dynamic = 'force-static'
+
+// Routes the site links to publicly, so they don't belong in this index.
+const PUBLIC_ROUTES = new Set(['/', '/music', '/pages'])
+
+const normalize = (href: string) => (href.length > 1 ? href.replace(/\/+$/, '') : href)
+
+function discoverRoutes(): string[] {
+  const routes: string[] = []
+  const appDir = join(process.cwd(), 'app')
+  const walkApp = (dir: string, segments: string[]) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isFile() && /^page\.(tsx|ts|jsx|js)$/.test(entry.name)) {
+        routes.push('/' + segments.join('/'))
+      } else if (entry.isDirectory() && entry.name !== 'api' && !entry.name.startsWith('_')) {
+        // Dynamic segments ([token], [id]) need a value, so skip them.
+        if (entry.name.startsWith('[')) continue
+        const isGroup = entry.name.startsWith('(')
+        walkApp(join(dir, entry.name), isGroup ? segments : [...segments, entry.name])
+      }
+    }
+  }
+
+  // Static files in /public: top-level PDFs and HTML, plus one level of
+  // folders (index.html becomes the folder route). Deeper pages are subpages
+  // of a site that's already listed.
+  const publicDir = join(process.cwd(), 'public')
+  const walkPublic = () => {
+    for (const entry of readdirSync(publicDir, { withFileTypes: true })) {
+      if (entry.isFile() && /\.(html|pdf)$/.test(entry.name)) {
+        routes.push('/' + entry.name)
+      } else if (entry.isDirectory()) {
+        const sub = join(publicDir, entry.name)
+        for (const file of readdirSync(sub)) {
+          if (file === 'index.html') routes.push('/' + entry.name)
+          else if (file.endsWith('.html')) routes.push(`/${entry.name}/${file}`)
+        }
+      }
+    }
+  }
+
+  try {
+    if (existsSync(appDir)) walkApp(appDir, [])
+    if (existsSync(publicDir)) walkPublic()
+  } catch {
+    return []
+  }
+  return routes
+}
+
+function withUnsorted(groups: IndexGroup[]): IndexGroup[] {
+  const known = new Set(groups.flatMap((g) => g.entries.map((e) => normalize(e.href))))
+  const unsorted = Array.from(new Set(discoverRoutes()))
+    .filter((route) => !known.has(route) && !PUBLIC_ROUTES.has(route))
+    .sort()
+    .map((route): IndexEntry => ({
+      href: route,
+      label: route,
+      // Anything outside app/ is a static file, so skip client-side routing.
+      external: /\.(html|pdf)$/.test(route) || !existsSync(join(process.cwd(), 'app', route.slice(1))),
+    }))
+  if (unsorted.length === 0) return groups
+  return [{ title: 'Not sorted yet', entries: unsorted }, ...groups]
+}
 
 const ACCENT = '#57f1ff'
 
@@ -140,7 +210,7 @@ export default function AllPagesPage() {
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 items-start">
-          {GROUPS.map((group) => (
+          {withUnsorted(GROUPS).map((group) => (
             <GroupCard key={group.title} group={group} />
           ))}
         </div>
