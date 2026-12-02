@@ -1,33 +1,30 @@
 {
-  "date": "2026-12-01", "written_at": "2026-12-01T12:45:00Z",
-  "headline": "Seven uploads, no failures, hints test ended in a tie.",
+  "date": "2026-12-02", "written_at": "2026-12-02T12:45:00Z",
+  "headline": "Six uploads, no failures, no test decided since yesterday.",
   "metrics": [
-    {"label": "Subscribers", "value": "94", "delta": "+2"},
-    {"label": "Views · Nov 27", "value": "5,063"},
-    {"label": "Uploads · since yesterday", "value": "7"},
+    {"label": "Subscribers", "value": "97", "delta": "+3"},
+    {"label": "Views · Nov 29", "value": "5,072"},
+    {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "212,103", "delta": "+9,755"},
-    {"label": "ElevenLabs credits used", "value": "6,197 / 31,496"}
+    {"label": "Instagram views", "value": "222,136", "delta": "+10,033"},
+    {"label": "ElevenLabs credits used", "value": "6,294 / 31,496"}
   ],
   "happened": [
-    "The Water-type long-form went public.",
-    "Shorts Ep. 110 and 111 were Psychic and Dragon.",
-    "The hints test ended in a tie, so two hints stay.",
-    "A new title test, question against challenge, is now running."
+    "Shorts Ep. 112 and 113 were Grass and Generation 4.",
+    "Both used the new Only 1% title wording.",
+    "Two rapid-fire Shorts and two explore Shorts went public."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Hints", "a": "two 75.0 (16)", "b": "one 77.1 (9)", "status": "decided", "note": "two kept on a tie"},
-    {"name": "Order", "a": "cry 80.0 (9)", "b": "dex 73.0 (9)", "status": "tie"},
-    {"name": "Rapid ending", "a": "spoken 59.7 (26)", "b": "loop 58.5 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "coral 60.3 (10)", "b": "liam 59.7 (14)", "status": "tie"},
-    {"name": "Title", "a": "question (0)", "b": "challenge (0)", "status": "early"}
+    {"name": "Order", "a": "cry 75.8 (11)", "b": "dex 65.4 (12)", "status": "leading"},
+    {"name": "Rapid ending", "a": "spoken 60.3 (26)", "b": "loop 59.1 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "coral 60.9 (10)", "b": "liam 60.5 (14)", "status": "tie"},
+    {"name": "Title", "a": "question 65.5 (1)", "b": "only1 (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Facebook shows 3 views across 232 posts.",
-    "Voice2 and ladder2 have no scored Shorts yet.",
-    "Analytics only run through Nov 27."
+    "Facebook still shows almost no views.",
+    "Analytics only run through Nov 29."
   ],
   "changes": []
 }
