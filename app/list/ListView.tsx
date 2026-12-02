@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import AskPanel from "./AskPanel";
 
 type Todo = {
   id: string;
@@ -55,7 +56,8 @@ const NEW_BUCKET = "__new_bucket__";
 // Mutations that fail because the network is down get queued here and
 // replayed in order once the connection returns.
 const QUEUE_KEY = "scribe-offline-queue";
-type QueuedCall = { path: "todos" | "buckets" | "repos"; method: string; body?: unknown; query?: string };
+type ScribePath = "todos" | "buckets" | "repos" | "planner" | "ask";
+type QueuedCall = { path: ScribePath; method: string; body?: unknown; query?: string };
 
 function readQueue(): QueuedCall[] {
   try {
@@ -97,6 +99,7 @@ export default function ListView({ token }: { token: string }) {
   const [search, setSearch] = useState("");
   const [doneOpen, setDoneOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
   const [deletedTodos, setDeletedTodos] = useState<Todo[] | null>(null);
   // Settings: collapsed routing-word overview, which bucket's aliases are
   // being edited, which row's "..." menu is open, and bucket-row dragging.
@@ -218,7 +221,7 @@ export default function ListView({ token }: { token: string }) {
   const flushing = useRef(false);
 
   const call = useCallback(
-    async (path: "todos" | "buckets" | "repos", method: string, body?: unknown, query = ""): Promise<Response> => {
+    async (path: ScribePath, method: string, body?: unknown, query = ""): Promise<Response> => {
       try {
         const res = await fetch(`/api/scribe/${path}?token=${encodeURIComponent(token)}${query}`, {
           method,
@@ -1137,6 +1140,15 @@ export default function ListView({ token }: { token: string }) {
               Plan
             </a>
           )}
+          {/* Ask the task agent. A word on desktop, a quiet mark on a phone. */}
+          <button
+            onClick={() => setAskOpen(true)}
+            className="rounded-md border border-neutral-700 px-3 py-1 text-sm text-neutral-400 hover:text-neutral-200"
+            title="Ask about your tasks"
+          >
+            <span className="hidden sm:inline">Ask</span>
+            <span className="sm:hidden">✦</span>
+          </button>
           <button
             onClick={() => {
               setSettingsOpen((o) => !o);
@@ -1628,6 +1640,8 @@ export default function ListView({ token }: { token: string }) {
             </div>
           );
         })()}
+
+      <AskPanel open={askOpen} onClose={() => setAskOpen(false)} call={call} onApplied={refresh} />
 
       {lastUndo && (
         <div

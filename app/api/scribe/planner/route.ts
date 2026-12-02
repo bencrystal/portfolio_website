@@ -7,6 +7,7 @@ import {
   getWeek,
   isSlotName,
   isYmd,
+  moveSlot,
   setSlot,
   setSlotDone,
   todayIn,
@@ -54,6 +55,21 @@ export async function PUT(req: NextRequest) {
   try {
     const row = await setSlot(day, slot, { todo_id, text }, "manual");
     return NextResponse.json({ slot: row });
+  } catch (e) {
+    return failed(e);
+  }
+}
+
+// POST { action: "move", id, day, slot } -> { ok }
+//   Moves a filled slot; if the target is filled the two swap.
+export async function POST(req: NextRequest) {
+  if (!validListToken(req.nextUrl.searchParams.get("token"))) return unauthorized();
+  const { action, id, day, slot } = await req.json();
+  if (action !== "move") return NextResponse.json({ error: "bad action" }, { status: 400 });
+  if (!id || !isYmd(day) || !isSlotName(slot)) return NextResponse.json({ error: "bad id, day or slot" }, { status: 400 });
+  try {
+    await moveSlot(id, day, slot);
+    return NextResponse.json({ ok: true });
   } catch (e) {
     return failed(e);
   }

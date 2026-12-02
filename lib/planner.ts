@@ -168,6 +168,37 @@ export async function setSlot(
   return data as SlotRow;
 }
 
+// Drag a filled slot onto another slot. Empty target: the row moves.
+// Filled target: the two rows trade places. Done the long way (delete,
+// then insert) because the (day, slot) unique key forbids the midpoint.
+export async function moveSlot(id: string, day: string, slot: SlotName): Promise<void> {
+  const { data: src, error } = await scribeDb.from("planner_slots").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!src) throw new Error("slot not found");
+  const a = src as SlotRow;
+  if (a.day === day && a.slot === slot) return;
+  const { data: dst, error: e2 } = await scribeDb
+    .from("planner_slots")
+    .select("*")
+    .eq("day", day)
+    .eq("slot", slot)
+    .maybeSingle();
+  if (e2) throw new Error(e2.message);
+  const b = dst as SlotRow | null;
+  const now = new Date().toISOString();
+  const ids = b ? [a.id, b.id] : [a.id];
+  const { error: e3 } = await scribeDb.from("planner_slots").delete().in("id", ids);
+  if (e3) throw new Error(e3.message);
+  const rows = [
+    { id: a.id, day, slot, todo_id: a.todo_id, text: a.text, done: a.done, source: a.source, updated_at: now },
+    ...(b
+      ? [{ id: b.id, day: a.day, slot: a.slot, todo_id: b.todo_id, text: b.text, done: b.done, source: b.source, updated_at: now }]
+      : []),
+  ];
+  const { error: e4 } = await scribeDb.from("planner_slots").insert(rows);
+  if (e4) throw new Error(e4.message);
+}
+
 export async function clearSlot(id: string): Promise<void> {
   const { error } = await scribeDb.from("planner_slots").delete().eq("id", id);
   if (error) throw new Error(error.message);
