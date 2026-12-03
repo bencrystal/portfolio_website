@@ -1,30 +1,36 @@
 {
-  "date": "2026-12-02", "written_at": "2026-12-02T12:45:00Z",
-  "headline": "Six uploads, no failures, no test decided since yesterday.",
+  "date": "2026-12-03", "written_at": "2026-12-03T12:40:00Z",
+  "headline": "Six uploads, no failures, and Shorts are now drawn by Remotion.",
   "metrics": [
-    {"label": "Subscribers", "value": "97", "delta": "+3"},
-    {"label": "Views · Nov 29", "value": "5,072"},
+    {"label": "Subscribers", "value": "100", "delta": "+3"},
+    {"label": "Views · Nov 30", "value": "3,580"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "222,136", "delta": "+10,033"},
-    {"label": "ElevenLabs credits used", "value": "6,294 / 31,496"}
+    {"label": "Instagram views", "value": "226,971", "delta": "+4,835"},
+    {"label": "ElevenLabs credits used", "value": "6,948 / 31,496"}
   ],
   "happened": [
-    "Shorts Ep. 112 and 113 were Grass and Generation 4.",
-    "Both used the new Only 1% title wording.",
-    "Two rapid-fire Shorts and two explore Shorts went public."
+    "Shorts Ep. 114 and 115 went public, Generation 1 and Fire.",
+    "Four rapid-fire and explore Shorts went public, medicine, tech company and dinosaur.",
+    "Shorts now render in Remotion, with the Pillow scene as fallback."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Order", "a": "cry 75.8 (11)", "b": "dex 65.4 (12)", "status": "leading"},
-    {"name": "Rapid ending", "a": "spoken 60.3 (26)", "b": "loop 59.1 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "coral 60.9 (10)", "b": "liam 60.5 (14)", "status": "tie"},
-    {"name": "Title", "a": "question 65.5 (1)", "b": "only1 (0)", "status": "early"}
+    {"name": "Order", "a": "cry 79.3 (12)", "b": "dex 70.6 (13)", "status": "leading"},
+    {"name": "Rapid ending", "a": "spoken 59.5 (27)", "b": "loop 58.9 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 60.1 (14)", "b": "coral 59.1 (11)", "status": "tie"},
+    {"name": "Title", "a": "question 64.6 (1)", "b": "only1 (0)", "status": "early"},
+    {"name": "Voice re-test", "a": "ash 94.8 (1)", "b": "liam 92.0 (1)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 94.8 (1)", "b": "chip 92.0 (1)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
+    "Ep. 116 and the Electric long-form show no YouTube link in the log.",
     "Facebook still shows almost no views.",
-    "Analytics only run through Nov 29."
+    "Analytics only run through Nov 30."
   ],
-  "changes": []
+  "changes": [
+    "Shorts are drawn by Remotion from now on.",
+    "Binary quizzes build the verdict from calm to excited."
+  ]
 }
