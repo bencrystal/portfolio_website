@@ -145,11 +145,8 @@ export default function AskPanel({ open, onClose, call, onApplied }: Props) {
 
   return (
     <>
-      {/* Desktop: a soft scrim so the list reads as behind the panel. */}
-      <div
-        onClick={onClose}
-        className={`fixed inset-0 z-30 hidden bg-black/30 transition-opacity duration-300 sm:block ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
-      />
+      {/* No scrim: the panel stays open while the list is used beside it,
+          and closes only from its own x, Escape, or a page reload. */}
       <aside
         aria-hidden={!open}
         className={`fixed inset-0 z-40 flex flex-col border-neutral-800 bg-neutral-950 text-neutral-100 shadow-2xl transition-transform duration-300 ease-out sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[420px] sm:border-l ${
