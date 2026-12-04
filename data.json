@@ -1,10 +1,10 @@
 {
-"generated": "2026-12-03T08:20:20+00:00",
+"generated": "2026-12-04T15:12:25+00:00",
 "channel": {
 "title": "Play It By Ear",
-"subscribers": 100,
-"views": 118111,
-"videos": 254,
+"subscribers": 103,
+"views": 125238,
+"videos": 261,
 "daily": [
 {
 "day": "2026-10-17",
@@ -309,8 +309,8 @@
 },
 {
 "day": "2026-11-29",
-"views": 5072,
-"estimatedMinutesWatched": 1206,
+"views": 5046,
+"estimatedMinutesWatched": 1203,
 "subscribersGained": 3,
 "subscribersLost": 0
 },
@@ -320,6 +320,13 @@
 "estimatedMinutesWatched": 953,
 "subscribersGained": 3,
 "subscribersLost": 1
+},
+{
+"day": "2026-12-01",
+"views": 4949,
+"estimatedMinutesWatched": 1290,
+"subscribersGained": 1,
+"subscribersLost": 0
 }
 ]
 },
@@ -339,6 +346,368 @@
 },
 "videos": [
 {
+"id": "_kXSvaAUtLw",
+"title": "Can you name this Pokémon from its sound? (Legendary Pokémon) · Ep. 118 #shorts",
+"published": "2026-12-04T13:55:59Z",
+"pack": "pokemon",
+"format": "short",
+"variant": "announce",
+"theme": "Legendary Pokémon",
+"duration": 30,
+"privacy": "public",
+"views": 19,
+"likes": 0,
+"comments": 1,
+"tier": "deep",
+"fmt": "ladder",
+"mech": "ladder",
+"cue": "sound",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [
+"exp:captions=kinetic*",
+"exp:cry=modern*",
+"exp:cta=score*",
+"exp:hints=two*",
+"exp:ladder2=chip",
+"exp:ladder=dots*",
+"exp:motion=lively",
+"exp:open=punch*",
+"exp:order=dex",
+"exp:series=numbered*",
+"exp:snappy=snappy*",
+"exp:title=question",
+"exp:voice2=liam",
+"exp:voice=liam*"
+],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "18088681697710405",
+"views": 3,
+"reach": 2,
+"likes": 0,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 0,
+"ig_reels_avg_watch_time": 2395
+},
+"facebook": {
+"id": "4215017575458289",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "AJQqXn3wbHE",
+"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
+"published": "2026-12-04T01:58:49Z",
+"pack": "pokemon_or",
+"format": "rapid",
+"variant": null,
+"theme": "Pokémon or Medicine",
+"duration": 34,
+"privacy": "public",
+"views": 951,
+"likes": 13,
+"comments": 3,
+"tier": "known",
+"fmt": "or-medicine-rm",
+"mech": "binary",
+"cue": "word",
+"twist": "cross-domain",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "18183804091465682",
+"views": 1633,
+"reach": 1333,
+"likes": 46,
+"comments": 1,
+"shares": 11,
+"saved": 2,
+"total_interactions": 61,
+"ig_reels_avg_watch_time": 15918
+},
+"facebook": {
+"id": "1039258629222187",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "14afFNQC0w8",
+"title": "Name 7 Pokémon from their sounds (Water-type Pokémon) #shorts",
+"published": "2026-12-03T22:56:22Z",
+"pack": "pokemon",
+"format": "rapid",
+"variant": null,
+"theme": "Water-type Pokémon",
+"duration": 53,
+"privacy": "public",
+"views": 612,
+"likes": 10,
+"comments": 2,
+"tier": "known",
+"fmt": "cries",
+"mech": "rapid",
+"cue": "sound",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [
+"exp:rapidbeat=twice*",
+"exp:rapidlen=seven*",
+"exp:rapidmotion=calm",
+"exp:rapidtail=spoken",
+"exp:rapidvoice=liam"
+],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "17956770294308207",
+"views": 22,
+"reach": 13,
+"likes": 0,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 0,
+"ig_reels_avg_watch_time": 23476
+},
+"facebook": {
+"id": "3865941986897899",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "Dx1WVJ6gSdE",
+"title": "Name 5 Pokémon from their shadows #shorts",
+"published": "2026-12-03T20:58:19Z",
+"pack": "pokemon",
+"format": "rapid",
+"variant": null,
+"theme": "Shadows",
+"duration": 33,
+"privacy": "public",
+"views": 540,
+"likes": 9,
+"comments": 2,
+"tier": "icon",
+"fmt": "shadows",
+"mech": "rapid",
+"cue": "image",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "17974059228076990",
+"views": 302,
+"reach": 251,
+"likes": 6,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 6,
+"ig_reels_avg_watch_time": 11444
+},
+"facebook": {
+"id": "29726686930258867",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "QX2EEFXi8L4",
+"title": "Name 7 Pokémon from their sounds (Psychic-type Pokémon) #shorts",
+"published": "2026-12-03T18:20:49Z",
+"pack": "pokemon",
+"format": "rapid",
+"variant": null,
+"theme": "Psychic-type Pokémon",
+"duration": 52,
+"privacy": "public",
+"views": 356,
+"likes": 9,
+"comments": 1,
+"tier": "known",
+"fmt": "cries",
+"mech": "rapid",
+"cue": "sound",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [
+"exp:rapidbeat=twice*",
+"exp:rapidlen=seven*",
+"exp:rapidtail=spoken",
+"exp:rapidvoice=liam"
+],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "18112112039245900",
+"views": 313,
+"reach": 256,
+"likes": 6,
+"comments": 0,
+"shares": 10,
+"saved": 1,
+"total_interactions": 17,
+"ig_reels_avg_watch_time": 16784
+},
+"facebook": {
+"id": "2337209490466314",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "G23pvFlZZtk",
+"title": "Only real fans know this Pokémon by its sound (Starter Pokémon) · Ep. 117 #shorts",
+"published": "2026-12-03T16:56:47Z",
+"pack": "pokemon",
+"format": "short",
+"variant": "announce",
+"theme": "Starter Pokémon",
+"duration": 30,
+"privacy": "public",
+"views": 430,
+"likes": 11,
+"comments": 1,
+"tier": "icon",
+"fmt": "ladder",
+"mech": "ladder",
+"cue": "sound",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [
+"exp:captions=kinetic*",
+"exp:cry=modern*",
+"exp:cta=score*",
+"exp:hints=two*",
+"exp:ladder2=dots",
+"exp:ladder=dots*",
+"exp:open=punch*",
+"exp:order=cry",
+"exp:series=numbered*",
+"exp:snappy=snappy*",
+"exp:title=challenge",
+"exp:voice2=liam",
+"exp:voice=liam*"
+],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "18104796776178981",
+"views": 1431,
+"reach": 1160,
+"likes": 39,
+"comments": 1,
+"shares": 2,
+"saved": 0,
+"total_interactions": 42,
+"ig_reels_avg_watch_time": 14792
+},
+"facebook": {
+"id": "1734398291358073",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
+"id": "VPzTasOW2JE",
+"title": "Only 1% of fans can name this Pokémon by its sound (Electric-type Pokémon) · Ep. 116 #shorts",
+"published": "2026-12-03T13:58:49Z",
+"pack": "pokemon",
+"format": "short",
+"variant": "announce",
+"theme": "Electric-type Pokémon",
+"duration": 33,
+"privacy": "public",
+"views": 748,
+"likes": 14,
+"comments": 1,
+"tier": "known",
+"fmt": "ladder",
+"mech": "ladder",
+"cue": "sound",
+"twist": "none",
+"avd": null,
+"avp": null,
+"minutes": null,
+"subs": null,
+"tags": [
+"exp:captions=kinetic*",
+"exp:cry=modern*",
+"exp:cta=score*",
+"exp:hints=two*",
+"exp:ladder2=chip",
+"exp:ladder=dots*",
+"exp:open=punch*",
+"exp:order=cry",
+"exp:series=numbered*",
+"exp:snappy=snappy*",
+"exp:title=only1",
+"exp:voice2=liam",
+"exp:voice=liam*"
+],
+"views7d": null,
+"platforms": {
+"instagram": {
+"id": "18020622836977865",
+"views": 1417,
+"reach": 1118,
+"likes": 37,
+"comments": 1,
+"shares": 6,
+"saved": 2,
+"total_interactions": 46,
+"ig_reels_avg_watch_time": 14045
+},
+"facebook": {
+"id": "1587929014393327",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+}
+},
+{
 "id": "jQuDZTXKA2s",
 "title": "Pokémon or dinosaur? Only real fans get 5/5 #shorts",
 "published": "2026-12-03T02:57:52Z",
@@ -348,8 +717,8 @@
 "theme": "Pokémon or Dinosaur",
 "duration": 35,
 "privacy": "public",
-"views": 298,
-"likes": 10,
+"views": 995,
+"likes": 14,
 "comments": 4,
 "tier": "known",
 "fmt": "or-dinosaur",
@@ -365,14 +734,14 @@
 "platforms": {
 "instagram": {
 "id": "18130396814511999",
-"views": 1432,
-"reach": 1187,
-"likes": 65,
-"comments": 3,
-"shares": 8,
-"saved": 3,
-"total_interactions": 82,
-"ig_reels_avg_watch_time": 16433
+"views": 1546,
+"reach": 1269,
+"likes": 70,
+"comments": 2,
+"shares": 10,
+"saved": 5,
+"total_interactions": 90,
+"ig_reels_avg_watch_time": 16556
 },
 "facebook": {
 "id": "3076047106074979",
@@ -392,8 +761,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 33,
 "privacy": "public",
-"views": 693,
-"likes": 16,
+"views": 972,
+"likes": 20,
 "comments": 2,
 "tier": "known",
 "fmt": "or-medicine",
@@ -409,14 +778,14 @@
 "platforms": {
 "instagram": {
 "id": "17929494327204927",
-"views": 1428,
-"reach": 1189,
-"likes": 35,
+"views": 1474,
+"reach": 1236,
+"likes": 38,
 "comments": 0,
 "shares": 4,
-"saved": 2,
-"total_interactions": 42,
-"ig_reels_avg_watch_time": 14731
+"saved": 3,
+"total_interactions": 46,
+"ig_reels_avg_watch_time": 14662
 },
 "facebook": {
 "id": "2599834087203118",
@@ -436,8 +805,8 @@
 "theme": "Pokémon or Tech company?",
 "duration": 34,
 "privacy": "public",
-"views": 299,
-"likes": 11,
+"views": 857,
+"likes": 21,
 "comments": 2,
 "tier": "known",
 "fmt": "or-tech",
@@ -453,14 +822,14 @@
 "platforms": {
 "instagram": {
 "id": "18176523208496554",
-"views": 15,
-"reach": 11,
+"views": 41,
+"reach": 37,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 18468
+"ig_reels_avg_watch_time": 10331
 },
 "facebook": {
 "id": "1088242870895754",
@@ -480,9 +849,9 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 454,
-"likes": 14,
-"comments": 3,
+"views": 995,
+"likes": 22,
+"comments": 4,
 "tier": "known",
 "fmt": "or-medicine",
 "mech": "binary",
@@ -497,14 +866,14 @@
 "platforms": {
 "instagram": {
 "id": "18136552006704271",
-"views": 1424,
-"reach": 1206,
-"likes": 36,
+"views": 1465,
+"reach": 1242,
+"likes": 37,
 "comments": 0,
 "shares": 27,
 "saved": 5,
-"total_interactions": 69,
-"ig_reels_avg_watch_time": 15098
+"total_interactions": 70,
+"ig_reels_avg_watch_time": 14900
 },
 "facebook": {
 "id": "1732352545177883",
@@ -524,8 +893,8 @@
 "theme": "Fire-type Pokémon",
 "duration": 35,
 "privacy": "public",
-"views": 309,
-"likes": 2,
+"views": 501,
+"likes": 6,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -555,14 +924,14 @@
 "platforms": {
 "instagram": {
 "id": "17960065218277970",
-"views": 33,
-"reach": 19,
+"views": 61,
+"reach": 42,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 17313
+"ig_reels_avg_watch_time": 18077
 },
 "facebook": {
 "id": "40946916071588803",
@@ -582,8 +951,8 @@
 "theme": "Generation 1",
 "duration": 33,
 "privacy": "public",
-"views": 428,
-"likes": 2,
+"views": 519,
+"likes": 4,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -613,14 +982,14 @@
 "platforms": {
 "instagram": {
 "id": "18432473602149704",
-"views": 150,
-"reach": 129,
+"views": 179,
+"reach": 150,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 1,
-"ig_reels_avg_watch_time": 11876
+"ig_reels_avg_watch_time": 13218
 },
 "facebook": {
 "id": "4216561225152380",
@@ -640,31 +1009,31 @@
 "theme": "Pokémon or Cheese?",
 "duration": 33,
 "privacy": "public",
-"views": 982,
-"likes": 23,
+"views": 949,
+"likes": 22,
 "comments": 3,
 "tier": "known",
 "fmt": "or-cheese",
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 25,
+"avp": 77.6,
+"minutes": 263,
+"subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18114954620077196",
-"views": 160,
-"reach": 133,
+"views": 185,
+"reach": 154,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 15563
+"ig_reels_avg_watch_time": 14846
 },
 "facebook": {
 "id": "1148789178072786",
@@ -684,18 +1053,18 @@
 "theme": "Generation 3",
 "duration": 48,
 "privacy": "public",
-"views": 621,
-"likes": 8,
+"views": 366,
+"likes": 3,
 "comments": 2,
 "tier": "known",
 "fmt": "cries",
 "mech": "rapid",
 "cue": "sound",
 "twist": "none",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 23,
+"avp": 49.2,
+"minutes": 88,
+"subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
 "exp:rapidlen=seven*",
@@ -706,14 +1075,14 @@
 "platforms": {
 "instagram": {
 "id": "18110604488574081",
-"views": 1338,
-"reach": 1135,
-"likes": 33,
+"views": 1368,
+"reach": 1155,
+"likes": 35,
 "comments": 0,
 "shares": 1,
 "saved": 3,
-"total_interactions": 38,
-"ig_reels_avg_watch_time": 16215
+"total_interactions": 40,
+"ig_reels_avg_watch_time": 16383
 },
 "facebook": {
 "id": "1716425056503309",
@@ -733,31 +1102,31 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 973,
-"likes": 21,
+"views": 961,
+"likes": 20,
 "comments": 4,
 "tier": "known",
 "fmt": "or-medicine-rm",
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 27,
+"avp": 80.4,
+"minutes": 290,
+"subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "17970008604229334",
-"views": 1468,
-"reach": 1231,
+"views": 1493,
+"reach": 1252,
 "likes": 22,
 "comments": 0,
 "shares": 15,
 "saved": 2,
 "total_interactions": 39,
-"ig_reels_avg_watch_time": 13876
+"ig_reels_avg_watch_time": 13769
 },
 "facebook": {
 "id": "4588420884741295",
@@ -777,7 +1146,7 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 11,
+"views": 7,
 "likes": 0,
 "comments": 1,
 "tier": "known",
@@ -785,23 +1154,23 @@
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 27,
+"avp": 80.6,
+"minutes": 2,
+"subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18104094992390995",
-"views": 1318,
-"reach": 1102,
+"views": 1334,
+"reach": 1115,
 "likes": 53,
 "comments": 0,
 "shares": 19,
 "saved": 6,
 "total_interactions": 78,
-"ig_reels_avg_watch_time": 16165
+"ig_reels_avg_watch_time": 16036
 },
 "facebook": {
 "id": "1146153698310922",
@@ -821,18 +1190,18 @@
 "theme": "Generation 4",
 "duration": 36,
 "privacy": "public",
-"views": 307,
-"likes": 13,
+"views": 176,
+"likes": 3,
 "comments": 2,
 "tier": "deep",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 22,
+"avp": 63.5,
+"minutes": 31,
+"subs": 0,
 "tags": [
 "exp:captions=kinetic*",
 "exp:cry=modern*",
@@ -852,14 +1221,14 @@
 "platforms": {
 "instagram": {
 "id": "17995064771858002",
-"views": 177,
-"reach": 138,
+"views": 197,
+"reach": 152,
 "likes": 4,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 4,
-"ig_reels_avg_watch_time": 12498
+"ig_reels_avg_watch_time": 12755
 },
 "facebook": {
 "id": "1963242478391561",
@@ -879,18 +1248,18 @@
 "theme": "Grass-type Pokémon",
 "duration": 30,
 "privacy": "public",
-"views": 452,
-"likes": 13,
-"comments": 1,
+"views": 211,
+"likes": 7,
+"comments": 2,
 "tier": "known",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": null,
-"avp": null,
-"minutes": null,
-"subs": null,
+"avd": 21,
+"avp": 73.2,
+"minutes": 34,
+"subs": 1,
 "tags": [
 "exp:captions=kinetic*",
 "exp:cry=modern*",
@@ -910,14 +1279,14 @@
 "platforms": {
 "instagram": {
 "id": "18001933706829001",
-"views": 1458,
-"reach": 1149,
+"views": 1480,
+"reach": 1163,
 "likes": 32,
 "comments": 1,
 "shares": 1,
 "saved": 1,
 "total_interactions": 37,
-"ig_reels_avg_watch_time": 13688
+"ig_reels_avg_watch_time": 13755
 },
 "facebook": {
 "id": "1704052274434638",
@@ -937,31 +1306,31 @@
 "theme": "A or B?",
 "duration": 37,
 "privacy": "public",
-"views": 701,
-"likes": 12,
-"comments": 2,
+"views": 902,
+"likes": 17,
+"comments": 3,
 "tier": "known",
 "fmt": "or-pair",
 "mech": "binary",
 "cue": "sound",
 "twist": "none",
 "avd": 25,
-"avp": 68.6,
-"minutes": 184,
+"avp": 69.1,
+"minutes": 240,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18119729495089293",
-"views": 1481,
-"reach": 1258,
+"views": 1495,
+"reach": 1269,
 "likes": 55,
 "comments": 3,
 "shares": 5,
 "saved": 3,
 "total_interactions": 66,
-"ig_reels_avg_watch_time": 30911
+"ig_reels_avg_watch_time": 30936
 },
 "facebook": {
 "id": "2733889617045166",
@@ -981,8 +1350,8 @@
 "theme": "Generation 2",
 "duration": 48,
 "privacy": "public",
-"views": 238,
-"likes": 1,
+"views": 527,
+"likes": 6,
 "comments": 2,
 "tier": "known",
 "fmt": "cries",
@@ -990,8 +1359,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 23,
-"avp": 48.9,
-"minutes": 56,
+"avp": 49.7,
+"minutes": 123,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -1003,14 +1372,14 @@
 "platforms": {
 "instagram": {
 "id": "17992823235081598",
-"views": 1447,
-"reach": 1221,
+"views": 1457,
+"reach": 1229,
 "likes": 38,
 "comments": 0,
 "shares": 5,
 "saved": 2,
 "total_interactions": 46,
-"ig_reels_avg_watch_time": 17611
+"ig_reels_avg_watch_time": 17679
 },
 "facebook": {
 "id": "1132610406238956",
@@ -1030,17 +1399,17 @@
 "theme": "Pokémon Mix",
 "duration": 53,
 "privacy": "public",
-"views": 380,
-"likes": 6,
-"comments": 1,
+"views": 633,
+"likes": 8,
+"comments": 2,
 "tier": "icon",
 "fmt": "cries-busy",
 "mech": "rapid",
 "cue": "sound",
 "twist": "busy-background",
-"avd": 29,
-"avp": 55.1,
-"minutes": 121,
+"avd": 28,
+"avp": 54.2,
+"minutes": 189,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -1050,14 +1419,14 @@
 "platforms": {
 "instagram": {
 "id": "18475440085141764",
-"views": 91,
-"reach": 60,
+"views": 98,
+"reach": 66,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 27082
+"ig_reels_avg_watch_time": 29007
 },
 "facebook": {
 "id": "1161468646466180",
@@ -1077,31 +1446,31 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 504,
-"likes": 19,
+"views": 1131,
+"likes": 31,
 "comments": 3,
 "tier": "known",
 "fmt": "or-medicine",
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": 28,
-"avp": 82.8,
-"minutes": 160,
+"avd": 27,
+"avp": 81.2,
+"minutes": 338,
 "subs": 1,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "17960051439321346",
-"views": 1529,
-"reach": 1312,
+"views": 1535,
+"reach": 1320,
 "likes": 40,
 "comments": 1,
 "shares": 18,
 "saved": 5,
 "total_interactions": 64,
-"ig_reels_avg_watch_time": 14569
+"ig_reels_avg_watch_time": 14525
 },
 "facebook": {
 "id": "1097759496558557",
@@ -1121,17 +1490,17 @@
 "theme": "Dragon-type Pokémon",
 "duration": 27,
 "privacy": "public",
-"views": 296,
-"likes": 5,
+"views": 571,
+"likes": 7,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 19,
-"avp": 73.4,
-"minutes": 52,
+"avd": 18,
+"avp": 69.9,
+"minutes": 96,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -1151,14 +1520,14 @@
 "platforms": {
 "instagram": {
 "id": "18143387233537489",
-"views": 1528,
-"reach": 1223,
+"views": 1537,
+"reach": 1231,
 "likes": 53,
 "comments": 3,
 "shares": 3,
 "saved": 10,
 "total_interactions": 74,
-"ig_reels_avg_watch_time": 11170
+"ig_reels_avg_watch_time": 11165
 },
 "facebook": {
 "id": "1905630394183259",
@@ -1178,17 +1547,17 @@
 "theme": "Psychic-type Pokémon",
 "duration": 29,
 "privacy": "public",
-"views": 320,
-"likes": 5,
-"comments": 1,
+"views": 460,
+"likes": 8,
+"comments": 2,
 "tier": "deep",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
 "avd": 20,
-"avp": 71.2,
-"minutes": 63,
+"avp": 71.4,
+"minutes": 92,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -1208,14 +1577,14 @@
 "platforms": {
 "instagram": {
 "id": "18194277409362695",
-"views": 1564,
-"reach": 1238,
+"views": 1571,
+"reach": 1245,
 "likes": 29,
 "comments": 0,
 "shares": 1,
 "saved": 2,
 "total_interactions": 33,
-"ig_reels_avg_watch_time": 13721
+"ig_reels_avg_watch_time": 13762
 },
 "facebook": {
 "id": "30354653190801980",
@@ -1235,7 +1604,7 @@
 "theme": "Water-type Pokémon",
 "duration": 364,
 "privacy": "public",
-"views": 7,
+"views": 22,
 "likes": 0,
 "comments": 0,
 "tier": null,
@@ -1243,9 +1612,9 @@
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 67,
-"avp": 18.6,
-"minutes": 7,
+"avd": 184,
+"avp": 50.5,
+"minutes": 31,
 "subs": 0,
 "tags": [
 "exp:thumb=sil"
@@ -1270,7 +1639,7 @@
 "theme": "Pokémon or IKEA?",
 "duration": 33,
 "privacy": "public",
-"views": 921,
+"views": 976,
 "likes": 24,
 "comments": 2,
 "tier": "known",
@@ -1279,22 +1648,22 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 24,
-"avp": 75.3,
-"minutes": 257,
+"avp": 75.4,
+"minutes": 276,
 "subs": 1,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18120104165045955",
-"views": 1845,
-"reach": 1576,
+"views": 1850,
+"reach": 1582,
 "likes": 42,
 "comments": 0,
 "shares": 5,
 "saved": 2,
 "total_interactions": 52,
-"ig_reels_avg_watch_time": 14980
+"ig_reels_avg_watch_time": 14939
 },
 "facebook": {
 "id": "1088283917605354",
@@ -1314,7 +1683,7 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 1019,
+"views": 1021,
 "likes": 24,
 "comments": 9,
 "tier": "known",
@@ -1323,22 +1692,22 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 29,
-"avp": 86.2,
-"minutes": 324,
+"avp": 86.5,
+"minutes": 326,
 "subs": 1,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18004651059010322",
-"views": 1543,
-"reach": 1275,
+"views": 1546,
+"reach": 1277,
 "likes": 47,
 "comments": 0,
 "shares": 18,
 "saved": 5,
 "total_interactions": 70,
-"ig_reels_avg_watch_time": 15051
+"ig_reels_avg_watch_time": 15019
 },
 "facebook": {
 "id": "1006465452010053",
@@ -1358,8 +1727,8 @@
 "theme": "Pokédex entries",
 "duration": 30,
 "privacy": "public",
-"views": 928,
-"likes": 15,
+"views": 1009,
+"likes": 13,
 "comments": 3,
 "tier": "icon",
 "fmt": "dex-only",
@@ -1367,22 +1736,22 @@
 "cue": "text",
 "twist": "none",
 "avd": 19,
-"avp": 66.3,
-"minutes": 193,
+"avp": 65.7,
+"minutes": 204,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "17913948438575600",
-"views": 1408,
-"reach": 1191,
+"views": 1413,
+"reach": 1196,
 "likes": 30,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 32,
-"ig_reels_avg_watch_time": 12075
+"ig_reels_avg_watch_time": 12093
 },
 "facebook": {
 "id": "1830304578233072",
@@ -1402,7 +1771,7 @@
 "theme": "Pokémon or…?",
 "duration": 320,
 "privacy": "public",
-"views": 1,
+"views": 2,
 "likes": 0,
 "comments": 0,
 "tier": null,
@@ -1410,8 +1779,8 @@
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": 25,
-"avp": 8.1,
+"avd": 27,
+"avp": 8.4,
 "minutes": 0,
 "subs": 0,
 "tags": [],
@@ -1435,7 +1804,7 @@
 "theme": "Ghost-type Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 361,
+"views": 373,
 "likes": 5,
 "comments": 1,
 "tier": "known",
@@ -1444,8 +1813,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 18,
-"avp": 70.0,
-"minutes": 62,
+"avp": 69.5,
+"minutes": 63,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -1463,14 +1832,14 @@
 "platforms": {
 "instagram": {
 "id": "18382511665242276",
-"views": 90,
-"reach": 65,
+"views": 95,
+"reach": 69,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 1,
-"ig_reels_avg_watch_time": 19376
+"ig_reels_avg_watch_time": 19537
 },
 "facebook": {
 "id": "1078984055153502",
@@ -1490,7 +1859,7 @@
 "theme": "Pokémon or…?",
 "duration": 324,
 "privacy": "public",
-"views": 48,
+"views": 65,
 "likes": 0,
 "comments": 0,
 "tier": null,
@@ -1498,9 +1867,9 @@
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
-"avd": 74,
-"avp": 22.9,
-"minutes": 22,
+"avd": 70,
+"avp": 21.7,
+"minutes": 28,
 "subs": 0,
 "tags": [],
 "views7d": null
@@ -1515,17 +1884,17 @@
 "theme": "Fire-type Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 894,
-"likes": 19,
+"views": 1033,
+"likes": 20,
 "comments": 3,
 "tier": "known",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 21,
-"avp": 82.4,
-"minutes": 184,
+"avd": 20,
+"avp": 80.8,
+"minutes": 207,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -1543,14 +1912,14 @@
 "platforms": {
 "instagram": {
 "id": "18082800179737968",
-"views": 236,
-"reach": 188,
+"views": 240,
+"reach": 192,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 11765
+"ig_reels_avg_watch_time": 11993
 },
 "facebook": {
 "id": "1696240758882945",
@@ -1570,7 +1939,7 @@
 "theme": "Starter Pokémon",
 "duration": 29,
 "privacy": "public",
-"views": 916,
+"views": 919,
 "likes": 17,
 "comments": 1,
 "tier": "icon",
@@ -1580,7 +1949,7 @@
 "twist": "none",
 "avd": 19,
 "avp": 66.4,
-"minutes": 167,
+"minutes": 168,
 "subs": 2,
 "tags": [
 "exp:captions=kinetic*",
@@ -1598,14 +1967,14 @@
 "platforms": {
 "instagram": {
 "id": "18029294123924251",
-"views": 1598,
-"reach": 1294,
+"views": 1605,
+"reach": 1297,
 "likes": 37,
 "comments": 0,
 "shares": 0,
 "saved": 3,
 "total_interactions": 41,
-"ig_reels_avg_watch_time": 12718
+"ig_reels_avg_watch_time": 12742
 },
 "facebook": {
 "id": "1147176228240325",
@@ -1625,8 +1994,8 @@
 "theme": "Shadows",
 "duration": 33,
 "privacy": "public",
-"views": 1010,
-"likes": 16,
+"views": 1014,
+"likes": 17,
 "comments": 6,
 "tier": "known",
 "fmt": "shadows",
@@ -1635,21 +2004,21 @@
 "twist": "none",
 "avd": 24,
 "avp": 75.4,
-"minutes": 224,
+"minutes": 226,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18210641380372471",
-"views": 257,
-"reach": 226,
+"views": 258,
+"reach": 227,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 11590
+"ig_reels_avg_watch_time": 11676
 },
 "facebook": {
 "id": "1854320202241282",
@@ -1669,7 +2038,7 @@
 "theme": "Pokémon or Medicine?",
 "duration": 36,
 "privacy": "public",
-"views": 29,
+"views": 34,
 "likes": 0,
 "comments": 1,
 "tier": "known",
@@ -1678,22 +2047,22 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 26,
-"avp": 73.4,
-"minutes": 10,
+"avp": 74.4,
+"minutes": 11,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "17968424451226405",
-"views": 1487,
-"reach": 1251,
+"views": 1489,
+"reach": 1253,
 "likes": 43,
 "comments": 0,
 "shares": 12,
 "saved": 4,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 15593
+"ig_reels_avg_watch_time": 15573
 },
 "facebook": {
 "id": "1137168109211844",
@@ -1713,8 +2082,8 @@
 "theme": "A or B?",
 "duration": 35,
 "privacy": "public",
-"views": 1050,
-"likes": 24,
+"views": 1057,
+"likes": 25,
 "comments": 1,
 "tier": "known",
 "fmt": "or-pair",
@@ -1722,21 +2091,21 @@
 "cue": "sound",
 "twist": "none",
 "avd": 26,
-"avp": 76.5,
-"minutes": 295,
+"avp": 76.4,
+"minutes": 298,
 "subs": 1,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "17914186938664454",
-"views": 3633,
-"reach": 2954,
-"likes": 136,
+"views": 3652,
+"reach": 2971,
+"likes": 135,
 "comments": 3,
 "shares": 22,
 "saved": 16,
-"total_interactions": 180,
+"total_interactions": 179,
 "ig_reels_avg_watch_time": 17262
 },
 "facebook": {
@@ -1757,7 +2126,7 @@
 "theme": "Slowed-down cries",
 "duration": 49,
 "privacy": "public",
-"views": 755,
+"views": 757,
 "likes": 10,
 "comments": 5,
 "tier": "icon",
@@ -1767,21 +2136,21 @@
 "twist": "speed",
 "avd": 25,
 "avp": 51.3,
-"minutes": 169,
+"minutes": 170,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18113507738204468",
-"views": 1297,
-"reach": 1124,
+"views": 1298,
+"reach": 1126,
 "likes": 25,
 "comments": 0,
 "shares": 6,
 "saved": 1,
 "total_interactions": 32,
-"ig_reels_avg_watch_time": 18804
+"ig_reels_avg_watch_time": 18827
 },
 "facebook": {
 "id": "2242894822927481",
@@ -1801,8 +2170,8 @@
 "theme": "Generation 4",
 "duration": 26,
 "privacy": "public",
-"views": 1007,
-"likes": 14,
+"views": 1011,
+"likes": 15,
 "comments": 3,
 "tier": "deep",
 "fmt": "ladder",
@@ -1810,8 +2179,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 18,
-"avp": 72.2,
-"minutes": 176,
+"avp": 72.1,
+"minutes": 177,
 "subs": 3,
 "tags": [
 "exp:captions=kinetic*",
@@ -1829,14 +2198,14 @@
 "platforms": {
 "instagram": {
 "id": "17956225440343040",
-"views": 1563,
-"reach": 1238,
+"views": 1569,
+"reach": 1241,
 "likes": 33,
 "comments": 0,
 "shares": 11,
 "saved": 0,
 "total_interactions": 44,
-"ig_reels_avg_watch_time": 12037
+"ig_reels_avg_watch_time": 12065
 },
 "facebook": {
 "id": "1686064446545733",
@@ -1856,17 +2225,17 @@
 "theme": "Grass-type Pokémon",
 "duration": 31,
 "privacy": "public",
-"views": 19,
-"likes": 0,
+"views": 22,
+"likes": 1,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 17,
-"avp": 56.2,
-"minutes": 3,
+"avd": 18,
+"avp": 58.4,
+"minutes": 4,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -1884,14 +2253,14 @@
 "platforms": {
 "instagram": {
 "id": "18144105044503896",
-"views": 270,
-"reach": 225,
+"views": 277,
+"reach": 228,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 6,
-"ig_reels_avg_watch_time": 14068
+"ig_reels_avg_watch_time": 14221
 },
 "facebook": {
 "id": "1828047788526551",
@@ -1911,17 +2280,17 @@
 "theme": "Pokémon Mix",
 "duration": 56,
 "privacy": "public",
-"views": 769,
-"likes": 7,
+"views": 777,
+"likes": 9,
 "comments": 1,
 "tier": "known",
 "fmt": "cries-busy",
 "mech": "rapid",
 "cue": "sound",
 "twist": "busy-background",
-"avd": 30,
-"avp": 54.8,
-"minutes": 233,
+"avd": 31,
+"avp": 55.5,
+"minutes": 239,
 "subs": 1,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -1931,14 +2300,14 @@
 "platforms": {
 "instagram": {
 "id": "18170305114421277",
-"views": 129,
-"reach": 89,
+"views": 130,
+"reach": 90,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 31019
+"ig_reels_avg_watch_time": 31258
 },
 "facebook": {
 "id": "1091651250572882",
@@ -1958,8 +2327,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 989,
-"likes": 23,
+"views": 991,
+"likes": 24,
 "comments": 7,
 "tier": "known",
 "fmt": "or-medicine",
@@ -1968,21 +2337,21 @@
 "twist": "cross-domain",
 "avd": 27,
 "avp": 81.5,
-"minutes": 316,
+"minutes": 317,
 "subs": 1,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18109409636203459",
-"views": 1962,
+"views": 1967,
 "reach": 1648,
 "likes": 52,
 "comments": 2,
 "shares": 19,
 "saved": 4,
 "total_interactions": 77,
-"ig_reels_avg_watch_time": 15131
+"ig_reels_avg_watch_time": 15108
 },
 "facebook": {
 "id": "1148171234244601",
@@ -2003,7 +2372,7 @@
 "duration": 35,
 "privacy": "public",
 "views": 991,
-"likes": 12,
+"likes": 13,
 "comments": 3,
 "tier": "icon",
 "fmt": "shadows",
@@ -2011,22 +2380,22 @@
 "cue": "image",
 "twist": "none",
 "avd": 23,
-"avp": 67.8,
-"minutes": 243,
+"avp": 67.9,
+"minutes": 244,
 "subs": 4,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18108156275640179",
-"views": 1382,
-"reach": 1192,
+"views": 1384,
+"reach": 1194,
 "likes": 42,
 "comments": 0,
 "shares": 2,
 "saved": 1,
 "total_interactions": 45,
-"ig_reels_avg_watch_time": 12487
+"ig_reels_avg_watch_time": 12495
 },
 "facebook": {
 "id": "1657701899382457",
@@ -2046,8 +2415,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 993,
-"likes": 17,
+"views": 998,
+"likes": 18,
 "comments": 7,
 "tier": "known",
 "fmt": "or-medicine",
@@ -2055,22 +2424,22 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 26,
-"avp": 78.1,
-"minutes": 312,
+"avp": 78.0,
+"minutes": 313,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18037630964815219",
-"views": 215,
-"reach": 189,
+"views": 217,
+"reach": 190,
 "likes": 5,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 6,
-"ig_reels_avg_watch_time": 13709
+"ig_reels_avg_watch_time": 13818
 },
 "facebook": {
 "id": "1470601528568463",
@@ -2090,8 +2459,8 @@
 "theme": "Water-type Pokémon",
 "duration": 27,
 "privacy": "public",
-"views": 1003,
-"likes": 15,
+"views": 1005,
+"likes": 16,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -2100,7 +2469,7 @@
 "twist": "none",
 "avd": 18,
 "avp": 68.5,
-"minutes": 193,
+"minutes": 194,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -2118,14 +2487,14 @@
 "platforms": {
 "instagram": {
 "id": "17967616983228981",
-"views": 1416,
-"reach": 1136,
+"views": 1419,
+"reach": 1140,
 "likes": 38,
 "comments": 0,
 "shares": 5,
 "saved": 0,
 "total_interactions": 43,
-"ig_reels_avg_watch_time": 12340
+"ig_reels_avg_watch_time": 12358
 },
 "facebook": {
 "id": "1177501668004813",
@@ -2145,8 +2514,8 @@
 "theme": "Psychic-type Pokémon",
 "duration": 28,
 "privacy": "public",
-"views": 20,
-"likes": 0,
+"views": 22,
+"likes": 1,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -2154,8 +2523,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 23,
-"avp": 85.1,
-"minutes": 2,
+"avp": 83.1,
+"minutes": 3,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -2173,14 +2542,14 @@
 "platforms": {
 "instagram": {
 "id": "18110185655253155",
-"views": 1470,
-"reach": 1148,
+"views": 1474,
+"reach": 1151,
 "likes": 22,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 23,
-"ig_reels_avg_watch_time": 12846
+"ig_reels_avg_watch_time": 12901
 },
 "facebook": {
 "id": "1896705831471424",
@@ -2200,8 +2569,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 35,
 "privacy": "public",
-"views": 1077,
-"likes": 26,
+"views": 1080,
+"likes": 27,
 "comments": 4,
 "tier": "known",
 "fmt": "or-medicine-rm",
@@ -2210,21 +2579,21 @@
 "twist": "cross-domain",
 "avd": 27,
 "avp": 78.7,
-"minutes": 339,
+"minutes": 340,
 "subs": 0,
 "tags": [],
 "views7d": null,
 "platforms": {
 "instagram": {
 "id": "18030645386865939",
-"views": 286,
-"reach": 234,
+"views": 287,
+"reach": 235,
 "likes": 3,
 "comments": 0,
 "shares": 4,
 "saved": 1,
 "total_interactions": 8,
-"ig_reels_avg_watch_time": 13513
+"ig_reels_avg_watch_time": 13588
 },
 "facebook": {
 "id": "2364869297646348",
@@ -2244,8 +2613,8 @@
 "theme": "Kanto Gym Leaders' Pokémon",
 "duration": 58,
 "privacy": "public",
-"views": 546,
-"likes": 8,
+"views": 548,
+"likes": 9,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
@@ -2254,7 +2623,7 @@
 "twist": "none",
 "avd": 28,
 "avp": 48.7,
-"minutes": 146,
+"minutes": 147,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -2262,18 +2631,18 @@
 "exp:rapidtail=spoken",
 "exp:rapidvoice=coral"
 ],
-"views7d": null,
+"views7d": 548,
 "platforms": {
 "instagram": {
 "id": "18200479063385656",
-"views": 1478,
-"reach": 1245,
+"views": 1479,
+"reach": 1247,
 "likes": 19,
 "comments": 1,
 "shares": 4,
 "saved": 3,
 "total_interactions": 28,
-"ig_reels_avg_watch_time": 18371
+"ig_reels_avg_watch_time": 18399
 },
 "facebook": {
 "id": "1712425263587291",
@@ -2293,8 +2662,8 @@
 "theme": "Pokémon or Dinosaur?",
 "duration": 35,
 "privacy": "public",
-"views": 993,
-"likes": 14,
+"views": 995,
+"likes": 15,
 "comments": 4,
 "tier": "known",
 "fmt": "or-dinosaur",
@@ -2306,18 +2675,18 @@
 "minutes": 304,
 "subs": 2,
 "tags": [],
-"views7d": null,
+"views7d": 995,
 "platforms": {
 "instagram": {
 "id": "18135377983765403",
-"views": 1431,
+"views": 1433,
 "reach": 1200,
 "likes": 34,
 "comments": 0,
 "shares": 6,
 "saved": 2,
 "total_interactions": 43,
-"ig_reels_avg_watch_time": 14967
+"ig_reels_avg_watch_time": 14955
 },
 "facebook": {
 "id": "1745830516943051",
@@ -2337,8 +2706,8 @@
 "theme": "Pokémon Mix",
 "duration": 55,
 "privacy": "public",
-"views": 926,
-"likes": 22,
+"views": 930,
+"likes": 23,
 "comments": 3,
 "tier": "known",
 "fmt": "cries",
@@ -2346,8 +2715,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 29,
-"avp": 53.4,
-"minutes": 274,
+"avp": 53.5,
+"minutes": 276,
 "subs": 1,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -2355,7 +2724,7 @@
 "exp:rapidtail=spoken",
 "exp:rapidvoice=liam"
 ],
-"views7d": null,
+"views7d": 930,
 "platforms": {
 "instagram": {
 "id": "18156435280526646",
@@ -2366,7 +2735,7 @@
 "shares": 5,
 "saved": 5,
 "total_interactions": 36,
-"ig_reels_avg_watch_time": 19368
+"ig_reels_avg_watch_time": 19371
 },
 "facebook": {
 "id": "1449068930187590",
@@ -2386,8 +2755,8 @@
 "theme": "Bug-type Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 920,
-"likes": 11,
+"views": 921,
+"likes": 12,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -2395,7 +2764,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 18,
-"avp": 69.8,
+"avp": 69.7,
 "minutes": 165,
 "subs": 1,
 "tags": [
@@ -2410,18 +2779,18 @@
 "exp:snappy=snappy*",
 "exp:voice=liam*"
 ],
-"views7d": null,
+"views7d": 921,
 "platforms": {
 "instagram": {
 "id": "18146100577609421",
-"views": 1517,
-"reach": 1205,
+"views": 1518,
+"reach": 1206,
 "likes": 36,
 "comments": 0,
 "shares": 1,
 "saved": 2,
 "total_interactions": 39,
-"ig_reels_avg_watch_time": 12117
+"ig_reels_avg_watch_time": 12126
 },
 "facebook": {
 "id": "1886086859498351",
@@ -2441,8 +2810,8 @@
 "theme": "Generation 1",
 "duration": 32,
 "privacy": "public",
-"views": 889,
-"likes": 9,
+"views": 892,
+"likes": 10,
 "comments": 2,
 "tier": "known",
 "fmt": "ladder",
@@ -2451,7 +2820,7 @@
 "twist": "none",
 "avd": 23,
 "avp": 72.3,
-"minutes": 189,
+"minutes": 190,
 "subs": 0,
 "tags": [
 "exp:captions=kinetic*",
@@ -2465,18 +2834,18 @@
 "exp:snappy=snappy*",
 "exp:voice=liam*"
 ],
-"views7d": null,
+"views7d": 892,
 "platforms": {
 "instagram": {
 "id": "18084044846447110",
-"views": 1487,
-"reach": 1191,
+"views": 1489,
+"reach": 1193,
 "likes": 38,
 "comments": 0,
 "shares": 3,
 "saved": 2,
 "total_interactions": 44,
-"ig_reels_avg_watch_time": 13822
+"ig_reels_avg_watch_time": 13809
 },
 "facebook": {
 "id": "2068464546996468",
@@ -2496,8 +2865,8 @@
 "theme": "Pokémon or IKEA?",
 "duration": 34,
 "privacy": "public",
-"views": 1056,
-"likes": 11,
+"views": 1058,
+"likes": 12,
 "comments": 4,
 "tier": "known",
 "fmt": "or-ikea",
@@ -2505,11 +2874,11 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 24,
-"avp": 73.2,
-"minutes": 276,
+"avp": 73.3,
+"minutes": 277,
 "subs": 0,
 "tags": [],
-"views7d": null,
+"views7d": 43,
 "platforms": {
 "instagram": {
 "id": "18016869479995492",
@@ -2540,8 +2909,8 @@
 "theme": "Slowed-down cries",
 "duration": 48,
 "privacy": "public",
-"views": 418,
-"likes": 4,
+"views": 422,
+"likes": 5,
 "comments": 1,
 "tier": "icon",
 "fmt": "slow",
@@ -2549,11 +2918,11 @@
 "cue": "sound",
 "twist": "speed",
 "avd": 21,
-"avp": 44.2,
-"minutes": 67,
+"avp": 44.1,
+"minutes": 69,
 "subs": 0,
 "tags": [],
-"views7d": 418,
+"views7d": 422,
 "platforms": {
 "instagram": {
 "id": "17980968117171141",
@@ -2584,8 +2953,8 @@
 "theme": "Pokédex entries",
 "duration": 30,
 "privacy": "public",
-"views": 841,
-"likes": 12,
+"views": 843,
+"likes": 13,
 "comments": 2,
 "tier": "icon",
 "fmt": "dex-only",
@@ -2593,11 +2962,11 @@
 "cue": "text",
 "twist": "none",
 "avd": 25,
-"avp": 85.9,
-"minutes": 212,
+"avp": 86,
+"minutes": 213,
 "subs": 0,
 "tags": [],
-"views7d": 841,
+"views7d": 843,
 "platforms": {
 "instagram": {
 "id": "18183547237432975",
@@ -2628,8 +2997,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 1009,
-"likes": 25,
+"views": 1011,
+"likes": 26,
 "comments": 4,
 "tier": "known",
 "fmt": "or-medicine",
@@ -2637,22 +3006,22 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 26,
-"avp": 78.9,
-"minutes": 298,
+"avp": 79.0,
+"minutes": 299,
 "subs": 1,
 "tags": [],
-"views7d": 1009,
+"views7d": 1011,
 "platforms": {
 "instagram": {
 "id": "17934756192163024",
-"views": 196,
-"reach": 169,
+"views": 197,
+"reach": 170,
 "likes": 4,
 "comments": 1,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 12231
+"ig_reels_avg_watch_time": 12190
 },
 "facebook": {
 "id": "1200540372660384",
@@ -2672,8 +3041,8 @@
 "theme": "Grass-type Pokémon",
 "duration": 32,
 "privacy": "public",
-"views": 829,
-"likes": 12,
+"views": 831,
+"likes": 13,
 "comments": 2,
 "tier": "known",
 "fmt": "ladder",
@@ -2681,8 +3050,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 18,
-"avp": 57.0,
-"minutes": 148,
+"avp": 57.3,
+"minutes": 149,
 "subs": 1,
 "tags": [
 "exp:captions=kinetic*",
@@ -2696,7 +3065,7 @@
 "exp:snappy=snappy*",
 "exp:voice=liam*"
 ],
-"views7d": 829,
+"views7d": 831,
 "platforms": {
 "instagram": {
 "id": "18126923782938252",
@@ -2727,8 +3096,8 @@
 "theme": "Dragon-type Pokémon",
 "duration": 33,
 "privacy": "public",
-"views": 485,
-"likes": 6,
+"views": 486,
+"likes": 7,
 "comments": 2,
 "tier": "icon",
 "fmt": "ladder",
@@ -2736,7 +3105,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 22,
-"avp": 67.4,
+"avp": 67.2,
 "minutes": 110,
 "subs": 0,
 "tags": [
@@ -2751,7 +3120,7 @@
 "exp:snappy=snappy*",
 "exp:voice=liam*"
 ],
-"views7d": 485,
+"views7d": 486,
 "platforms": {
 "instagram": {
 "id": "18119266358101503",
@@ -2782,8 +3151,8 @@
 "theme": "Pokémon or Tech company?",
 "duration": 35,
 "privacy": "public",
-"views": 1037,
-"likes": 18,
+"views": 1038,
+"likes": 19,
 "comments": 4,
 "tier": "known",
 "fmt": "or-tech",
@@ -2795,7 +3164,7 @@
 "minutes": 269,
 "subs": 0,
 "tags": [],
-"views7d": 88,
+"views7d": 89,
 "platforms": {
 "instagram": {
 "id": "18122649688972722",
@@ -2826,8 +3195,8 @@
 "theme": "Electric-type Pokémon",
 "duration": 53,
 "privacy": "public",
-"views": 1025,
-"likes": 25,
+"views": 1026,
+"likes": 26,
 "comments": 4,
 "tier": "icon",
 "fmt": "cries",
@@ -2835,8 +3204,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 26,
-"avp": 49.5,
-"minutes": 281,
+"avp": 49.6,
+"minutes": 282,
 "subs": 3,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -2856,8 +3225,8 @@
 "theme": "Pokémon or Cheese?",
 "duration": 34,
 "privacy": "public",
-"views": 1023,
-"likes": 14,
+"views": 1024,
+"likes": 15,
 "comments": 2,
 "tier": "known",
 "fmt": "or-cheese",
@@ -2866,21 +3235,21 @@
 "twist": "cross-domain",
 "avd": 27,
 "avp": 79.8,
-"minutes": 305,
+"minutes": 306,
 "subs": 0,
 "tags": [],
 "views7d": 1023,
 "platforms": {
 "instagram": {
 "id": "18082133738742593",
-"views": 213,
-"reach": 184,
+"views": 214,
+"reach": 185,
 "likes": 3,
 "comments": 1,
 "shares": 3,
 "saved": 0,
 "total_interactions": 7,
-"ig_reels_avg_watch_time": 14856
+"ig_reels_avg_watch_time": 14776
 },
 "facebook": {
 "id": "1085949061122233",
@@ -2900,16 +3269,16 @@
 "theme": "Then & Now cries",
 "duration": 40,
 "privacy": "public",
-"views": 33,
-"likes": 0,
+"views": 34,
+"likes": 1,
 "comments": 1,
 "tier": "icon",
 "fmt": "then-now",
 "mech": "rapid",
 "cue": "sound",
 "twist": "nostalgia",
-"avd": 17,
-"avp": 44.8,
+"avd": 18,
+"avp": 47.4,
 "minutes": 7,
 "subs": 0,
 "tags": [],
@@ -2944,8 +3313,8 @@
 "theme": "Generation 3",
 "duration": 31,
 "privacy": "public",
-"views": 39,
-"likes": 0,
+"views": 40,
+"likes": 1,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -2972,14 +3341,14 @@
 "platforms": {
 "instagram": {
 "id": "18651291430016700",
-"views": 201,
-"reach": 160,
+"views": 202,
+"reach": 161,
 "likes": 2,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 13242
+"ig_reels_avg_watch_time": 13190
 },
 "facebook": {
 "id": "2073174224085955",
@@ -2999,8 +3368,8 @@
 "theme": "Legendary Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 983,
-"likes": 10,
+"views": 984,
+"likes": 11,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -3027,14 +3396,14 @@
 "platforms": {
 "instagram": {
 "id": "18018800351751258",
-"views": 81,
-"reach": 52,
+"views": 82,
+"reach": 53,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 16353
+"ig_reels_avg_watch_time": 16384
 },
 "facebook": {
 "id": "2393249391517173",
@@ -3054,8 +3423,8 @@
 "theme": "Slowed-down cries",
 "duration": 48,
 "privacy": "public",
-"views": 318,
-"likes": 3,
+"views": 320,
+"likes": 4,
 "comments": 1,
 "tier": "known",
 "fmt": "slow",
@@ -3063,8 +3432,8 @@
 "cue": "sound",
 "twist": "speed",
 "avd": 21,
-"avp": 44.9,
-"minutes": 62,
+"avp": 45.2,
+"minutes": 63,
 "subs": 0,
 "tags": [],
 "views7d": 245,
@@ -3098,16 +3467,16 @@
 "theme": "Kanto Gym Leaders' Pokémon",
 "duration": 41,
 "privacy": "public",
-"views": 25,
-"likes": 0,
+"views": 26,
+"likes": 1,
 "comments": 1,
 "tier": "icon",
 "fmt": "cries",
 "mech": "rapid",
 "cue": "sound",
 "twist": "none",
-"avd": 31,
-"avp": 77.4,
+"avd": 32,
+"avp": 78.5,
 "minutes": 7,
 "subs": 0,
 "tags": [
@@ -3147,8 +3516,8 @@
 "theme": "Ghost-type Pokémon",
 "duration": 30,
 "privacy": "public",
-"views": 261,
-"likes": 1,
+"views": 262,
+"likes": 2,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -3175,14 +3544,14 @@
 "platforms": {
 "instagram": {
 "id": "18128967817907723",
-"views": 1481,
-"reach": 1154,
+"views": 1486,
+"reach": 1155,
 "likes": 29,
 "comments": 0,
 "shares": 0,
 "saved": 2,
 "total_interactions": 31,
-"ig_reels_avg_watch_time": 14068
+"ig_reels_avg_watch_time": 14088
 },
 "facebook": {
 "id": "2151091925771712",
@@ -3202,8 +3571,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 290,
-"likes": 6,
+"views": 291,
+"likes": 7,
 "comments": 2,
 "tier": "known",
 "fmt": "or-medicine",
@@ -3211,7 +3580,7 @@
 "cue": "word",
 "twist": "cross-domain",
 "avd": 27,
-"avp": 80.3,
+"avp": 80.4,
 "minutes": 87,
 "subs": 0,
 "tags": [],
@@ -3219,14 +3588,14 @@
 "platforms": {
 "instagram": {
 "id": "18104517020408993",
-"views": 1630,
-"reach": 1377,
+"views": 1631,
+"reach": 1378,
 "likes": 47,
 "comments": 0,
 "shares": 17,
 "saved": 2,
 "total_interactions": 66,
-"ig_reels_avg_watch_time": 24611
+"ig_reels_avg_watch_time": 24595
 },
 "facebook": {
 "id": "40753580347620266",
@@ -3246,8 +3615,8 @@
 "theme": "Psychic-type Pokémon",
 "duration": 27,
 "privacy": "public",
-"views": 558,
-"likes": 9,
+"views": 559,
+"likes": 10,
 "comments": 3,
 "tier": "known",
 "fmt": "ladder",
@@ -3290,8 +3659,8 @@
 "theme": "Bug-type Pokémon",
 "duration": 32,
 "privacy": "public",
-"views": 506,
-"likes": 10,
+"views": 507,
+"likes": 11,
 "comments": 3,
 "tier": "known",
 "fmt": "ladder",
@@ -3318,14 +3687,14 @@
 "platforms": {
 "instagram": {
 "id": "17985399089908556",
-"views": 1579,
-"reach": 1251,
+"views": 1580,
+"reach": 1253,
 "likes": 44,
 "comments": 2,
 "shares": 11,
 "saved": 2,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 35689
+"ig_reels_avg_watch_time": 35663
 },
 "facebook": {
 "id": "1875507666915982",
@@ -3380,16 +3749,16 @@
 "theme": "Generation 2",
 "duration": 37,
 "privacy": "public",
-"views": 16,
-"likes": 0,
+"views": 17,
+"likes": 1,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
 "mech": "rapid",
 "cue": "sound",
 "twist": "none",
-"avd": 29,
-"avp": 81.0,
+"avd": 30,
+"avp": 82.6,
 "minutes": 5,
 "subs": 0,
 "tags": [
@@ -3403,7 +3772,7 @@
 "instagram": {
 "id": "18204623515350236",
 "views": 1566,
-"reach": 1311,
+"reach": 1312,
 "likes": 37,
 "comments": 0,
 "shares": 4,
@@ -3429,8 +3798,8 @@
 "theme": "Dragon-type Pokémon",
 "duration": 52,
 "privacy": "public",
-"views": 494,
-"likes": 11,
+"views": 495,
+"likes": 12,
 "comments": 2,
 "tier": "icon",
 "fmt": "cries",
@@ -3438,8 +3807,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 31,
-"avp": 61.1,
-"minutes": 149,
+"avp": 61.2,
+"minutes": 150,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -3478,8 +3847,8 @@
 "theme": "Legendary Pokémon",
 "duration": 31,
 "privacy": "public",
-"views": 453,
-"likes": 11,
+"views": 454,
+"likes": 12,
 "comments": 5,
 "tier": "known",
 "fmt": "ladder",
@@ -3487,7 +3856,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 23,
-"avp": 74.4,
+"avp": 74.5,
 "minutes": 99,
 "subs": 0,
 "tags": [
@@ -3506,14 +3875,14 @@
 "platforms": {
 "instagram": {
 "id": "18475983409140118",
-"views": 119,
-"reach": 104,
+"views": 120,
+"reach": 105,
 "likes": 3,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 14540
+"ig_reels_avg_watch_time": 14561
 },
 "facebook": {
 "id": "1662934678944365",
@@ -3533,16 +3902,16 @@
 "theme": "Ash's Pokémon",
 "duration": 41,
 "privacy": "public",
-"views": 57,
-"likes": 0,
+"views": 58,
+"likes": 1,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
 "mech": "rapid",
 "cue": "sound",
 "twist": "none",
-"avd": 28,
-"avp": 70.7,
+"avd": 29,
+"avp": 71.6,
 "minutes": 14,
 "subs": 0,
 "tags": [
@@ -3582,8 +3951,8 @@
 "theme": "Water-type Pokémon",
 "duration": 28,
 "privacy": "public",
-"views": 936,
-"likes": 23,
+"views": 937,
+"likes": 24,
 "comments": 3,
 "tier": "deep",
 "fmt": "ladder",
@@ -3591,7 +3960,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 17,
-"avp": 63.8,
+"avp": 63.7,
 "minutes": 171,
 "subs": 1,
 "tags": [
@@ -3610,14 +3979,14 @@
 "platforms": {
 "instagram": {
 "id": "18110383378962011",
-"views": 1466,
-"reach": 1147,
+"views": 1467,
+"reach": 1148,
 "likes": 40,
 "comments": 0,
 "shares": 4,
 "saved": 2,
 "total_interactions": 47,
-"ig_reels_avg_watch_time": 11977
+"ig_reels_avg_watch_time": 11981
 },
 "facebook": {
 "id": "1658063372464005",
@@ -3637,7 +4006,7 @@
 "theme": "Electric-type Pokémon",
 "duration": 30,
 "privacy": "public",
-"views": 305,
+"views": 306,
 "likes": 8,
 "comments": 1,
 "tier": "known",
@@ -3665,14 +4034,14 @@
 "platforms": {
 "instagram": {
 "id": "18129065509923948",
-"views": 1487,
-"reach": 1193,
+"views": 1492,
+"reach": 1196,
 "likes": 24,
 "comments": 1,
 "shares": 1,
 "saved": 0,
 "total_interactions": 27,
-"ig_reels_avg_watch_time": 12794
+"ig_reels_avg_watch_time": 12825
 },
 "facebook": {
 "id": "1665359085127609",
@@ -3692,8 +4061,8 @@
 "theme": "Pokémon Mix",
 "duration": 53,
 "privacy": "public",
-"views": 916,
-"likes": 11,
+"views": 917,
+"likes": 12,
 "comments": 3,
 "tier": "icon",
 "fmt": "cries",
@@ -3701,7 +4070,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 29,
-"avp": 56.2,
+"avp": 56.3,
 "minutes": 246,
 "subs": 0,
 "tags": [
@@ -3741,8 +4110,8 @@
 "theme": "Generation 1",
 "duration": 51,
 "privacy": "public",
-"views": 928,
-"likes": 14,
+"views": 929,
+"likes": 15,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
@@ -3751,7 +4120,7 @@
 "twist": "none",
 "avd": 33,
 "avp": 64.8,
-"minutes": 268,
+"minutes": 269,
 "subs": 2,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -3790,8 +4159,8 @@
 "theme": "Grass-type Pokémon",
 "duration": 25,
 "privacy": "public",
-"views": 908,
-"likes": 12,
+"views": 909,
+"likes": 13,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -3818,14 +4187,14 @@
 "platforms": {
 "instagram": {
 "id": "17953396332352577",
-"views": 1625,
-"reach": 1337,
+"views": 1626,
+"reach": 1339,
 "likes": 21,
 "comments": 0,
 "shares": 4,
 "saved": 3,
 "total_interactions": 28,
-"ig_reels_avg_watch_time": 11002
+"ig_reels_avg_watch_time": 11006
 },
 "facebook": {
 "id": "1463107665147063",
@@ -3845,8 +4214,8 @@
 "theme": "Fire-type Pokémon",
 "duration": 55,
 "privacy": "public",
-"views": 279,
-"likes": 2,
+"views": 280,
+"likes": 3,
 "comments": 1,
 "tier": "icon",
 "fmt": "cries",
@@ -3854,8 +4223,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 30,
-"avp": 54.7,
-"minutes": 79,
+"avp": 55.0,
+"minutes": 80,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -3894,8 +4263,8 @@
 "theme": "Ghost-type Pokémon",
 "duration": 28,
 "privacy": "public",
-"views": 898,
-"likes": 17,
+"views": 899,
+"likes": 18,
 "comments": 2,
 "tier": "known",
 "fmt": "ladder",
@@ -3922,14 +4291,14 @@
 "platforms": {
 "instagram": {
 "id": "18025929299731285",
-"views": 1621,
-"reach": 1227,
+"views": 1622,
+"reach": 1229,
 "likes": 40,
 "comments": 1,
 "shares": 2,
 "saved": 2,
 "total_interactions": 46,
-"ig_reels_avg_watch_time": 12108
+"ig_reels_avg_watch_time": 12114
 },
 "facebook": {
 "id": "1677244887338656",
@@ -3949,8 +4318,8 @@
 "theme": "Psychic-type Pokémon",
 "duration": 31,
 "privacy": "public",
-"views": 893,
-"likes": 14,
+"views": 894,
+"likes": 15,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -3977,14 +4346,14 @@
 "platforms": {
 "instagram": {
 "id": "18132163405895912",
-"views": 1647,
+"views": 1648,
 "reach": 1282,
 "likes": 40,
 "comments": 0,
 "shares": 5,
 "saved": 0,
 "total_interactions": 45,
-"ig_reels_avg_watch_time": 14323
+"ig_reels_avg_watch_time": 14314
 },
 "facebook": {
 "id": "1142838678678730",
@@ -4004,8 +4373,8 @@
 "theme": "Slowed-down cries",
 "duration": 44,
 "privacy": "public",
-"views": 765,
-"likes": 4,
+"views": 767,
+"likes": 5,
 "comments": 1,
 "tier": "known",
 "fmt": "slow",
@@ -4013,7 +4382,7 @@
 "cue": "sound",
 "twist": "speed",
 "avd": 20,
-"avp": 47.0,
+"avp": 47.1,
 "minutes": 138,
 "subs": 0,
 "tags": [],
@@ -4021,14 +4390,14 @@
 "platforms": {
 "instagram": {
 "id": "18434934613147238",
-"views": 245,
-"reach": 225,
+"views": 246,
+"reach": 226,
 "likes": 4,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 4,
-"ig_reels_avg_watch_time": 12308
+"ig_reels_avg_watch_time": 12256
 },
 "facebook": {
 "id": "3660470164117776",
@@ -4048,8 +4417,8 @@
 "theme": "Legendary Pokémon",
 "duration": 32,
 "privacy": "public",
-"views": 647,
-"likes": 9,
+"views": 649,
+"likes": 10,
 "comments": 2,
 "tier": "known",
 "fmt": "ladder",
@@ -4057,8 +4426,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 23,
-"avp": 73.6,
-"minutes": 146,
+"avp": 73.7,
+"minutes": 147,
 "subs": 1,
 "tags": [
 "exp:captions=kinetic*",
@@ -4103,8 +4472,8 @@
 "theme": "Pokémon or Medicine?",
 "duration": 34,
 "privacy": "public",
-"views": 953,
-"likes": 18,
+"views": 954,
+"likes": 19,
 "comments": 2,
 "tier": "known",
 "fmt": "or-medicine",
@@ -4113,7 +4482,7 @@
 "twist": "cross-domain",
 "avd": 26,
 "avp": 77.4,
-"minutes": 276,
+"minutes": 277,
 "subs": 2,
 "tags": [],
 "views7d": 952,
@@ -4147,8 +4516,8 @@
 "theme": "Bug-type Pokémon",
 "duration": 49,
 "privacy": "public",
-"views": 592,
-"likes": 10,
+"views": 593,
+"likes": 11,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
@@ -4156,8 +4525,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 28,
-"avp": 58.3,
-"minutes": 151,
+"avp": 58.5,
+"minutes": 152,
 "subs": 2,
 "tags": [
 "exp:rapidbeat=twice*",
@@ -4196,8 +4565,8 @@
 "theme": "Water-type Pokémon",
 "duration": 31,
 "privacy": "public",
-"views": 445,
-"likes": 8,
+"views": 446,
+"likes": 9,
 "comments": 2,
 "tier": "known",
 "fmt": "ladder",
@@ -4250,8 +4619,8 @@
 "theme": "Dragon-type Pokémon",
 "duration": 32,
 "privacy": "public",
-"views": 886,
-"likes": 13,
+"views": 887,
+"likes": 14,
 "comments": 1,
 "tier": "known",
 "fmt": "ladder",
@@ -4304,8 +4673,8 @@
 "theme": "Electric-type Pokémon",
 "duration": 37,
 "privacy": "public",
-"views": 487,
-"likes": 5,
+"views": 488,
+"likes": 6,
 "comments": 1,
 "tier": "known",
 "fmt": "cries",
@@ -4326,14 +4695,14 @@
 "platforms": {
 "instagram": {
 "id": "18095052179241457",
-"views": 1408,
-"reach": 1112,
+"views": 1409,
+"reach": 1114,
 "likes": 26,
 "comments": 0,
 "shares": 3,
 "saved": 1,
 "total_interactions": 31,
-"ig_reels_avg_watch_time": 15963
+"ig_reels_avg_watch_time": 15950
 },
 "facebook": {
 "id": "2070194363669238",
@@ -4429,14 +4798,14 @@
 "platforms": {
 "instagram": {
 "id": "18094886924201919",
-"views": 289,
-"reach": 205,
+"views": 294,
+"reach": 206,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 17760
+"ig_reels_avg_watch_time": 17968
 },
 "facebook": {
 "id": "1185367370480258",
@@ -4456,7 +4825,7 @@
 "theme": "Ash's Pokémon",
 "duration": 39,
 "privacy": "public",
-"views": 36,
+"views": 37,
 "likes": 1,
 "comments": 1,
 "tier": "known",
@@ -4464,8 +4833,8 @@
 "mech": "rapid",
 "cue": "sound",
 "twist": "none",
-"avd": 26,
-"avp": 68.0,
+"avd": 25,
+"avp": 65.9,
 "minutes": 10,
 "subs": 0,
 "tags": [
@@ -4662,7 +5031,7 @@
 "theme": "Legendary Pokémon",
 "duration": 43,
 "privacy": "public",
-"views": 849,
+"views": 850,
 "likes": 18,
 "comments": 2,
 "tier": "known",
@@ -4943,14 +5312,14 @@
 "platforms": {
 "instagram": {
 "id": "18361903144171115",
-"views": 1793,
-"reach": 1400,
+"views": 1798,
+"reach": 1402,
 "likes": 45,
 "comments": 1,
 "shares": 6,
 "saved": 7,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 21571
+"ig_reels_avg_watch_time": 21624
 },
 "facebook": {
 "id": "1182295474474231",
@@ -4992,14 +5361,14 @@
 "platforms": {
 "instagram": {
 "id": "17923395219530801",
-"views": 1453,
-"reach": 1211,
+"views": 1454,
+"reach": 1212,
 "likes": 32,
 "comments": 0,
 "shares": 1,
 "saved": 1,
 "total_interactions": 34,
-"ig_reels_avg_watch_time": 17010
+"ig_reels_avg_watch_time": 17008
 },
 "facebook": {
 "id": "1685472336266596",
@@ -5819,7 +6188,7 @@
 "theme": "Grass-type Pokémon",
 "duration": 49,
 "privacy": "public",
-"views": 561,
+"views": 562,
 "likes": 10,
 "comments": 1,
 "tier": "known",
@@ -5828,7 +6197,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 32,
-"avp": 67.1,
+"avp": 66.9,
 "minutes": 152,
 "subs": 1,
 "tags": [
@@ -6400,11 +6769,11 @@
 "id": "17957200275037669",
 "views": 1594,
 "reach": 1232,
-"likes": 31,
+"likes": 30,
 "comments": 2,
 "shares": 1,
 "saved": 4,
-"total_interactions": 38,
+"total_interactions": 37,
 "ig_reels_avg_watch_time": 10571
 },
 "facebook": {
@@ -6446,14 +6815,14 @@
 "platforms": {
 "instagram": {
 "id": "18130564531645239",
-"views": 1875,
-"reach": 1495,
+"views": 1877,
+"reach": 1497,
 "likes": 42,
 "comments": 1,
 "shares": 3,
 "saved": 1,
 "total_interactions": 47,
-"ig_reels_avg_watch_time": 20110
+"ig_reels_avg_watch_time": 20107
 },
 "facebook": {
 "id": "29753919617525764",
@@ -6574,7 +6943,7 @@
 "theme": "Water-type Pokémon",
 "duration": 40,
 "privacy": "public",
-"views": 242,
+"views": 244,
 "likes": 7,
 "comments": 1,
 "tier": "known",
@@ -6583,7 +6952,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 26,
-"avp": 65.9,
+"avp": 66.2,
 "minutes": 59,
 "subs": 1,
 "tags": [
@@ -6781,7 +7150,7 @@
 "theme": "Starter Pokémon",
 "duration": 49,
 "privacy": "public",
-"views": 420,
+"views": 421,
 "likes": 10,
 "comments": 1,
 "tier": "icon",
@@ -6790,7 +7159,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 30,
-"avp": 62.3,
+"avp": 62.1,
 "minutes": 120,
 "subs": 0,
 "tags": [
@@ -6981,7 +7350,7 @@
 "theme": "Generation 1",
 "duration": 39,
 "privacy": "public",
-"views": 272,
+"views": 274,
 "likes": 7,
 "comments": 0,
 "tier": "icon",
@@ -6990,7 +7359,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 32,
-"avp": 84.0,
+"avp": 83.3,
 "minutes": 95,
 "subs": 1,
 "tags": [
@@ -7170,7 +7539,7 @@
 "theme": "Water-type Pokémon",
 "duration": 39,
 "privacy": "public",
-"views": 412,
+"views": 415,
 "likes": 4,
 "comments": 0,
 "tier": "known",
@@ -7180,7 +7549,7 @@
 "twist": "none",
 "avd": 27,
 "avp": 70.5,
-"minutes": 115,
+"minutes": 116,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=twice*"
@@ -7216,7 +7585,7 @@
 "theme": "Generation 2",
 "duration": 28,
 "privacy": "public",
-"views": 360,
+"views": 362,
 "likes": 9,
 "comments": 0,
 "tier": "known",
@@ -7318,7 +7687,7 @@
 "theme": "Bug-type Pokémon",
 "duration": 36,
 "privacy": "public",
-"views": 307,
+"views": 308,
 "likes": 8,
 "comments": 0,
 "tier": "known",
@@ -7507,7 +7876,7 @@
 "theme": "Generation 3",
 "duration": 36,
 "privacy": "public",
-"views": 206,
+"views": 208,
 "likes": 7,
 "comments": 1,
 "tier": "known",
@@ -7516,7 +7885,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 25,
-"avp": 72.0,
+"avp": 71.5,
 "minutes": 56,
 "subs": 0,
 "tags": [
@@ -7557,7 +7926,7 @@
 "theme": "Electric-type Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 162,
+"views": 164,
 "likes": 5,
 "comments": 0,
 "tier": "known",
@@ -7688,7 +8057,7 @@
 "theme": "Generation 4",
 "duration": 27,
 "privacy": "public",
-"views": 408,
+"views": 409,
 "likes": 7,
 "comments": 0,
 "tier": "deep",
@@ -7738,7 +8107,7 @@
 "theme": "Legendary Pokémon",
 "duration": 38,
 "privacy": "public",
-"views": 368,
+"views": 370,
 "likes": 4,
 "comments": 0,
 "tier": "icon",
@@ -7747,8 +8116,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 21,
-"avp": 57.0,
-"minutes": 70,
+"avp": 57.3,
+"minutes": 71,
 "subs": 0,
 "tags": [
 "exp:rapidbeat=once"
@@ -7830,7 +8199,7 @@
 "theme": "Psychic-type Pokémon",
 "duration": 38,
 "privacy": "public",
-"views": 960,
+"views": 961,
 "likes": 18,
 "comments": 2,
 "tier": "known",
@@ -7839,8 +8208,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 28,
-"avp": 74.7,
-"minutes": 239,
+"avp": 74.6,
+"minutes": 240,
 "subs": 1,
 "tags": [
 "exp:captions=kinetic",
@@ -7880,7 +8249,7 @@
 "theme": "Grass-type Pokémon",
 "duration": 26,
 "privacy": "public",
-"views": 776,
+"views": 778,
 "likes": 9,
 "comments": 0,
 "tier": "known",
@@ -7888,8 +8257,8 @@
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 19,
-"avp": 73.2,
+"avd": 18,
+"avp": 73.0,
 "minutes": 132,
 "subs": 0,
 "tags": [
@@ -8022,7 +8391,7 @@
 "theme": "Ghost-type Pokémon",
 "duration": 35,
 "privacy": "public",
-"views": 943,
+"views": 944,
 "likes": 11,
 "comments": 1,
 "tier": "known",
@@ -8031,8 +8400,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 22,
-"avp": 65.5,
-"minutes": 231,
+"avp": 65.4,
+"minutes": 232,
 "subs": 1,
 "tags": [
 "exp:captions=kinetic",
@@ -8506,7 +8875,7 @@
 "theme": "Electric-type Pokémon",
 "duration": 34,
 "privacy": "public",
-"views": 401,
+"views": 402,
 "likes": 6,
 "comments": 0,
 "tier": "icon",
@@ -8515,7 +8884,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 19,
-"avp": 57.5,
+"avp": 57.3,
 "minutes": 60,
 "subs": 1,
 "tags": [
@@ -8571,14 +8940,14 @@
 "platforms": {
 "instagram": {
 "id": "18120312628787974",
-"views": 2201,
-"reach": 1781,
+"views": 2205,
+"reach": 1785,
 "likes": 59,
 "comments": 0,
 "shares": 11,
 "saved": 3,
 "total_interactions": 73,
-"ig_reels_avg_watch_time": 16342
+"ig_reels_avg_watch_time": 16328
 },
 "facebook": {
 "id": "1124744880276710",
@@ -9710,7 +10079,7 @@
 "theme": "Generation 4",
 "duration": 352,
 "privacy": "public",
-"views": 10,
+"views": 11,
 "likes": 0,
 "comments": 0,
 "tier": null,
@@ -9718,9 +10087,9 @@
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 130,
-"avp": 37,
-"minutes": 17,
+"avd": 127,
+"avp": 36.1,
+"minutes": 19,
 "subs": 0,
 "tags": [
 "exp:thumb=sil"
@@ -10476,7 +10845,7 @@
 "theme": "Ghost-type Pokémon",
 "duration": 35,
 "privacy": "public",
-"views": 374,
+"views": 375,
 "likes": 9,
 "comments": 0,
 "tier": "known",
@@ -10485,8 +10854,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 25,
-"avp": 73.0,
-"minutes": 71,
+"avp": 72.8,
+"minutes": 72,
 "subs": 1,
 "tags": [
 "exp:open=cold",
@@ -11055,7 +11424,7 @@
 "theme": "Warblers and Vireos",
 "duration": 43,
 "privacy": "public",
-"views": 57,
+"views": 58,
 "likes": 1,
 "comments": 0,
 "tier": "known",
@@ -11063,8 +11432,8 @@
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 25,
-"avp": 58.5,
+"avd": 18,
+"avp": 43.2,
 "minutes": 1,
 "subs": 0,
 "tags": [
@@ -11372,7 +11741,7 @@
 "theme": "Backyard Birds",
 "duration": 54,
 "privacy": "public",
-"views": 162,
+"views": 163,
 "likes": 0,
 "comments": 0,
 "tier": "icon",
@@ -11843,7 +12212,7 @@
 "theme": "Fire-type Pokémon",
 "duration": 41,
 "privacy": "public",
-"views": 1073,
+"views": 1074,
 "likes": 28,
 "comments": 1,
 "tier": null,
@@ -12155,7 +12524,7 @@
 "theme": "Generation 2",
 "duration": 47,
 "privacy": "public",
-"views": 34,
+"views": 35,
 "likes": 4,
 "comments": 0,
 "tier": null,
@@ -12163,8 +12532,8 @@
 "mech": "ladder",
 "cue": "sound",
 "twist": "none",
-"avd": 32,
-"avp": 69.5,
+"avd": 31,
+"avp": 67.8,
 "minutes": 15,
 "subs": 0,
 "tags": [
@@ -12201,7 +12570,7 @@
 "theme": "Backyard Birds",
 "duration": 67,
 "privacy": "public",
-"views": 523,
+"views": 524,
 "likes": 6,
 "comments": 0,
 "tier": null,
@@ -12210,7 +12579,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 18,
-"avp": 27.5,
+"avp": 27.4,
 "minutes": 81,
 "subs": 1,
 "tags": [
@@ -12247,7 +12616,7 @@
 "theme": "Ghost-type Pokémon",
 "duration": 45,
 "privacy": "public",
-"views": 562,
+"views": 563,
 "likes": 16,
 "comments": 2,
 "tier": null,
@@ -12256,7 +12625,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 23,
-"avp": 53.1,
+"avp": 53.2,
 "minutes": 111,
 "subs": 0,
 "tags": [
@@ -12301,7 +12670,7 @@
 "theme": "Crows and Jays",
 "duration": 61,
 "privacy": "public",
-"views": 74,
+"views": 75,
 "likes": 0,
 "comments": 1,
 "tier": null,
@@ -12310,7 +12679,7 @@
 "cue": "sound",
 "twist": "none",
 "avd": 16,
-"avp": 27.8,
+"avp": 27.3,
 "minutes": 11,
 "subs": 0,
 "tags": [
@@ -12328,7 +12697,7 @@
 "theme": "Fire-type Pokémon",
 "duration": 45,
 "privacy": "public",
-"views": 837,
+"views": 838,
 "likes": 16,
 "comments": 1,
 "tier": null,
@@ -12337,8 +12706,8 @@
 "cue": "sound",
 "twist": "none",
 "avd": 21,
-"avp": 47.8,
-"minutes": 156,
+"avp": 47.9,
+"minutes": 157,
 "subs": 2,
 "tags": [
 "exp:open=announce"
@@ -12355,7 +12724,7 @@
 "theme": "Ghost-type Pokémon",
 "duration": 47,
 "privacy": "public",
-"views": 282,
+"views": 283,
 "likes": 9,
 "comments": 1,
 "tier": null,
@@ -12400,6 +12769,69 @@
 ],
 "ledger": {
 "episodes": [
+{
+"slug": "pokemon-short-legendary-pok-mon-2026-12-04-dialga-ann",
+"pack": "pokemon",
+"title": "Can you name this Pokémon from its sound? (Legendary Pokémon) · Ep. 118 #shorts",
+"theme": "Legendary Pokémon",
+"status": "uploaded",
+"youtube_id": "_kXSvaAUtLw",
+"created_at": 1796392008.8943179
+},
+{
+"slug": "pokemon_or-short-pok-mon-or-medicine-2026-12-03-enamorus-rapid-xp",
+"pack": "pokemon_or",
+"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
+"theme": "Pokémon or Medicine?",
+"status": "uploaded",
+"youtube_id": "AJQqXn3wbHE",
+"created_at": 1796348806.5402873
+},
+{
+"slug": "pokemon-short-water-type-pok-mon-2026-12-03-kabutops-rapid",
+"pack": "pokemon",
+"title": "Name 7 Pokémon from their sounds (Water-type Pokémon) #shorts",
+"theme": "Water-type Pokémon",
+"status": "uploaded",
+"youtube_id": "14afFNQC0w8",
+"created_at": 1796338011.2153769
+},
+{
+"slug": "pokemon-short-shadows-2026-12-03-mewtwo-rapid-xp",
+"pack": "pokemon",
+"title": "Name 5 Pokémon from their shadows #shorts",
+"theme": "Shadows",
+"status": "uploaded",
+"youtube_id": "Dx1WVJ6gSdE",
+"created_at": 1796330802.9668705
+},
+{
+"slug": "pokemon-short-psychic-type-pok-mon-2026-12-03-kadabra-rapid",
+"pack": "pokemon",
+"title": "Name 7 Pokémon from their sounds (Psychic-type Pokémon) #shorts",
+"theme": "Psychic-type Pokémon",
+"status": "uploaded",
+"youtube_id": "QX2EEFXi8L4",
+"created_at": 1796321003.022374
+},
+{
+"slug": "pokemon-short-starter-pok-mon-2026-12-03-mudkip-ann",
+"pack": "pokemon",
+"title": "Only real fans know this Pokémon by its sound (Starter Pokémon) · Ep. 117 #shorts",
+"theme": "Starter Pokémon",
+"status": "uploaded",
+"youtube_id": "G23pvFlZZtk",
+"created_at": 1796316416.0723555
+},
+{
+"slug": "pokemon-short-electric-type-pok-mon-2026-12-03-electrode-ann",
+"pack": "pokemon",
+"title": "Only 1% of fans can name this Pokémon by its sound (Electric-type Pokémon) · Ep. 116 #shorts",
+"theme": "Electric-type Pokémon",
+"status": "uploaded",
+"youtube_id": "VPzTasOW2JE",
+"created_at": 1796305679.605617
+},
 {
 "slug": "pokemon_or-short-pok-mon-or-dinosaur-2026-12-02-ferroseed-rapid-xp",
 "pack": "pokemon_or",
@@ -14782,11 +15214,11 @@
 "short": 16
 },
 "pokemon": {
-"rapid": 356,
-"short": 114
+"rapid": 370,
+"short": 117
 },
 "pokemon_or": {
-"rapid": 215
+"rapid": 220
 }
 }
 },
@@ -16237,14 +16669,14 @@
 "pokemon-short-ghost-type-pok-mon-2026-11-05-misdreavus-rapid": {
 "instagram": {
 "id": "18120312628787974",
-"views": 2201,
-"reach": 1781,
+"views": 2205,
+"reach": 1785,
 "likes": 59,
 "comments": 0,
 "shares": 11,
 "saved": 3,
 "total_interactions": 73,
-"ig_reels_avg_watch_time": 16342
+"ig_reels_avg_watch_time": 16328
 },
 "facebook": {
 "id": "1124744880276710",
@@ -17062,14 +17494,14 @@
 "pokemon-short-fire-type-pok-mon-2026-11-12-houndour-rapid": {
 "instagram": {
 "id": "18130564531645239",
-"views": 1875,
-"reach": 1495,
+"views": 1877,
+"reach": 1497,
 "likes": 42,
 "comments": 1,
 "shares": 3,
 "saved": 1,
 "total_interactions": 47,
-"ig_reels_avg_watch_time": 20110
+"ig_reels_avg_watch_time": 20107
 },
 "facebook": {
 "id": "29753919617525764",
@@ -17083,11 +17515,11 @@
 "id": "17957200275037669",
 "views": 1594,
 "reach": 1232,
-"likes": 31,
+"likes": 30,
 "comments": 2,
 "shares": 1,
 "saved": 4,
-"total_interactions": 38,
+"total_interactions": 37,
 "ig_reels_avg_watch_time": 10571
 },
 "facebook": {
@@ -17602,14 +18034,14 @@
 "pokemon-short-dragon-type-pok-mon-2026-11-17-latias-rapid": {
 "instagram": {
 "id": "17923395219530801",
-"views": 1453,
-"reach": 1211,
+"views": 1454,
+"reach": 1212,
 "likes": 32,
 "comments": 0,
 "shares": 1,
 "saved": 1,
 "total_interactions": 34,
-"ig_reels_avg_watch_time": 17010
+"ig_reels_avg_watch_time": 17008
 },
 "facebook": {
 "id": "1685472336266596",
@@ -17621,14 +18053,14 @@
 "pokemon-short-pok-mon-mix-2026-11-17-rayquaza-rapid": {
 "instagram": {
 "id": "18361903144171115",
-"views": 1793,
-"reach": 1400,
+"views": 1798,
+"reach": 1402,
 "likes": 45,
 "comments": 1,
 "shares": 6,
 "saved": 7,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 21571
+"ig_reels_avg_watch_time": 21624
 },
 "facebook": {
 "id": "1182295474474231",
@@ -17811,14 +18243,14 @@
 "pokemon-short-grass-type-pok-mon-2026-11-19-shaymin-ann": {
 "instagram": {
 "id": "18094886924201919",
-"views": 289,
-"reach": 205,
+"views": 294,
+"reach": 206,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 17760
+"ig_reels_avg_watch_time": 17968
 },
 "facebook": {
 "id": "1185367370480258",
@@ -17849,14 +18281,14 @@
 "pokemon-short-electric-type-pok-mon-2026-11-19-flaaffy-rapid": {
 "instagram": {
 "id": "18095052179241457",
-"views": 1408,
-"reach": 1112,
+"views": 1409,
+"reach": 1114,
 "likes": 26,
 "comments": 0,
 "shares": 3,
 "saved": 1,
 "total_interactions": 31,
-"ig_reels_avg_watch_time": 15963
+"ig_reels_avg_watch_time": 15950
 },
 "facebook": {
 "id": "2070194363669238",
@@ -17963,14 +18395,14 @@
 "pokemon-short-slowed-down-cries-2026-11-20-aipom-rapid": {
 "instagram": {
 "id": "18434934613147238",
-"views": 245,
-"reach": 225,
+"views": 246,
+"reach": 226,
 "likes": 4,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 4,
-"ig_reels_avg_watch_time": 12308
+"ig_reels_avg_watch_time": 12256
 },
 "facebook": {
 "id": "3660470164117776",
@@ -17982,14 +18414,14 @@
 "pokemon-short-psychic-type-pok-mon-2026-11-21-kirlia-ann": {
 "instagram": {
 "id": "18132163405895912",
-"views": 1647,
+"views": 1648,
 "reach": 1282,
 "likes": 40,
 "comments": 0,
 "shares": 5,
 "saved": 0,
 "total_interactions": 45,
-"ig_reels_avg_watch_time": 14323
+"ig_reels_avg_watch_time": 14314
 },
 "facebook": {
 "id": "1142838678678730",
@@ -18001,14 +18433,14 @@
 "pokemon-short-ghost-type-pok-mon-2026-11-21-gastly-ann": {
 "instagram": {
 "id": "18025929299731285",
-"views": 1621,
-"reach": 1227,
+"views": 1622,
+"reach": 1229,
 "likes": 40,
 "comments": 1,
 "shares": 2,
 "saved": 2,
 "total_interactions": 46,
-"ig_reels_avg_watch_time": 12108
+"ig_reels_avg_watch_time": 12114
 },
 "facebook": {
 "id": "1677244887338656",
@@ -18039,14 +18471,14 @@
 "pokemon-short-grass-type-pok-mon-2026-11-21-bellsprout-ann": {
 "instagram": {
 "id": "17953396332352577",
-"views": 1625,
-"reach": 1337,
+"views": 1626,
+"reach": 1339,
 "likes": 21,
 "comments": 0,
 "shares": 4,
 "saved": 3,
 "total_interactions": 28,
-"ig_reels_avg_watch_time": 11002
+"ig_reels_avg_watch_time": 11006
 },
 "facebook": {
 "id": "1463107665147063",
@@ -18096,14 +18528,14 @@
 "pokemon-short-electric-type-pok-mon-2026-11-22-jolteon-ann": {
 "instagram": {
 "id": "18129065509923948",
-"views": 1487,
-"reach": 1193,
+"views": 1492,
+"reach": 1196,
 "likes": 24,
 "comments": 1,
 "shares": 1,
 "saved": 0,
 "total_interactions": 27,
-"ig_reels_avg_watch_time": 12794
+"ig_reels_avg_watch_time": 12825
 },
 "facebook": {
 "id": "1665359085127609",
@@ -18115,14 +18547,14 @@
 "pokemon-short-water-type-pok-mon-2026-11-22-bibarel-ann": {
 "instagram": {
 "id": "18110383378962011",
-"views": 1466,
-"reach": 1147,
+"views": 1467,
+"reach": 1148,
 "likes": 40,
 "comments": 0,
 "shares": 4,
 "saved": 2,
 "total_interactions": 47,
-"ig_reels_avg_watch_time": 11977
+"ig_reels_avg_watch_time": 11981
 },
 "facebook": {
 "id": "1658063372464005",
@@ -18153,14 +18585,14 @@
 "pokemon-short-legendary-pok-mon-2026-11-22-articuno-ann": {
 "instagram": {
 "id": "18475983409140118",
-"views": 119,
-"reach": 104,
+"views": 120,
+"reach": 105,
 "likes": 3,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 14540
+"ig_reels_avg_watch_time": 14561
 },
 "facebook": {
 "id": "1662934678944365",
@@ -18192,7 +18624,7 @@
 "instagram": {
 "id": "18204623515350236",
 "views": 1566,
-"reach": 1311,
+"reach": 1312,
 "likes": 37,
 "comments": 0,
 "shares": 4,
@@ -18218,14 +18650,14 @@
 "pokemon-short-bug-type-pok-mon-2026-11-23-heracross-ann": {
 "instagram": {
 "id": "17985399089908556",
-"views": 1579,
-"reach": 1251,
+"views": 1580,
+"reach": 1253,
 "likes": 44,
 "comments": 2,
 "shares": 11,
 "saved": 2,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 35689
+"ig_reels_avg_watch_time": 35663
 },
 "facebook": {
 "id": "1875507666915982",
@@ -18245,14 +18677,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-23-tamsulosin-rapid": {
 "instagram": {
 "id": "18104517020408993",
-"views": 1630,
-"reach": 1377,
+"views": 1631,
+"reach": 1378,
 "likes": 47,
 "comments": 0,
 "shares": 17,
 "saved": 2,
 "total_interactions": 66,
-"ig_reels_avg_watch_time": 24611
+"ig_reels_avg_watch_time": 24595
 },
 "facebook": {
 "id": "40753580347620266",
@@ -18264,14 +18696,14 @@
 "pokemon-short-ghost-type-pok-mon-2026-11-23-shuppet-ann": {
 "instagram": {
 "id": "18128967817907723",
-"views": 1481,
-"reach": 1154,
+"views": 1486,
+"reach": 1155,
 "likes": 29,
 "comments": 0,
 "shares": 0,
 "saved": 2,
 "total_interactions": 31,
-"ig_reels_avg_watch_time": 14068
+"ig_reels_avg_watch_time": 14088
 },
 "facebook": {
 "id": "2151091925771712",
@@ -18321,14 +18753,14 @@
 "pokemon-short-legendary-pok-mon-2026-11-24-latios-ann": {
 "instagram": {
 "id": "18018800351751258",
-"views": 81,
-"reach": 52,
+"views": 82,
+"reach": 53,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 16353
+"ig_reels_avg_watch_time": 16384
 },
 "facebook": {
 "id": "2393249391517173",
@@ -18340,14 +18772,14 @@
 "pokemon-short-generation-3-2026-11-24-shroomish-ann": {
 "instagram": {
 "id": "18651291430016700",
-"views": 201,
-"reach": 160,
+"views": 202,
+"reach": 161,
 "likes": 2,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 13242
+"ig_reels_avg_watch_time": 13190
 },
 "facebook": {
 "id": "2073174224085955",
@@ -18378,14 +18810,14 @@
 "pokemon_or-short-pok-mon-or-cheese-2026-11-24-zarude-rapid-xp": {
 "instagram": {
 "id": "18082133738742593",
-"views": 213,
-"reach": 184,
+"views": 214,
+"reach": 185,
 "likes": 3,
 "comments": 1,
 "shares": 3,
 "saved": 0,
 "total_interactions": 7,
-"ig_reels_avg_watch_time": 14856
+"ig_reels_avg_watch_time": 14776
 },
 "facebook": {
 "id": "1085949061122233",
@@ -18454,14 +18886,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-25-rivaroxaban-rapid": {
 "instagram": {
 "id": "17934756192163024",
-"views": 196,
-"reach": 169,
+"views": 197,
+"reach": 170,
 "likes": 4,
 "comments": 1,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 12231
+"ig_reels_avg_watch_time": 12190
 },
 "facebook": {
 "id": "1200540372660384",
@@ -18530,14 +18962,14 @@
 "pokemon-short-generation-1-2026-11-26-sandslash-ann": {
 "instagram": {
 "id": "18084044846447110",
-"views": 1487,
-"reach": 1191,
+"views": 1489,
+"reach": 1193,
 "likes": 38,
 "comments": 0,
 "shares": 3,
 "saved": 2,
 "total_interactions": 44,
-"ig_reels_avg_watch_time": 13822
+"ig_reels_avg_watch_time": 13809
 },
 "facebook": {
 "id": "2068464546996468",
@@ -18549,14 +18981,14 @@
 "pokemon-short-bug-type-pok-mon-2026-11-26-silcoon-ann": {
 "instagram": {
 "id": "18146100577609421",
-"views": 1517,
-"reach": 1205,
+"views": 1518,
+"reach": 1206,
 "likes": 36,
 "comments": 0,
 "shares": 1,
 "saved": 2,
 "total_interactions": 39,
-"ig_reels_avg_watch_time": 12117
+"ig_reels_avg_watch_time": 12126
 },
 "facebook": {
 "id": "1886086859498351",
@@ -18575,7 +19007,7 @@
 "shares": 5,
 "saved": 5,
 "total_interactions": 36,
-"ig_reels_avg_watch_time": 19368
+"ig_reels_avg_watch_time": 19371
 },
 "facebook": {
 "id": "1449068930187590",
@@ -18587,14 +19019,14 @@
 "pokemon_or-short-pok-mon-or-dinosaur-2026-11-26-infernape-rapid-xp": {
 "instagram": {
 "id": "18135377983765403",
-"views": 1431,
+"views": 1433,
 "reach": 1200,
 "likes": 34,
 "comments": 0,
 "shares": 6,
 "saved": 2,
 "total_interactions": 43,
-"ig_reels_avg_watch_time": 14967
+"ig_reels_avg_watch_time": 14955
 },
 "facebook": {
 "id": "1745830516943051",
@@ -18606,14 +19038,14 @@
 "pokemon-short-kanto-gym-leaders-pok-mon-2026-11-26-alakazam-rapid": {
 "instagram": {
 "id": "18200479063385656",
-"views": 1478,
-"reach": 1245,
+"views": 1479,
+"reach": 1247,
 "likes": 19,
 "comments": 1,
 "shares": 4,
 "saved": 3,
 "total_interactions": 28,
-"ig_reels_avg_watch_time": 18371
+"ig_reels_avg_watch_time": 18399
 },
 "facebook": {
 "id": "1712425263587291",
@@ -18625,14 +19057,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-26-zeraora-rapid-xp": {
 "instagram": {
 "id": "18030645386865939",
-"views": 286,
-"reach": 234,
+"views": 287,
+"reach": 235,
 "likes": 3,
 "comments": 0,
 "shares": 4,
 "saved": 1,
 "total_interactions": 8,
-"ig_reels_avg_watch_time": 13513
+"ig_reels_avg_watch_time": 13588
 },
 "facebook": {
 "id": "2364869297646348",
@@ -18644,14 +19076,14 @@
 "pokemon-short-psychic-type-pok-mon-2026-11-27-slowking-ann": {
 "instagram": {
 "id": "18110185655253155",
-"views": 1470,
-"reach": 1148,
+"views": 1474,
+"reach": 1151,
 "likes": 22,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 23,
-"ig_reels_avg_watch_time": 12846
+"ig_reels_avg_watch_time": 12901
 },
 "facebook": {
 "id": "1896705831471424",
@@ -18663,14 +19095,14 @@
 "pokemon-short-water-type-pok-mon-2026-11-27-kabutops-ann": {
 "instagram": {
 "id": "17967616983228981",
-"views": 1416,
-"reach": 1136,
+"views": 1419,
+"reach": 1140,
 "likes": 38,
 "comments": 0,
 "shares": 5,
 "saved": 0,
 "total_interactions": 43,
-"ig_reels_avg_watch_time": 12340
+"ig_reels_avg_watch_time": 12358
 },
 "facebook": {
 "id": "1177501668004813",
@@ -18682,14 +19114,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-27-sumatriptan-rapid": {
 "instagram": {
 "id": "18037630964815219",
-"views": 215,
-"reach": 189,
+"views": 217,
+"reach": 190,
 "likes": 5,
 "comments": 0,
 "shares": 1,
 "saved": 0,
 "total_interactions": 6,
-"ig_reels_avg_watch_time": 13709
+"ig_reels_avg_watch_time": 13818
 },
 "facebook": {
 "id": "1470601528568463",
@@ -18701,14 +19133,14 @@
 "pokemon-short-shadows-2026-11-27-gyarados-rapid-xp": {
 "instagram": {
 "id": "18108156275640179",
-"views": 1382,
-"reach": 1192,
+"views": 1384,
+"reach": 1194,
 "likes": 42,
 "comments": 0,
 "shares": 2,
 "saved": 1,
 "total_interactions": 45,
-"ig_reels_avg_watch_time": 12487
+"ig_reels_avg_watch_time": 12495
 },
 "facebook": {
 "id": "1657701899382457",
@@ -18720,14 +19152,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-27-levetiracetam-rapid": {
 "instagram": {
 "id": "18109409636203459",
-"views": 1962,
+"views": 1967,
 "reach": 1648,
 "likes": 52,
 "comments": 2,
 "shares": 19,
 "saved": 4,
 "total_interactions": 77,
-"ig_reels_avg_watch_time": 15131
+"ig_reels_avg_watch_time": 15108
 },
 "facebook": {
 "id": "1148171234244601",
@@ -18739,14 +19171,14 @@
 "pokemon-short-pok-mon-mix-2026-11-27-geodude-rapid-xp": {
 "instagram": {
 "id": "18170305114421277",
-"views": 129,
-"reach": 89,
+"views": 130,
+"reach": 90,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 31019
+"ig_reels_avg_watch_time": 31258
 },
 "facebook": {
 "id": "1091651250572882",
@@ -18758,14 +19190,14 @@
 "pokemon-short-grass-type-pok-mon-2026-11-28-lileep-ann": {
 "instagram": {
 "id": "18144105044503896",
-"views": 270,
-"reach": 225,
+"views": 277,
+"reach": 228,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 6,
-"ig_reels_avg_watch_time": 14068
+"ig_reels_avg_watch_time": 14221
 },
 "facebook": {
 "id": "1828047788526551",
@@ -18777,14 +19209,14 @@
 "pokemon-short-generation-4-2026-11-28-burmy-ann": {
 "instagram": {
 "id": "17956225440343040",
-"views": 1563,
-"reach": 1238,
+"views": 1569,
+"reach": 1241,
 "likes": 33,
 "comments": 0,
 "shares": 11,
 "saved": 0,
 "total_interactions": 44,
-"ig_reels_avg_watch_time": 12037
+"ig_reels_avg_watch_time": 12065
 },
 "facebook": {
 "id": "1686064446545733",
@@ -18796,14 +19228,14 @@
 "pokemon-short-slowed-down-cries-2026-11-28-mewtwo-rapid": {
 "instagram": {
 "id": "18113507738204468",
-"views": 1297,
-"reach": 1124,
+"views": 1298,
+"reach": 1126,
 "likes": 25,
 "comments": 0,
 "shares": 6,
 "saved": 1,
 "total_interactions": 32,
-"ig_reels_avg_watch_time": 18804
+"ig_reels_avg_watch_time": 18827
 },
 "facebook": {
 "id": "2242894822927481",
@@ -18815,13 +19247,13 @@
 "pokemon_or-short-a-or-b-2026-11-28-listen-rapid-xp": {
 "instagram": {
 "id": "17914186938664454",
-"views": 3633,
-"reach": 2954,
-"likes": 136,
+"views": 3652,
+"reach": 2971,
+"likes": 135,
 "comments": 3,
 "shares": 22,
 "saved": 16,
-"total_interactions": 180,
+"total_interactions": 179,
 "ig_reels_avg_watch_time": 17262
 },
 "facebook": {
@@ -18834,14 +19266,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-28-cyclobenzaprine-rapid": {
 "instagram": {
 "id": "17968424451226405",
-"views": 1487,
-"reach": 1251,
+"views": 1489,
+"reach": 1253,
 "likes": 43,
 "comments": 0,
 "shares": 12,
 "saved": 4,
 "total_interactions": 59,
-"ig_reels_avg_watch_time": 15593
+"ig_reels_avg_watch_time": 15573
 },
 "facebook": {
 "id": "1137168109211844",
@@ -18853,14 +19285,14 @@
 "pokemon-short-shadows-2026-11-28-electabuzz-rapid-xp": {
 "instagram": {
 "id": "18210641380372471",
-"views": 257,
-"reach": 226,
+"views": 258,
+"reach": 227,
 "likes": 5,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 5,
-"ig_reels_avg_watch_time": 11590
+"ig_reels_avg_watch_time": 11676
 },
 "facebook": {
 "id": "1854320202241282",
@@ -18872,14 +19304,14 @@
 "pokemon-short-starter-pok-mon-2026-11-29-squirtle-ann": {
 "instagram": {
 "id": "18029294123924251",
-"views": 1598,
-"reach": 1294,
+"views": 1605,
+"reach": 1297,
 "likes": 37,
 "comments": 0,
 "shares": 0,
 "saved": 3,
 "total_interactions": 41,
-"ig_reels_avg_watch_time": 12718
+"ig_reels_avg_watch_time": 12742
 },
 "facebook": {
 "id": "1147176228240325",
@@ -18891,14 +19323,14 @@
 "pokemon-short-fire-type-pok-mon-2026-11-29-ninetales-ann": {
 "instagram": {
 "id": "18082800179737968",
-"views": 236,
-"reach": 188,
+"views": 240,
+"reach": 192,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 3,
-"ig_reels_avg_watch_time": 11765
+"ig_reels_avg_watch_time": 11993
 },
 "facebook": {
 "id": "1696240758882945",
@@ -18918,14 +19350,14 @@
 "pokemon-short-ghost-type-pok-mon-2026-11-29-shedinja-ann": {
 "instagram": {
 "id": "18382511665242276",
-"views": 90,
-"reach": 65,
+"views": 95,
+"reach": 69,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 1,
-"ig_reels_avg_watch_time": 19376
+"ig_reels_avg_watch_time": 19537
 },
 "facebook": {
 "id": "1078984055153502",
@@ -18937,14 +19369,14 @@
 "pokemon-short-pok-dex-entries-2026-11-29-blastoise-rapid-xp": {
 "instagram": {
 "id": "17913948438575600",
-"views": 1408,
-"reach": 1191,
+"views": 1413,
+"reach": 1196,
 "likes": 30,
 "comments": 0,
 "shares": 0,
 "saved": 1,
 "total_interactions": 32,
-"ig_reels_avg_watch_time": 12075
+"ig_reels_avg_watch_time": 12093
 },
 "facebook": {
 "id": "1830304578233072",
@@ -18956,14 +19388,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-29-cephalexin-rapid": {
 "instagram": {
 "id": "18004651059010322",
-"views": 1543,
-"reach": 1275,
+"views": 1546,
+"reach": 1277,
 "likes": 47,
 "comments": 0,
 "shares": 18,
 "saved": 5,
 "total_interactions": 70,
-"ig_reels_avg_watch_time": 15051
+"ig_reels_avg_watch_time": 15019
 },
 "facebook": {
 "id": "1006465452010053",
@@ -18975,14 +19407,14 @@
 "pokemon_or-short-pok-mon-or-ikea-2026-11-29-gurli-rapid-xp": {
 "instagram": {
 "id": "18120104165045955",
-"views": 1845,
-"reach": 1576,
+"views": 1850,
+"reach": 1582,
 "likes": 42,
 "comments": 0,
 "shares": 5,
 "saved": 2,
 "total_interactions": 52,
-"ig_reels_avg_watch_time": 14980
+"ig_reels_avg_watch_time": 14939
 },
 "facebook": {
 "id": "1088283917605354",
@@ -19002,14 +19434,14 @@
 "pokemon-short-psychic-type-pok-mon-2026-11-30-bronzong-ann": {
 "instagram": {
 "id": "18194277409362695",
-"views": 1564,
-"reach": 1238,
+"views": 1571,
+"reach": 1245,
 "likes": 29,
 "comments": 0,
 "shares": 1,
 "saved": 2,
 "total_interactions": 33,
-"ig_reels_avg_watch_time": 13721
+"ig_reels_avg_watch_time": 13762
 },
 "facebook": {
 "id": "30354653190801980",
@@ -19021,14 +19453,14 @@
 "pokemon-short-dragon-type-pok-mon-2026-11-30-altaria-ann": {
 "instagram": {
 "id": "18143387233537489",
-"views": 1528,
-"reach": 1223,
+"views": 1537,
+"reach": 1231,
 "likes": 53,
 "comments": 3,
 "shares": 3,
 "saved": 10,
 "total_interactions": 74,
-"ig_reels_avg_watch_time": 11170
+"ig_reels_avg_watch_time": 11165
 },
 "facebook": {
 "id": "1905630394183259",
@@ -19040,14 +19472,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-11-30-buspirone-rapid": {
 "instagram": {
 "id": "17960051439321346",
-"views": 1529,
-"reach": 1312,
+"views": 1535,
+"reach": 1320,
 "likes": 40,
 "comments": 1,
 "shares": 18,
 "saved": 5,
 "total_interactions": 64,
-"ig_reels_avg_watch_time": 14569
+"ig_reels_avg_watch_time": 14525
 },
 "facebook": {
 "id": "1097759496558557",
@@ -19059,14 +19491,14 @@
 "pokemon-short-pok-mon-mix-2026-11-30-mewtwo-rapid-xp": {
 "instagram": {
 "id": "18475440085141764",
-"views": 91,
-"reach": 60,
+"views": 98,
+"reach": 66,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 27082
+"ig_reels_avg_watch_time": 29007
 },
 "facebook": {
 "id": "1161468646466180",
@@ -19078,14 +19510,14 @@
 "pokemon-short-generation-2-2026-11-30-phanpy-rapid": {
 "instagram": {
 "id": "17992823235081598",
-"views": 1447,
-"reach": 1221,
+"views": 1457,
+"reach": 1229,
 "likes": 38,
 "comments": 0,
 "shares": 5,
 "saved": 2,
 "total_interactions": 46,
-"ig_reels_avg_watch_time": 17611
+"ig_reels_avg_watch_time": 17679
 },
 "facebook": {
 "id": "1132610406238956",
@@ -19097,14 +19529,14 @@
 "pokemon_or-short-a-or-b-2026-11-30-listen-rapid-xp": {
 "instagram": {
 "id": "18119729495089293",
-"views": 1481,
-"reach": 1258,
+"views": 1495,
+"reach": 1269,
 "likes": 55,
 "comments": 3,
 "shares": 5,
 "saved": 3,
 "total_interactions": 66,
-"ig_reels_avg_watch_time": 30911
+"ig_reels_avg_watch_time": 30936
 },
 "facebook": {
 "id": "2733889617045166",
@@ -19116,14 +19548,14 @@
 "pokemon-short-grass-type-pok-mon-2026-12-01-grovyle-ann": {
 "instagram": {
 "id": "18001933706829001",
-"views": 1458,
-"reach": 1149,
+"views": 1480,
+"reach": 1163,
 "likes": 32,
 "comments": 1,
 "shares": 1,
 "saved": 1,
 "total_interactions": 37,
-"ig_reels_avg_watch_time": 13688
+"ig_reels_avg_watch_time": 13755
 },
 "facebook": {
 "id": "1704052274434638",
@@ -19135,14 +19567,14 @@
 "pokemon-short-generation-4-2026-12-01-cresselia-ann": {
 "instagram": {
 "id": "17995064771858002",
-"views": 177,
-"reach": 138,
+"views": 197,
+"reach": 152,
 "likes": 4,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 4,
-"ig_reels_avg_watch_time": 12498
+"ig_reels_avg_watch_time": 12755
 },
 "facebook": {
 "id": "1963242478391561",
@@ -19154,14 +19586,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-12-01-tirzepatide-rapid": {
 "instagram": {
 "id": "18104094992390995",
-"views": 1318,
-"reach": 1102,
+"views": 1334,
+"reach": 1115,
 "likes": 53,
 "comments": 0,
 "shares": 19,
 "saved": 6,
 "total_interactions": 78,
-"ig_reels_avg_watch_time": 16165
+"ig_reels_avg_watch_time": 16036
 },
 "facebook": {
 "id": "1146153698310922",
@@ -19173,14 +19605,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-12-01-allopurinol-rapid-xp": {
 "instagram": {
 "id": "17970008604229334",
-"views": 1468,
-"reach": 1231,
+"views": 1493,
+"reach": 1252,
 "likes": 22,
 "comments": 0,
 "shares": 15,
 "saved": 2,
 "total_interactions": 39,
-"ig_reels_avg_watch_time": 13876
+"ig_reels_avg_watch_time": 13769
 },
 "facebook": {
 "id": "4588420884741295",
@@ -19192,14 +19624,14 @@
 "pokemon-short-generation-3-2026-12-01-corphish-rapid": {
 "instagram": {
 "id": "18110604488574081",
-"views": 1338,
-"reach": 1135,
-"likes": 33,
+"views": 1368,
+"reach": 1155,
+"likes": 35,
 "comments": 0,
 "shares": 1,
 "saved": 3,
-"total_interactions": 38,
-"ig_reels_avg_watch_time": 16215
+"total_interactions": 40,
+"ig_reels_avg_watch_time": 16383
 },
 "facebook": {
 "id": "1716425056503309",
@@ -19211,14 +19643,14 @@
 "pokemon_or-short-pok-mon-or-cheese-2026-12-01-suicune-rapid-xp": {
 "instagram": {
 "id": "18114954620077196",
-"views": 160,
-"reach": 133,
+"views": 185,
+"reach": 154,
 "likes": 2,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 2,
-"ig_reels_avg_watch_time": 15563
+"ig_reels_avg_watch_time": 14846
 },
 "facebook": {
 "id": "1148789178072786",
@@ -19230,14 +19662,14 @@
 "pokemon-short-generation-1-2026-12-02-nidoran-male-ann": {
 "instagram": {
 "id": "18432473602149704",
-"views": 150,
-"reach": 129,
+"views": 179,
+"reach": 150,
 "likes": 1,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 1,
-"ig_reels_avg_watch_time": 11876
+"ig_reels_avg_watch_time": 13218
 },
 "facebook": {
 "id": "4216561225152380",
@@ -19249,14 +19681,14 @@
 "pokemon-short-fire-type-pok-mon-2026-12-02-ponyta-ann": {
 "instagram": {
 "id": "17960065218277970",
-"views": 33,
-"reach": 19,
+"views": 61,
+"reach": 42,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 17313
+"ig_reels_avg_watch_time": 18077
 },
 "facebook": {
 "id": "40946916071588803",
@@ -19268,14 +19700,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-12-02-memantine-rapid": {
 "instagram": {
 "id": "18136552006704271",
-"views": 1424,
-"reach": 1206,
-"likes": 36,
+"views": 1465,
+"reach": 1242,
+"likes": 37,
 "comments": 0,
 "shares": 27,
 "saved": 5,
-"total_interactions": 69,
-"ig_reels_avg_watch_time": 15098
+"total_interactions": 70,
+"ig_reels_avg_watch_time": 14900
 },
 "facebook": {
 "id": "1732352545177883",
@@ -19287,14 +19719,14 @@
 "pokemon_or-short-pok-mon-or-tech-company-2026-12-02-zalando-rapid-xp": {
 "instagram": {
 "id": "18176523208496554",
-"views": 15,
-"reach": 11,
+"views": 41,
+"reach": 37,
 "likes": 0,
 "comments": 0,
 "shares": 0,
 "saved": 0,
 "total_interactions": 0,
-"ig_reels_avg_watch_time": 18468
+"ig_reels_avg_watch_time": 10331
 },
 "facebook": {
 "id": "1088242870895754",
@@ -19306,14 +19738,14 @@
 "pokemon_or-short-pok-mon-or-medicine-2026-12-02-brambleghast-rapid": {
 "instagram": {
 "id": "17929494327204927",
-"views": 1428,
-"reach": 1189,
-"likes": 35,
+"views": 1474,
+"reach": 1236,
+"likes": 38,
 "comments": 0,
 "shares": 4,
-"saved": 2,
-"total_interactions": 42,
-"ig_reels_avg_watch_time": 14731
+"saved": 3,
+"total_interactions": 46,
+"ig_reels_avg_watch_time": 14662
 },
 "facebook": {
 "id": "2599834087203118",
@@ -19325,17 +19757,150 @@
 "pokemon_or-short-pok-mon-or-dinosaur-2026-12-02-ferroseed-rapid-xp": {
 "instagram": {
 "id": "18130396814511999",
-"views": 1432,
-"reach": 1187,
-"likes": 65,
-"comments": 3,
-"shares": 8,
-"saved": 3,
-"total_interactions": 82,
-"ig_reels_avg_watch_time": 16433
+"views": 1546,
+"reach": 1269,
+"likes": 70,
+"comments": 2,
+"shares": 10,
+"saved": 5,
+"total_interactions": 90,
+"ig_reels_avg_watch_time": 16556
 },
 "facebook": {
 "id": "3076047106074979",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-electric-type-pok-mon-2026-12-03-electrode-ann": {
+"instagram": {
+"id": "18020622836977865",
+"views": 1417,
+"reach": 1118,
+"likes": 37,
+"comments": 1,
+"shares": 6,
+"saved": 2,
+"total_interactions": 46,
+"ig_reels_avg_watch_time": 14045
+},
+"facebook": {
+"id": "1587929014393327",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-starter-pok-mon-2026-12-03-mudkip-ann": {
+"instagram": {
+"id": "18104796776178981",
+"views": 1431,
+"reach": 1160,
+"likes": 39,
+"comments": 1,
+"shares": 2,
+"saved": 0,
+"total_interactions": 42,
+"ig_reels_avg_watch_time": 14792
+},
+"facebook": {
+"id": "1734398291358073",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-psychic-type-pok-mon-2026-12-03-kadabra-rapid": {
+"instagram": {
+"id": "18112112039245900",
+"views": 313,
+"reach": 256,
+"likes": 6,
+"comments": 0,
+"shares": 10,
+"saved": 1,
+"total_interactions": 17,
+"ig_reels_avg_watch_time": 16784
+},
+"facebook": {
+"id": "2337209490466314",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-shadows-2026-12-03-mewtwo-rapid-xp": {
+"instagram": {
+"id": "17974059228076990",
+"views": 302,
+"reach": 251,
+"likes": 6,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 6,
+"ig_reels_avg_watch_time": 11444
+},
+"facebook": {
+"id": "29726686930258867",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-water-type-pok-mon-2026-12-03-kabutops-rapid": {
+"instagram": {
+"id": "17956770294308207",
+"views": 22,
+"reach": 13,
+"likes": 0,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 0,
+"ig_reels_avg_watch_time": 23476
+},
+"facebook": {
+"id": "3865941986897899",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon_or-short-pok-mon-or-medicine-2026-12-03-enamorus-rapid-xp": {
+"instagram": {
+"id": "18183804091465682",
+"views": 1633,
+"reach": 1333,
+"likes": 46,
+"comments": 1,
+"shares": 11,
+"saved": 2,
+"total_interactions": 61,
+"ig_reels_avg_watch_time": 15918
+},
+"facebook": {
+"id": "1039258629222187",
+"blue_reels_play_count": 0,
+"post_video_avg_time_watched": 0,
+"rejected_metrics": "post_impressions_unique"
+}
+},
+"pokemon-short-legendary-pok-mon-2026-12-04-dialga-ann": {
+"instagram": {
+"id": "18088681697710405",
+"views": 3,
+"reach": 2,
+"likes": 0,
+"comments": 0,
+"shares": 0,
+"saved": 0,
+"total_interactions": 0,
+"ig_reels_avg_watch_time": 2395
+},
+"facebook": {
+"id": "4215017575458289",
 "blue_reels_play_count": 0,
 "post_video_avg_time_watched": 0,
 "rejected_metrics": "post_impressions_unique"
@@ -19345,112 +19910,112 @@
 "platform_summary": {
 "instagram": {
 "handle": "playitbyear.quiz",
-"followers": 221,
-"posts": 234,
-"views": 226971,
-"reach": 184776,
-"likes": 4848,
-"comments": 114,
-"shares": 674,
-"saves": 328
+"followers": 223,
+"posts": 241,
+"views": 232696,
+"reach": 189395,
+"likes": 4991,
+"comments": 116,
+"shares": 705,
+"saves": 336
 },
 "facebook": {
 "handle": "Play It By Ear",
 "followers": 0,
-"posts": 247,
+"posts": 254,
 "views": 3,
 "reach": 0
 },
 "youtube": {
 "handle": "Play It By Ear",
-"followers": 100,
-"posts": 255,
-"views": 118920,
-"likes": 2087,
-"comments": 309
+"followers": 103,
+"posts": 262,
+"views": 126511,
+"likes": 2243,
+"comments": 325
 }
 },
 "audience": {
 "countries": [
 {
 "country": "US",
-"views": 61558,
-"estimatedMinutesWatched": 13976
+"views": 64306,
+"estimatedMinutesWatched": 14755
 },
 {
 "country": "ID",
-"views": 6132,
-"estimatedMinutesWatched": 1337
+"views": 6441,
+"estimatedMinutesWatched": 1414
 },
 {
 "country": "PH",
-"views": 5605,
-"estimatedMinutesWatched": 1222
+"views": 6001,
+"estimatedMinutesWatched": 1321
 },
 {
 "country": "IN",
-"views": 3300,
-"estimatedMinutesWatched": 690
+"views": 3458,
+"estimatedMinutesWatched": 728
 },
 {
 "country": "GB",
-"views": 3132,
-"estimatedMinutesWatched": 631
+"views": 3211,
+"estimatedMinutesWatched": 645
 },
 {
 "country": "BR",
-"views": 2512,
-"estimatedMinutesWatched": 499
+"views": 2583,
+"estimatedMinutesWatched": 511
 },
 {
 "country": "MY",
-"views": 2380,
-"estimatedMinutesWatched": 561
+"views": 2488,
+"estimatedMinutesWatched": 581
 },
 {
 "country": "CA",
-"views": 1956,
-"estimatedMinutesWatched": 450
+"views": 1997,
+"estimatedMinutesWatched": 460
 },
 {
 "country": "AU",
-"views": 1659,
-"estimatedMinutesWatched": 486
+"views": 1764,
+"estimatedMinutesWatched": 512
 },
 {
 "country": "VN",
-"views": 1287,
-"estimatedMinutesWatched": 309
+"views": 1390,
+"estimatedMinutesWatched": 335
 },
 {
 "country": "DE",
-"views": 1219,
-"estimatedMinutesWatched": 233
+"views": 1246,
+"estimatedMinutesWatched": 238
 },
 {
 "country": "IT",
-"views": 1169,
-"estimatedMinutesWatched": 243
+"views": 1196,
+"estimatedMinutesWatched": 247
 },
 {
 "country": "NL",
-"views": 997,
-"estimatedMinutesWatched": 264
+"views": 1022,
+"estimatedMinutesWatched": 268
 },
 {
 "country": "MX",
-"views": 677,
-"estimatedMinutesWatched": 127
+"views": 746,
+"estimatedMinutesWatched": 136
 },
 {
 "country": "SG",
-"views": 620,
-"estimatedMinutesWatched": 147
+"views": 663,
+"estimatedMinutesWatched": 162
 },
 {
 "country": "PL",
-"views": 491,
-"estimatedMinutesWatched": 107
+"views": 516,
+"estimatedMinutesWatched": 112
 },
 {
 "country": "TR",
@@ -19479,8 +20044,8 @@
 },
 {
 "country": "NZ",
-"views": 204,
-"estimatedMinutesWatched": 50
+"views": 228,
+"estimatedMinutesWatched": 58
 },
 {
 "country": "TH",
@@ -19507,7 +20072,7 @@
 {
 "ageGroup": "age25-34",
 "gender": "male",
-"viewerPercentage": 20.6
+"viewerPercentage": 20.5
 },
 {
 "ageGroup": "age35-44",
@@ -19517,7 +20082,7 @@
 {
 "ageGroup": "age35-44",
 "gender": "female",
-"viewerPercentage": 9.8
+"viewerPercentage": 9.9
 },
 {
 "ageGroup": "age18-24",
@@ -19532,7 +20097,7 @@
 {
 "ageGroup": "age25-34",
 "gender": "female",
-"viewerPercentage": 5.9
+"viewerPercentage": 5.8
 },
 {
 "ageGroup": "age13-17",
@@ -19542,17 +20107,17 @@
 {
 "ageGroup": "age45-54",
 "gender": "female",
-"viewerPercentage": 3.5
+"viewerPercentage": 3.6
 },
 {
 "ageGroup": "age18-24",
 "gender": "female",
-"viewerPercentage": 1.6
+"viewerPercentage": 1.7
 },
 {
 "ageGroup": "age55-64",
 "gender": "male",
-"viewerPercentage": 0.5
+"viewerPercentage": 0.4
 },
 {
 "ageGroup": "age55-64",
@@ -19588,42 +20153,42 @@
 "traffic": [
 {
 "insightTrafficSourceType": "SHORTS",
-"views": 103576,
-"estimatedMinutesWatched": 22296
+"views": 108156,
+"estimatedMinutesWatched": 23461
 },
 {
 "insightTrafficSourceType": "YT_CHANNEL",
-"views": 4658,
-"estimatedMinutesWatched": 1329
+"views": 4840,
+"estimatedMinutesWatched": 1386
 },
 {
 "insightTrafficSourceType": "YT_SEARCH",
-"views": 2930,
-"estimatedMinutesWatched": 664
+"views": 3026,
+"estimatedMinutesWatched": 684
 },
 {
 "insightTrafficSourceType": "YT_OTHER_PAGE",
-"views": 1230,
-"estimatedMinutesWatched": 312
+"views": 1282,
+"estimatedMinutesWatched": 325
 },
 {
 "insightTrafficSourceType": "SUBSCRIBER",
-"views": 395,
-"estimatedMinutesWatched": 105
+"views": 433,
+"estimatedMinutesWatched": 115
 },
 {
 "insightTrafficSourceType": "RELATED_VIDEO",
-"views": 191,
-"estimatedMinutesWatched": 303
+"views": 196,
+"estimatedMinutesWatched": 327
 },
 {
 "insightTrafficSourceType": "PLAYLIST",
-"views": 31,
+"views": 32,
 "estimatedMinutesWatched": 38
 },
 {
 "insightTrafficSourceType": "NO_LINK_OTHER",
-"views": 28,
+"views": 30,
 "estimatedMinutesWatched": 28
 },
 {
@@ -19633,7 +20198,7 @@
 },
 {
 "insightTrafficSourceType": "NOTIFICATION",
-"views": 8,
+"views": 10,
 "estimatedMinutesWatched": 3
 },
 {
@@ -19645,39 +20210,1245 @@
 "devices": [
 {
 "deviceType": "MOBILE",
-"views": 82456
+"views": 85998
 },
 {
 "deviceType": "TABLET",
-"views": 13002
+"views": 13699
 },
 {
 "deviceType": "TV",
-"views": 11455
+"views": 11917
 },
 {
 "deviceType": "DESKTOP",
-"views": 5979
+"views": 6227
 }
 ]
 },
 "retention": {
-"qL85cizXPNk": [
+"6ZFwBrYvVRc": [
 [
 0.01,
-1.137
+1.107
 ],
 [
 0.02,
-1.114
+1.093
 ],
 [
 0.03,
-1.104
+1.088
 ],
 [
 0.04,
-1.097
+1.074
+],
+[
+0.05,
+1.067
+],
+[
+0.06,
+1.06
+],
+[
+0.07,
+1.052
+],
+[
+0.08,
+1.045
+],
+[
+0.09,
+1.043
+],
+[
+0.1,
+1.034
+],
+[
+0.11,
+1.028
+],
+[
+0.12,
+1.031
+],
+[
+0.13,
+1.024
+],
+[
+0.14,
+1.014
+],
+[
+0.15,
+1.005
+],
+[
+0.16,
+1.003
+],
+[
+0.17,
+0.997
+],
+[
+0.18,
+0.988
+],
+[
+0.19,
+0.978
+],
+[
+0.2,
+0.96
+],
+[
+0.21,
+0.947
+],
+[
+0.22,
+0.935
+],
+[
+0.23,
+0.926
+],
+[
+0.24,
+0.922
+],
+[
+0.25,
+0.922
+],
+[
+0.26,
+0.917
+],
+[
+0.27,
+0.91
+],
+[
+0.28,
+0.905
+],
+[
+0.29,
+0.9
+],
+[
+0.3,
+0.897
+],
+[
+0.31,
+0.893
+],
+[
+0.32,
+0.89
+],
+[
+0.33,
+0.888
+],
+[
+0.34,
+0.89
+],
+[
+0.35,
+0.89
+],
+[
+0.36,
+0.886
+],
+[
+0.37,
+0.883
+],
+[
+0.38,
+0.88
+],
+[
+0.39,
+0.874
+],
+[
+0.4,
+0.861
+],
+[
+0.41,
+0.861
+],
+[
+0.42,
+0.861
+],
+[
+0.43,
+0.854
+],
+[
+0.44,
+0.85
+],
+[
+0.45,
+0.848
+],
+[
+0.46,
+0.842
+],
+[
+0.47,
+0.826
+],
+[
+0.48,
+0.816
+],
+[
+0.49,
+0.809
+],
+[
+0.5,
+0.805
+],
+[
+0.51,
+0.802
+],
+[
+0.52,
+0.8
+],
+[
+0.53,
+0.8
+],
+[
+0.54,
+0.799
+],
+[
+0.55,
+0.795
+],
+[
+0.56,
+0.793
+],
+[
+0.57,
+0.79
+],
+[
+0.58,
+0.788
+],
+[
+0.59,
+0.783
+],
+[
+0.6,
+0.781
+],
+[
+0.61,
+0.78
+],
+[
+0.62,
+0.775
+],
+[
+0.63,
+0.773
+],
+[
+0.64,
+0.769
+],
+[
+0.65,
+0.766
+],
+[
+0.66,
+0.761
+],
+[
+0.67,
+0.757
+],
+[
+0.68,
+0.752
+],
+[
+0.69,
+0.754
+],
+[
+0.7,
+0.754
+],
+[
+0.71,
+0.754
+],
+[
+0.72,
+0.754
+],
+[
+0.73,
+0.752
+],
+[
+0.74,
+0.75
+],
+[
+0.75,
+0.749
+],
+[
+0.76,
+0.747
+],
+[
+0.77,
+0.745
+],
+[
+0.78,
+0.745
+],
+[
+0.79,
+0.747
+],
+[
+0.8,
+0.743
+],
+[
+0.81,
+0.745
+],
+[
+0.82,
+0.742
+],
+[
+0.83,
+0.737
+],
+[
+0.84,
+0.732
+],
+[
+0.85,
+0.726
+],
+[
+0.86,
+0.726
+],
+[
+0.87,
+0.726
+],
+[
+0.88,
+0.726
+],
+[
+0.89,
+0.723
+],
+[
+0.9,
+0.723
+],
+[
+0.91,
+0.687
+],
+[
+0.92,
+0.62
+],
+[
+0.93,
+0.554
+],
+[
+0.94,
+0.515
+],
+[
+0.95,
+0.456
+],
+[
+0.96,
+0.389
+],
+[
+0.97,
+0.298
+],
+[
+0.98,
+0.234
+],
+[
+0.99,
+0.234
+],
+[
+1.0,
+0.234
+]
+],
+"LC0Gr9WkX0Y": [
+[
+0.01,
+1.094
+],
+[
+0.02,
+1.084
+],
+[
+0.03,
+1.064
+],
+[
+0.04,
+1.059
+],
+[
+0.05,
+1.04
+],
+[
+0.06,
+1.045
+],
+[
+0.07,
+1.04
+],
+[
+0.08,
+1.03
+],
+[
+0.09,
+1.03
+],
+[
+0.1,
+0.975
+],
+[
+0.11,
+0.916
+],
+[
+0.12,
+0.886
+],
+[
+0.13,
+0.856
+],
+[
+0.14,
+0.837
+],
+[
+0.15,
+0.827
+],
+[
+0.16,
+0.817
+],
+[
+0.17,
+0.777
+],
+[
+0.18,
+0.733
+],
+[
+0.19,
+0.693
+],
+[
+0.2,
+0.683
+],
+[
+0.21,
+0.673
+],
+[
+0.22,
+0.634
+],
+[
+0.23,
+0.629
+],
+[
+0.24,
+0.619
+],
+[
+0.25,
+0.614
+],
+[
+0.26,
+0.609
+],
+[
+0.27,
+0.599
+],
+[
+0.28,
+0.594
+],
+[
+0.29,
+0.564
+],
+[
+0.3,
+0.54
+],
+[
+0.31,
+0.525
+],
+[
+0.32,
+0.52
+],
+[
+0.33,
+0.525
+],
+[
+0.34,
+0.52
+],
+[
+0.35,
+0.5
+],
+[
+0.36,
+0.5
+],
+[
+0.37,
+0.495
+],
+[
+0.38,
+0.49
+],
+[
+0.39,
+0.49
+],
+[
+0.4,
+0.49
+],
+[
+0.41,
+0.48
+],
+[
+0.42,
+0.47
+],
+[
+0.43,
+0.46
+],
+[
+0.44,
+0.46
+],
+[
+0.45,
+0.45
+],
+[
+0.46,
+0.445
+],
+[
+0.47,
+0.441
+],
+[
+0.48,
+0.431
+],
+[
+0.49,
+0.426
+],
+[
+0.5,
+0.426
+],
+[
+0.51,
+0.421
+],
+[
+0.52,
+0.421
+],
+[
+0.53,
+0.426
+],
+[
+0.54,
+0.416
+],
+[
+0.55,
+0.411
+],
+[
+0.56,
+0.406
+],
+[
+0.57,
+0.406
+],
+[
+0.58,
+0.406
+],
+[
+0.59,
+0.401
+],
+[
+0.6,
+0.401
+],
+[
+0.61,
+0.391
+],
+[
+0.62,
+0.391
+],
+[
+0.63,
+0.386
+],
+[
+0.64,
+0.391
+],
+[
+0.65,
+0.386
+],
+[
+0.66,
+0.386
+],
+[
+0.67,
+0.381
+],
+[
+0.68,
+0.381
+],
+[
+0.69,
+0.371
+],
+[
+0.7,
+0.371
+],
+[
+0.71,
+0.371
+],
+[
+0.72,
+0.366
+],
+[
+0.73,
+0.361
+],
+[
+0.74,
+0.366
+],
+[
+0.75,
+0.366
+],
+[
+0.76,
+0.366
+],
+[
+0.77,
+0.351
+],
+[
+0.78,
+0.351
+],
+[
+0.79,
+0.346
+],
+[
+0.8,
+0.346
+],
+[
+0.81,
+0.346
+],
+[
+0.82,
+0.332
+],
+[
+0.83,
+0.337
+],
+[
+0.84,
+0.337
+],
+[
+0.85,
+0.332
+],
+[
+0.86,
+0.322
+],
+[
+0.87,
+0.332
+],
+[
+0.88,
+0.322
+],
+[
+0.89,
+0.317
+],
+[
+0.9,
+0.322
+],
+[
+0.91,
+0.322
+],
+[
+0.92,
+0.317
+],
+[
+0.93,
+0.307
+],
+[
+0.94,
+0.277
+],
+[
+0.95,
+0.228
+],
+[
+0.96,
+0.218
+],
+[
+0.97,
+0.163
+],
+[
+0.98,
+0.119
+],
+[
+0.99,
+0.094
+],
+[
+1.0,
+0.094
+]
+],
+"xTLykysKt3o": [
+[
+0.01,
+1.208
+],
+[
+0.02,
+1.18
+],
+[
+0.03,
+1.15
+],
+[
+0.04,
+1.128
+],
+[
+0.05,
+1.116
+],
+[
+0.06,
+1.112
+],
+[
+0.07,
+1.093
+],
+[
+0.08,
+1.09
+],
+[
+0.09,
+1.085
+],
+[
+0.1,
+1.077
+],
+[
+0.11,
+1.073
+],
+[
+0.12,
+1.073
+],
+[
+0.13,
+1.06
+],
+[
+0.14,
+1.044
+],
+[
+0.15,
+1.036
+],
+[
+0.16,
+1.022
+],
+[
+0.17,
+1.015
+],
+[
+0.18,
+1.007
+],
+[
+0.19,
+1.002
+],
+[
+0.2,
+0.998
+],
+[
+0.21,
+0.981
+],
+[
+0.22,
+0.976
+],
+[
+0.23,
+0.969
+],
+[
+0.24,
+0.959
+],
+[
+0.25,
+0.952
+],
+[
+0.26,
+0.952
+],
+[
+0.27,
+0.941
+],
+[
+0.28,
+0.927
+],
+[
+0.29,
+0.923
+],
+[
+0.3,
+0.915
+],
+[
+0.31,
+0.912
+],
+[
+0.32,
+0.91
+],
+[
+0.33,
+0.91
+],
+[
+0.34,
+0.908
+],
+[
+0.35,
+0.908
+],
+[
+0.36,
+0.9
+],
+[
+0.37,
+0.886
+],
+[
+0.38,
+0.874
+],
+[
+0.39,
+0.867
+],
+[
+0.4,
+0.864
+],
+[
+0.41,
+0.862
+],
+[
+0.42,
+0.862
+],
+[
+0.43,
+0.862
+],
+[
+0.44,
+0.859
+],
+[
+0.45,
+0.845
+],
+[
+0.46,
+0.828
+],
+[
+0.47,
+0.823
+],
+[
+0.48,
+0.82
+],
+[
+0.49,
+0.816
+],
+[
+0.5,
+0.815
+],
+[
+0.51,
+0.815
+],
+[
+0.52,
+0.809
+],
+[
+0.53,
+0.809
+],
+[
+0.54,
+0.809
+],
+[
+0.55,
+0.809
+],
+[
+0.56,
+0.806
+],
+[
+0.57,
+0.803
+],
+[
+0.58,
+0.803
+],
+[
+0.59,
+0.799
+],
+[
+0.6,
+0.799
+],
+[
+0.61,
+0.794
+],
+[
+0.62,
+0.799
+],
+[
+0.63,
+0.792
+],
+[
+0.64,
+0.789
+],
+[
+0.65,
+0.781
+],
+[
+0.66,
+0.775
+],
+[
+0.67,
+0.774
+],
+[
+0.68,
+0.77
+],
+[
+0.69,
+0.772
+],
+[
+0.7,
+0.77
+],
+[
+0.71,
+0.769
+],
+[
+0.72,
+0.765
+],
+[
+0.73,
+0.755
+],
+[
+0.74,
+0.753
+],
+[
+0.75,
+0.748
+],
+[
+0.76,
+0.743
+],
+[
+0.77,
+0.743
+],
+[
+0.78,
+0.742
+],
+[
+0.79,
+0.742
+],
+[
+0.8,
+0.738
+],
+[
+0.81,
+0.726
+],
+[
+0.82,
+0.716
+],
+[
+0.83,
+0.706
+],
+[
+0.84,
+0.694
+],
+[
+0.85,
+0.691
+],
+[
+0.86,
+0.691
+],
+[
+0.87,
+0.692
+],
+[
+0.88,
+0.689
+],
+[
+0.89,
+0.687
+],
+[
+0.9,
+0.68
+],
+[
+0.91,
+0.662
+],
+[
+0.92,
+0.641
+],
+[
+0.93,
+0.616
+],
+[
+0.94,
+0.605
+],
+[
+0.95,
+0.571
+],
+[
+0.96,
+0.505
+],
+[
+0.97,
+0.388
+],
+[
+0.98,
+0.308
+],
+[
+0.99,
+0.309
+],
+[
+1.0,
+0.309
+]
+],
+"Qp611wnvlT8": [
+[
+0.01,
+1.152
+],
+[
+0.02,
+1.127
+],
+[
+0.03,
+1.101
+],
+[
+0.04,
+1.101
 ],
 [
 0.05,
@@ -19689,227 +21460,227 @@
 ],
 [
 0.07,
-1.079
+1.063
 ],
 [
 0.08,
-1.077
+1.051
 ],
 [
 0.09,
-1.079
+1.051
 ],
 [
 0.1,
-1.077
+1.038
 ],
 [
 0.11,
-1.07
+1.013
 ],
 [
 0.12,
-1.057
+1.013
 ],
 [
 0.13,
-1.037
+0.937
 ],
 [
 0.14,
-1.012
-],
-[
-0.15,
-0.98
-],
-[
-0.16,
-0.963
-],
-[
-0.17,
-0.95
-],
-[
-0.18,
-0.938
-],
-[
-0.19,
-0.93
-],
-[
-0.2,
-0.926
-],
-[
-0.21,
-0.923
-],
-[
-0.22,
 0.911
 ],
 [
+0.15,
+0.899
+],
+[
+0.16,
+0.886
+],
+[
+0.17,
+0.873
+],
+[
+0.18,
+0.873
+],
+[
+0.19,
+0.848
+],
+[
+0.2,
+0.823
+],
+[
+0.21,
+0.797
+],
+[
+0.22,
+0.785
+],
+[
 0.23,
-0.868
+0.76
 ],
 [
 0.24,
-0.826
+0.76
 ],
 [
 0.25,
-0.804
+0.76
 ],
 [
 0.26,
-0.772
+0.76
 ],
 [
 0.27,
-0.762
+0.76
 ],
 [
 0.28,
-0.757
+0.747
 ],
 [
 0.29,
-0.744
+0.734
 ],
 [
 0.3,
-0.735
+0.734
 ],
 [
 0.31,
-0.722
+0.734
 ],
 [
 0.32,
-0.712
+0.734
 ],
 [
 0.33,
-0.71
+0.722
 ],
 [
 0.34,
-0.707
+0.722
 ],
 [
 0.35,
-0.702
+0.722
 ],
 [
 0.36,
-0.697
+0.709
 ],
 [
 0.37,
-0.695
+0.696
 ],
 [
 0.38,
-0.692
+0.696
 ],
 [
 0.39,
-0.692
+0.696
 ],
 [
 0.4,
-0.69
+0.696
 ],
 [
 0.41,
-0.69
+0.683
 ],
 [
 0.42,
-0.687
+0.671
 ],
 [
 0.43,
-0.68
+0.671
 ],
 [
 0.44,
-0.662
+0.646
 ],
 [
 0.45,
-0.658
+0.646
 ],
 [
 0.46,
-0.658
+0.646
 ],
 [
 0.47,
-0.653
+0.646
 ],
 [
 0.48,
-0.653
+0.646
 ],
 [
 0.49,
-0.653
+0.646
 ],
 [
 0.5,
-0.653
+0.633
 ],
 [
 0.51,
-0.653
+0.62
 ],
 [
 0.52,
-0.653
+0.62
 ],
 [
 0.53,
-0.653
+0.62
 ],
 [
 0.54,
-0.65
+0.62
 ],
 [
 0.55,
-0.65
+0.62
 ],
 [
 0.56,
-0.65
+0.62
 ],
 [
 0.57,
-0.65
+0.608
 ],
 [
 0.58,
-0.65
+0.608
 ],
 [
 0.59,
-0.638
+0.608
 ],
 [
 0.6,
-0.635
+0.582
 ],
 [
 0.61,
-0.63
+0.62
 ],
 [
 0.62,
-0.628
+0.62
 ],
 [
 0.63,
@@ -19917,11 +21688,815 @@
 ],
 [
 0.64,
-0.615
+0.62
 ],
 [
 0.65,
-0.615
+0.62
+],
+[
+0.66,
+0.595
+],
+[
+0.67,
+0.582
+],
+[
+0.68,
+0.582
+],
+[
+0.69,
+0.582
+],
+[
+0.7,
+0.582
+],
+[
+0.71,
+0.595
+],
+[
+0.72,
+0.595
+],
+[
+0.73,
+0.595
+],
+[
+0.74,
+0.595
+],
+[
+0.75,
+0.595
+],
+[
+0.76,
+0.595
+],
+[
+0.77,
+0.595
+],
+[
+0.78,
+0.595
+],
+[
+0.79,
+0.595
+],
+[
+0.8,
+0.595
+],
+[
+0.81,
+0.595
+],
+[
+0.82,
+0.582
+],
+[
+0.83,
+0.57
+],
+[
+0.84,
+0.544
+],
+[
+0.85,
+0.506
+],
+[
+0.86,
+0.494
+],
+[
+0.87,
+0.481
+],
+[
+0.88,
+0.443
+],
+[
+0.89,
+0.392
+],
+[
+0.9,
+0.38
+],
+[
+0.91,
+0.317
+],
+[
+0.92,
+0.304
+],
+[
+0.93,
+0.279
+],
+[
+0.94,
+0.266
+],
+[
+0.95,
+0.253
+],
+[
+0.96,
+0.228
+],
+[
+0.97,
+0.203
+],
+[
+0.98,
+0.165
+],
+[
+0.99,
+0.165
+],
+[
+1.0,
+0.165
+]
+],
+"QzvDVL9tuNU": [
+[
+0.01,
+1.184
+],
+[
+0.02,
+1.161
+],
+[
+0.03,
+1.172
+],
+[
+0.04,
+1.149
+],
+[
+0.05,
+1.115
+],
+[
+0.06,
+1.115
+],
+[
+0.07,
+1.092
+],
+[
+0.08,
+1.081
+],
+[
+0.09,
+1.081
+],
+[
+0.1,
+1.069
+],
+[
+0.11,
+1.069
+],
+[
+0.12,
+1.058
+],
+[
+0.13,
+1.0
+],
+[
+0.14,
+1.0
+],
+[
+0.15,
+0.966
+],
+[
+0.16,
+0.943
+],
+[
+0.17,
+0.919
+],
+[
+0.18,
+0.908
+],
+[
+0.19,
+0.874
+],
+[
+0.2,
+0.874
+],
+[
+0.21,
+0.839
+],
+[
+0.22,
+0.828
+],
+[
+0.23,
+0.828
+],
+[
+0.24,
+0.828
+],
+[
+0.25,
+0.816
+],
+[
+0.26,
+0.816
+],
+[
+0.27,
+0.816
+],
+[
+0.28,
+0.816
+],
+[
+0.29,
+0.805
+],
+[
+0.3,
+0.816
+],
+[
+0.31,
+0.805
+],
+[
+0.32,
+0.816
+],
+[
+0.33,
+0.816
+],
+[
+0.34,
+0.816
+],
+[
+0.35,
+0.816
+],
+[
+0.36,
+0.816
+],
+[
+0.37,
+0.816
+],
+[
+0.38,
+0.805
+],
+[
+0.39,
+0.805
+],
+[
+0.4,
+0.805
+],
+[
+0.41,
+0.793
+],
+[
+0.42,
+0.805
+],
+[
+0.43,
+0.793
+],
+[
+0.44,
+0.805
+],
+[
+0.45,
+0.805
+],
+[
+0.46,
+0.805
+],
+[
+0.47,
+0.805
+],
+[
+0.48,
+0.793
+],
+[
+0.49,
+0.782
+],
+[
+0.5,
+0.782
+],
+[
+0.51,
+0.759
+],
+[
+0.52,
+0.77
+],
+[
+0.53,
+0.77
+],
+[
+0.54,
+0.782
+],
+[
+0.55,
+0.77
+],
+[
+0.56,
+0.77
+],
+[
+0.57,
+0.759
+],
+[
+0.58,
+0.747
+],
+[
+0.59,
+0.77
+],
+[
+0.6,
+0.77
+],
+[
+0.61,
+0.77
+],
+[
+0.62,
+0.77
+],
+[
+0.63,
+0.77
+],
+[
+0.64,
+0.77
+],
+[
+0.65,
+0.759
+],
+[
+0.66,
+0.736
+],
+[
+0.67,
+0.724
+],
+[
+0.68,
+0.713
+],
+[
+0.69,
+0.724
+],
+[
+0.7,
+0.724
+],
+[
+0.71,
+0.713
+],
+[
+0.72,
+0.713
+],
+[
+0.73,
+0.724
+],
+[
+0.74,
+0.724
+],
+[
+0.75,
+0.713
+],
+[
+0.76,
+0.713
+],
+[
+0.77,
+0.713
+],
+[
+0.78,
+0.701
+],
+[
+0.79,
+0.713
+],
+[
+0.8,
+0.724
+],
+[
+0.81,
+0.736
+],
+[
+0.82,
+0.736
+],
+[
+0.83,
+0.713
+],
+[
+0.84,
+0.69
+],
+[
+0.85,
+0.678
+],
+[
+0.86,
+0.678
+],
+[
+0.87,
+0.678
+],
+[
+0.88,
+0.621
+],
+[
+0.89,
+0.575
+],
+[
+0.9,
+0.506
+],
+[
+0.91,
+0.483
+],
+[
+0.92,
+0.46
+],
+[
+0.93,
+0.414
+],
+[
+0.94,
+0.345
+],
+[
+0.95,
+0.333
+],
+[
+0.96,
+0.276
+],
+[
+0.97,
+0.264
+],
+[
+0.98,
+0.253
+],
+[
+0.99,
+0.253
+],
+[
+1.0,
+0.253
+]
+],
+"qL85cizXPNk": [
+[
+0.01,
+1.133
+],
+[
+0.02,
+1.12
+],
+[
+0.03,
+1.11
+],
+[
+0.04,
+1.102
+],
+[
+0.05,
+1.089
+],
+[
+0.06,
+1.089
+],
+[
+0.07,
+1.081
+],
+[
+0.08,
+1.077
+],
+[
+0.09,
+1.077
+],
+[
+0.1,
+1.077
+],
+[
+0.11,
+1.071
+],
+[
+0.12,
+1.062
+],
+[
+0.13,
+1.04
+],
+[
+0.14,
+1.021
+],
+[
+0.15,
+0.99
+],
+[
+0.16,
+0.977
+],
+[
+0.17,
+0.965
+],
+[
+0.18,
+0.956
+],
+[
+0.19,
+0.952
+],
+[
+0.2,
+0.942
+],
+[
+0.21,
+0.94
+],
+[
+0.22,
+0.929
+],
+[
+0.23,
+0.888
+],
+[
+0.24,
+0.848
+],
+[
+0.25,
+0.824
+],
+[
+0.26,
+0.793
+],
+[
+0.27,
+0.784
+],
+[
+0.28,
+0.78
+],
+[
+0.29,
+0.77
+],
+[
+0.3,
+0.762
+],
+[
+0.31,
+0.747
+],
+[
+0.32,
+0.734
+],
+[
+0.33,
+0.73
+],
+[
+0.34,
+0.724
+],
+[
+0.35,
+0.716
+],
+[
+0.36,
+0.707
+],
+[
+0.37,
+0.703
+],
+[
+0.38,
+0.701
+],
+[
+0.39,
+0.701
+],
+[
+0.4,
+0.701
+],
+[
+0.41,
+0.699
+],
+[
+0.42,
+0.697
+],
+[
+0.43,
+0.687
+],
+[
+0.44,
+0.668
+],
+[
+0.45,
+0.666
+],
+[
+0.46,
+0.666
+],
+[
+0.47,
+0.66
+],
+[
+0.48,
+0.66
+],
+[
+0.49,
+0.66
+],
+[
+0.5,
+0.66
+],
+[
+0.51,
+0.658
+],
+[
+0.52,
+0.656
+],
+[
+0.53,
+0.656
+],
+[
+0.54,
+0.652
+],
+[
+0.55,
+0.652
+],
+[
+0.56,
+0.652
+],
+[
+0.57,
+0.652
+],
+[
+0.58,
+0.652
+],
+[
+0.59,
+0.643
+],
+[
+0.6,
+0.635
+],
+[
+0.61,
+0.625
+],
+[
+0.62,
+0.625
+],
+[
+0.63,
+0.62
+],
+[
+0.64,
+0.616
+],
+[
+0.65,
+0.616
 ],
 [
 0.66,
@@ -19933,31 +22508,31 @@
 ],
 [
 0.68,
-0.605
+0.606
 ],
 [
 0.69,
-0.603
+0.604
 ],
 [
 0.7,
-0.6
+0.602
 ],
 [
 0.71,
-0.6
+0.602
 ],
 [
 0.72,
-0.603
+0.604
 ],
 [
 0.73,
-0.603
+0.604
 ],
 [
 0.74,
-0.6
+0.602
 ],
 [
 0.75,
@@ -19965,7 +22540,7 @@
 ],
 [
 0.76,
-0.598
+0.597
 ],
 [
 0.77,
@@ -19977,23 +22552,23 @@
 ],
 [
 0.79,
-0.593
+0.591
 ],
 [
 0.8,
-0.593
+0.591
 ],
 [
 0.81,
-0.593
+0.589
 ],
 [
 0.82,
-0.583
+0.581
 ],
 [
 0.83,
-0.583
+0.581
 ],
 [
 0.84,
@@ -20001,23 +22576,23 @@
 ],
 [
 0.85,
-0.578
+0.579
 ],
 [
 0.86,
-0.578
+0.579
 ],
 [
 0.87,
-0.578
+0.579
 ],
 [
 0.88,
-0.576
+0.577
 ],
 [
 0.89,
-0.576
+0.577
 ],
 [
 0.9,
@@ -20025,23 +22600,23 @@
 ],
 [
 0.91,
-0.546
+0.542
 ],
 [
 0.92,
-0.494
+0.496
 ],
 [
 0.93,
-0.447
+0.446
 ],
 [
 0.94,
-0.412
+0.413
 ],
 [
 0.95,
-0.39
+0.386
 ],
 [
 0.96,
@@ -20049,113 +22624,113 @@
 ],
 [
 0.97,
-0.236
+0.247
 ],
 [
 0.98,
-0.189
+0.197
 ],
 [
 0.99,
-0.184
+0.193
 ],
 [
 1.0,
-0.184
+0.189
 ]
 ],
 "KO33aErkci8": [
 [
 0.01,
-1.09
+1.075
 ],
 [
 0.02,
-1.09
+1.075
 ],
 [
 0.03,
-1.075
+1.06
 ],
 [
 0.04,
-1.075
+1.06
 ],
 [
 0.05,
-1.068
+1.053
 ],
 [
 0.06,
-1.09
+1.053
 ],
 [
 0.07,
-1.098
+1.06
 ],
 [
 0.08,
-1.098
+1.064
 ],
 [
 0.09,
-1.098
+1.06
 ],
 [
 0.1,
-0.985
+0.986
 ],
 [
 0.11,
-0.925
+0.932
 ],
 [
 0.12,
-0.88
+0.897
 ],
 [
 0.13,
-0.857
+0.865
 ],
 [
 0.14,
-0.842
+0.843
 ],
 [
 0.15,
-0.835
+0.833
 ],
 [
 0.16,
-0.835
+0.829
 ],
 [
 0.17,
-0.827
+0.818
 ],
 [
 0.18,
-0.797
+0.79
 ],
 [
 0.19,
-0.752
+0.744
 ],
 [
 0.2,
-0.699
+0.698
 ],
 [
 0.21,
-0.699
+0.673
 ],
 [
 0.22,
-0.684
+0.662
 ],
 [
 0.23,
-0.624
+0.616
 ],
 [
 0.24,
@@ -20163,263 +22738,263 @@
 ],
 [
 0.25,
-0.594
+0.591
 ],
 [
 0.26,
-0.594
+0.587
 ],
 [
 0.27,
-0.579
+0.573
 ],
 [
 0.28,
-0.579
+0.577
 ],
 [
 0.29,
-0.564
+0.569
 ],
 [
 0.3,
-0.556
+0.562
 ],
 [
 0.31,
-0.534
+0.544
 ],
 [
 0.32,
-0.526
+0.541
 ],
 [
 0.33,
-0.496
+0.516
 ],
 [
 0.34,
-0.489
+0.502
 ],
 [
 0.35,
-0.474
+0.495
 ],
 [
 0.36,
-0.466
+0.487
 ],
 [
 0.37,
-0.466
+0.484
 ],
 [
 0.38,
-0.451
+0.477
 ],
 [
 0.39,
-0.444
+0.473
 ],
 [
 0.4,
-0.444
+0.477
 ],
 [
 0.41,
-0.444
+0.473
 ],
 [
 0.42,
-0.444
+0.47
 ],
 [
 0.43,
-0.444
+0.47
 ],
 [
 0.44,
-0.421
+0.459
 ],
 [
 0.45,
-0.414
+0.452
 ],
 [
 0.46,
-0.406
+0.448
 ],
 [
 0.47,
-0.399
+0.438
 ],
 [
 0.48,
-0.399
+0.434
 ],
 [
 0.49,
-0.399
+0.431
 ],
 [
 0.5,
-0.399
+0.431
 ],
 [
 0.51,
-0.391
+0.427
 ],
 [
 0.52,
-0.399
+0.431
 ],
 [
 0.53,
-0.399
+0.434
 ],
 [
 0.54,
-0.391
+0.431
 ],
 [
 0.55,
-0.384
+0.427
 ],
 [
 0.56,
-0.384
+0.416
 ],
 [
 0.57,
-0.384
+0.416
 ],
 [
 0.58,
-0.384
+0.413
 ],
 [
 0.59,
-0.368
+0.399
 ],
 [
 0.6,
-0.376
+0.399
 ],
 [
 0.61,
-0.376
+0.395
 ],
 [
 0.62,
-0.368
+0.388
 ],
 [
 0.63,
-0.368
+0.384
 ],
 [
 0.64,
-0.368
+0.384
 ],
 [
 0.65,
-0.368
+0.384
 ],
 [
 0.66,
-0.361
+0.377
 ],
 [
 0.67,
-0.361
+0.377
 ],
 [
 0.68,
-0.361
+0.377
 ],
 [
 0.69,
-0.361
+0.377
 ],
 [
 0.7,
-0.346
+0.37
 ],
 [
 0.71,
-0.346
+0.366
 ],
 [
 0.72,
-0.346
+0.359
 ],
 [
 0.73,
-0.338
+0.352
 ],
 [
 0.74,
-0.338
+0.356
 ],
 [
 0.75,
-0.338
+0.356
 ],
 [
 0.76,
-0.338
+0.356
 ],
 [
 0.77,
-0.353
+0.363
 ],
 [
 0.78,
-0.353
+0.363
 ],
 [
 0.79,
-0.353
+0.359
 ],
 [
 0.8,
-0.353
+0.356
 ],
 [
 0.81,
-0.353
+0.356
 ],
 [
 0.82,
-0.346
+0.352
 ],
 [
 0.83,
-0.346
+0.349
 ],
 [
 0.84,
-0.346
+0.349
 ],
 [
 0.85,
-0.346
+0.345
 ],
 [
 0.86,
-0.338
+0.342
 ],
 [
 0.87,
-0.338
+0.335
 ],
 [
 0.88,
-0.338
+0.335
 ],
 [
 0.89,
-0.338
+0.335
 ],
 [
 0.9,
@@ -20431,523 +23006,523 @@
 ],
 [
 0.92,
-0.323
+0.32
 ],
 [
 0.93,
-0.293
+0.295
 ],
 [
 0.94,
-0.248
+0.246
 ],
 [
 0.95,
-0.233
+0.217
 ],
 [
 0.96,
-0.18
+0.181
 ],
 [
 0.97,
-0.158
+0.153
 ],
 [
 0.98,
-0.113
+0.103
 ],
 [
 0.99,
-0.068
+0.075
 ],
 [
 1.0,
-0.068
+0.075
 ]
 ],
 "SRJj4U95CpI": [
 [
 0.01,
-1.097
+1.09
 ],
 [
 0.02,
-1.071
+1.067
 ],
 [
 0.03,
-1.049
+1.05
 ],
 [
 0.04,
-1.035
+1.042
 ],
 [
 0.05,
-1.031
+1.039
 ],
 [
 0.06,
-1.018
+1.031
 ],
 [
 0.07,
-1.018
+1.028
 ],
 [
 0.08,
-1.018
+1.028
 ],
 [
 0.09,
-0.96
+0.966
 ],
 [
 0.1,
-0.903
+0.916
 ],
 [
 0.11,
-0.863
+0.871
 ],
 [
 0.12,
-0.841
+0.846
 ],
 [
 0.13,
-0.841
+0.838
 ],
 [
 0.14,
-0.827
+0.829
 ],
 [
 0.15,
-0.792
+0.798
 ],
 [
 0.16,
-0.774
+0.782
 ],
 [
 0.17,
-0.761
+0.773
 ],
 [
 0.18,
-0.721
+0.728
 ],
 [
 0.19,
-0.703
+0.709
 ],
 [
 0.2,
-0.686
+0.695
 ],
 [
 0.21,
-0.659
+0.675
 ],
 [
 0.22,
-0.655
+0.669
 ],
 [
 0.23,
-0.633
+0.658
 ],
 [
 0.24,
-0.624
+0.642
 ],
 [
 0.25,
-0.615
+0.636
 ],
 [
 0.26,
-0.606
+0.622
 ],
 [
 0.27,
-0.606
+0.622
 ],
 [
 0.28,
-0.606
+0.619
 ],
 [
 0.29,
-0.606
+0.619
 ],
 [
 0.3,
-0.606
+0.613
 ],
 [
 0.31,
-0.611
+0.616
 ],
 [
 0.32,
-0.589
+0.597
 ],
 [
 0.33,
-0.589
+0.591
 ],
 [
 0.34,
-0.58
+0.583
 ],
 [
 0.35,
-0.571
+0.577
 ],
 [
 0.36,
-0.566
+0.569
 ],
 [
 0.37,
-0.566
+0.569
 ],
 [
 0.38,
-0.544
+0.543
 ],
 [
 0.39,
-0.549
+0.541
 ],
 [
 0.4,
-0.544
+0.541
 ],
 [
 0.41,
-0.549
+0.543
 ],
 [
 0.42,
-0.54
+0.538
 ],
 [
 0.43,
-0.549
+0.543
 ],
 [
 0.44,
-0.553
+0.546
 ],
 [
 0.45,
-0.549
+0.543
 ],
 [
 0.46,
-0.54
-],
-[
-0.47,
-0.531
-],
-[
-0.48,
-0.513
-],
-[
-0.49,
-0.518
-],
-[
-0.5,
-0.518
-],
-[
-0.51,
-0.518
-],
-[
-0.52,
-0.522
-],
-[
-0.53,
-0.522
-],
-[
-0.54,
-0.513
-],
-[
-0.55,
-0.518
-],
-[
-0.56,
-0.522
-],
-[
-0.57,
-0.531
-],
-[
-0.58,
 0.535
 ],
 [
-0.59,
-0.531
+0.47,
+0.524
 ],
 [
-0.6,
-0.526
+0.48,
+0.507
 ],
 [
-0.61,
-0.526
+0.49,
+0.507
 ],
 [
-0.62,
+0.5,
+0.504
+],
+[
+0.51,
+0.507
+],
+[
+0.52,
+0.504
+],
+[
+0.53,
+0.507
+],
+[
+0.54,
+0.499
+],
+[
+0.55,
+0.504
+],
+[
+0.56,
+0.51
+],
+[
+0.57,
 0.513
 ],
 [
+0.58,
+0.518
+],
+[
+0.59,
+0.513
+],
+[
+0.6,
+0.507
+],
+[
+0.61,
+0.507
+],
+[
+0.62,
+0.496
+],
+[
 0.63,
-0.491
+0.482
 ],
 [
 0.64,
-0.478
+0.468
 ],
 [
 0.65,
-0.478
+0.462
 ],
 [
 0.66,
-0.469
+0.457
 ],
 [
 0.67,
-0.469
+0.457
 ],
 [
 0.68,
-0.478
+0.459
 ],
 [
 0.69,
-0.478
+0.462
 ],
 [
 0.7,
-0.474
+0.462
 ],
 [
 0.71,
-0.465
-],
-[
-0.72,
 0.451
 ],
 [
+0.72,
+0.445
+],
+[
 0.73,
-0.447
+0.443
 ],
 [
 0.74,
-0.447
+0.44
 ],
 [
 0.75,
-0.447
+0.437
 ],
 [
 0.76,
-0.438
+0.431
 ],
 [
 0.77,
-0.429
+0.417
 ],
 [
 0.78,
-0.429
-],
-[
-0.79,
-0.425
-],
-[
-0.8,
-0.434
-],
-[
-0.81,
-0.438
-],
-[
-0.82,
-0.443
-],
-[
-0.83,
-0.443
-],
-[
-0.84,
-0.429
-],
-[
-0.85,
-0.429
-],
-[
-0.86,
 0.42
 ],
 [
+0.79,
+0.415
+],
+[
+0.8,
+0.42
+],
+[
+0.81,
+0.423
+],
+[
+0.82,
+0.426
+],
+[
+0.83,
+0.423
+],
+[
+0.84,
+0.412
+],
+[
+0.85,
+0.412
+],
+[
+0.86,
+0.406
+],
+[
 0.87,
-0.416
+0.403
 ],
 [
 0.88,
-0.394
-],
-[
-0.89,
-0.394
-],
-[
-0.9,
-0.394
-],
-[
-0.91,
-0.394
-],
-[
-0.92,
 0.389
 ],
 [
+0.89,
+0.389
+],
+[
+0.9,
+0.387
+],
+[
+0.91,
+0.387
+],
+[
+0.92,
+0.387
+],
+[
 0.93,
-0.385
+0.381
 ],
 [
 0.94,
-0.363
+0.356
 ],
 [
 0.95,
-0.279
+0.283
 ],
 [
 0.96,
-0.257
+0.249
 ],
 [
 0.97,
-0.19
+0.185
 ],
 [
 0.98,
-0.15
+0.137
 ],
 [
 0.99,
-0.106
+0.098
 ],
 [
 1.0,
-0.106
+0.098
 ]
 ],
 "jOHjdS96G1A": [
 [
 0.01,
-1.182
+1.211
 ],
 [
 0.02,
-1.173
+1.196
 ],
 [
 0.03,
-1.148
+1.173
 ],
 [
 0.04,
-1.129
+1.153
 ],
 [
 0.05,
-1.11
+1.128
 ],
 [
 0.06,
-1.104
+1.118
 ],
 [
 0.07,
-1.088
+1.105
 ],
 [
 0.08,
-1.088
+1.105
 ],
 [
 0.09,
-1.085
+1.105
 ],
 [
 0.1,
-1.079
+1.099
 ],
 [
 0.11,
-1.075
+1.096
 ],
 [
 0.12,
-1.069
+1.091
 ],
 [
 0.13,
-1.063
+1.081
 ],
 [
 0.14,
-1.057
+1.069
 ],
 [
 0.15,
-1.057
+1.065
 ],
 [
 0.16,
-1.05
+1.066
 ],
 [
 0.17,
-1.047
+1.059
 ],
 [
 0.18,
-1.044
+1.053
 ],
 [
 0.19,
-1.022
+1.032
 ],
 [
 0.2,
-1.009
+1.018
 ],
 [
 0.21,
@@ -20955,373 +23530,373 @@
 ],
 [
 0.22,
-0.994
+0.987
 ],
 [
 0.23,
-0.994
+0.979
 ],
 [
 0.24,
-0.984
+0.968
 ],
 [
 0.25,
-0.981
+0.962
 ],
 [
 0.26,
-0.981
+0.957
 ],
 [
 0.27,
-0.965
+0.945
 ],
 [
 0.28,
-0.947
-],
-[
-0.29,
-0.937
-],
-[
-0.3,
-0.937
-],
-[
-0.31,
-0.937
-],
-[
-0.32,
-0.934
-],
-[
-0.33,
-0.934
-],
-[
-0.34,
-0.934
-],
-[
-0.35,
-0.934
-],
-[
-0.36,
 0.931
 ],
 [
-0.37,
-0.915
+0.29,
+0.922
 ],
 [
-0.38,
+0.3,
+0.92
+],
+[
+0.31,
+0.914
+],
+[
+0.32,
+0.913
+],
+[
+0.33,
+0.913
+],
+[
+0.34,
 0.912
 ],
 [
+0.35,
+0.912
+],
+[
+0.36,
+0.909
+],
+[
+0.37,
+0.898
+],
+[
+0.38,
+0.891
+],
+[
 0.39,
-0.906
+0.883
 ],
 [
 0.4,
-0.899
+0.876
 ],
 [
 0.41,
-0.893
+0.873
 ],
 [
 0.42,
-0.89
+0.867
 ],
 [
 0.43,
-0.893
+0.867
 ],
 [
 0.44,
-0.887
+0.858
 ],
 [
 0.45,
-0.877
+0.853
 ],
 [
 0.46,
-0.877
+0.85
 ],
 [
 0.47,
-0.874
+0.847
 ],
 [
 0.48,
-0.868
+0.844
 ],
 [
 0.49,
-0.868
+0.841
 ],
 [
 0.5,
-0.868
+0.839
 ],
 [
 0.51,
-0.868
+0.841
 ],
 [
 0.52,
-0.868
+0.841
 ],
 [
 0.53,
-0.865
+0.839
 ],
 [
 0.54,
-0.865
+0.838
 ],
 [
 0.55,
-0.865
+0.835
 ],
 [
 0.56,
-0.862
+0.832
 ],
 [
 0.57,
-0.852
+0.827
 ],
 [
 0.58,
-0.855
+0.826
 ],
 [
 0.59,
-0.855
+0.826
 ],
 [
 0.6,
-0.852
+0.825
 ],
 [
 0.61,
-0.846
+0.819
 ],
 [
 0.62,
-0.843
+0.816
 ],
 [
 0.63,
-0.84
+0.811
 ],
 [
 0.64,
-0.83
+0.802
 ],
 [
 0.65,
-0.827
+0.799
 ],
 [
 0.66,
-0.824
+0.797
 ],
 [
 0.67,
-0.827
+0.798
 ],
 [
 0.68,
-0.821
+0.795
 ],
 [
 0.69,
-0.821
+0.793
 ],
 [
 0.7,
-0.818
+0.791
 ],
 [
 0.71,
-0.815
-],
-[
-0.72,
-0.818
-],
-[
-0.73,
-0.818
-],
-[
-0.74,
-0.815
-],
-[
-0.75,
-0.815
-],
-[
-0.76,
-0.815
-],
-[
-0.77,
-0.808
-],
-[
-0.78,
-0.811
-],
-[
-0.79,
-0.811
-],
-[
-0.8,
-0.808
-],
-[
-0.81,
 0.789
 ],
 [
+0.72,
+0.792
+],
+[
+0.73,
+0.792
+],
+[
+0.74,
+0.789
+],
+[
+0.75,
+0.789
+],
+[
+0.76,
+0.788
+],
+[
+0.77,
+0.785
+],
+[
+0.78,
+0.785
+],
+[
+0.79,
+0.785
+],
+[
+0.8,
+0.78
+],
+[
+0.81,
+0.764
+],
+[
 0.82,
-0.777
+0.754
 ],
 [
 0.83,
-0.77
+0.746
 ],
 [
 0.84,
-0.758
+0.733
 ],
 [
 0.85,
-0.761
+0.73
 ],
 [
 0.86,
-0.758
+0.726
 ],
 [
 0.87,
-0.752
+0.723
 ],
 [
 0.88,
-0.742
+0.715
 ],
 [
 0.89,
-0.717
+0.696
 ],
 [
 0.9,
-0.654
+0.649
 ],
 [
 0.91,
-0.588
+0.606
 ],
 [
 0.92,
-0.544
+0.556
 ],
 [
 0.93,
-0.509
+0.521
 ],
 [
 0.94,
-0.475
+0.484
 ],
 [
 0.95,
-0.399
+0.426
 ],
 [
 0.96,
-0.321
+0.354
 ],
 [
 0.97,
-0.267
+0.302
 ],
 [
 0.98,
-0.223
+0.26
 ],
 [
 0.99,
-0.22
+0.258
 ],
 [
 1.0,
-0.22
+0.258
 ]
 ],
 "5wn64VMTW_I": [
 [
 0.01,
-1.229
+1.239
 ],
 [
 0.02,
-1.221
+1.231
 ],
 [
 0.03,
-1.207
+1.209
 ],
 [
 0.04,
-1.2
+1.205
 ],
 [
 0.05,
-1.193
+1.187
 ],
 [
 0.06,
-1.171
-],
-[
-0.07,
 1.157
 ],
 [
+0.07,
+1.145
+],
+[
 0.08,
-1.136
+1.134
 ],
 [
 0.09,
-1.121
+1.127
 ],
 [
 0.1,
-1.121
+1.127
 ],
 [
 0.11,
-1.114
+1.123
 ],
 [
 0.12,
-1.107
+1.112
 ],
 [
 0.13,
-1.086
+1.09
 ],
 [
 0.14,
@@ -21329,441 +23904,441 @@
 ],
 [
 0.15,
-1.079
+1.078
 ],
 [
 0.16,
-1.071
+1.067
 ],
 [
 0.17,
-1.05
+1.026
 ],
 [
 0.18,
-1.029
+0.989
 ],
 [
 0.19,
-1.007
+0.966
 ],
 [
 0.2,
-0.993
+0.944
 ],
 [
 0.21,
-0.986
+0.933
 ],
 [
 0.22,
-0.986
-],
-[
-0.23,
-0.971
-],
-[
-0.24,
-0.964
-],
-[
-0.25,
-0.957
-],
-[
-0.26,
-0.957
-],
-[
-0.27,
-0.95
-],
-[
-0.28,
-0.95
-],
-[
-0.29,
-0.95
-],
-[
-0.3,
-0.943
-],
-[
-0.31,
-0.936
-],
-[
-0.32,
-0.929
-],
-[
-0.33,
 0.914
 ],
 [
-0.34,
-0.907
+0.23,
+0.899
 ],
 [
-0.35,
-0.9
+0.24,
+0.881
 ],
 [
-0.36,
-0.879
+0.25,
+0.869
 ],
 [
-0.37,
-0.857
+0.26,
+0.869
 ],
 [
-0.38,
-0.85
+0.27,
+0.862
 ],
 [
-0.39,
-0.85
+0.28,
+0.862
 ],
 [
-0.4,
+0.29,
+0.855
+],
+[
+0.3,
+0.847
+],
+[
+0.31,
+0.84
+],
+[
+0.32,
 0.836
 ],
 [
+0.33,
+0.828
+],
+[
+0.34,
+0.813
+],
+[
+0.35,
+0.81
+],
+[
+0.36,
+0.798
+],
+[
+0.37,
+0.787
+],
+[
+0.38,
+0.78
+],
+[
+0.39,
+0.776
+],
+[
+0.4,
+0.761
+],
+[
 0.41,
-0.829
-],
-[
-0.42,
-0.8
-],
-[
-0.43,
-0.771
-],
-[
-0.44,
 0.757
 ],
 [
+0.42,
+0.743
+],
+[
+0.43,
+0.724
+],
+[
+0.44,
+0.716
+],
+[
 0.45,
-0.736
+0.705
 ],
 [
 0.46,
-0.721
+0.694
 ],
 [
 0.47,
-0.729
+0.698
 ],
 [
 0.48,
-0.714
+0.69
 ],
 [
 0.49,
-0.693
+0.668
 ],
 [
 0.5,
-0.686
+0.657
 ],
 [
 0.51,
-0.686
+0.645
 ],
 [
 0.52,
-0.686
+0.645
 ],
 [
 0.53,
-0.686
+0.642
 ],
 [
 0.54,
-0.679
+0.634
 ],
 [
 0.55,
-0.671
+0.623
 ],
 [
 0.56,
-0.664
+0.616
 ],
 [
 0.57,
-0.657
+0.608
 ],
 [
 0.58,
-0.657
+0.608
 ],
 [
 0.59,
-0.657
+0.608
 ],
 [
 0.6,
-0.657
+0.608
 ],
 [
 0.61,
-0.657
+0.608
 ],
 [
 0.62,
-0.65
+0.605
 ],
 [
 0.63,
-0.65
+0.605
 ],
 [
 0.64,
-0.643
+0.601
 ],
 [
 0.65,
-0.65
+0.605
 ],
 [
 0.66,
-0.65
+0.605
 ],
 [
 0.67,
-0.643
+0.601
 ],
 [
 0.68,
-0.621
+0.586
 ],
 [
 0.69,
-0.629
+0.59
 ],
 [
 0.7,
-0.629
+0.59
 ],
 [
 0.71,
-0.636
+0.597
 ],
 [
 0.72,
-0.636
+0.597
 ],
 [
 0.73,
-0.636
+0.597
 ],
 [
 0.74,
-0.636
+0.597
 ],
 [
 0.75,
-0.643
+0.601
 ],
 [
 0.76,
-0.643
+0.601
 ],
 [
 0.77,
-0.65
+0.605
 ],
 [
 0.78,
-0.65
+0.601
 ],
 [
 0.79,
-0.643
+0.601
 ],
 [
 0.8,
-0.643
+0.601
 ],
 [
 0.81,
-0.65
+0.605
 ],
 [
 0.82,
-0.65
+0.601
 ],
 [
 0.83,
-0.614
+0.578
 ],
 [
 0.84,
-0.579
+0.552
 ],
 [
 0.85,
-0.564
+0.545
 ],
 [
 0.86,
-0.557
+0.53
 ],
 [
 0.87,
-0.536
+0.511
 ],
 [
 0.88,
-0.493
+0.478
 ],
 [
 0.89,
-0.471
+0.444
 ],
 [
 0.9,
-0.443
+0.41
 ],
 [
 0.91,
-0.429
+0.395
 ],
 [
 0.92,
-0.414
+0.384
 ],
 [
 0.93,
-0.4
+0.373
 ],
 [
 0.94,
-0.379
+0.358
 ],
 [
 0.95,
-0.364
+0.347
 ],
 [
 0.96,
-0.357
+0.332
 ],
 [
 0.97,
-0.321
+0.306
 ],
 [
 0.98,
-0.321
+0.306
 ],
 [
 0.99,
-0.321
+0.306
 ],
 [
 1.0,
-0.321
+0.306
 ]
 ],
 "TAyGCu5P1qI": [
 [
 0.01,
-1.228
+1.239
 ],
 [
 0.02,
-1.205
+1.23
 ],
 [
 0.03,
-1.175
+1.206
 ],
 [
 0.04,
-1.146
+1.185
 ],
 [
 0.05,
-1.14
+1.177
 ],
 [
 0.06,
-1.135
+1.165
 ],
 [
 0.07,
-1.117
+1.148
 ],
 [
 0.08,
-1.111
+1.144
 ],
 [
 0.09,
-1.111
+1.144
 ],
 [
 0.1,
-1.105
+1.14
 ],
 [
 0.11,
-1.099
+1.136
 ],
 [
 0.12,
-1.099
+1.132
 ],
 [
 0.13,
-1.099
+1.128
 ],
 [
 0.14,
-1.099
+1.123
 ],
 [
 0.15,
-1.088
+1.111
 ],
 [
 0.16,
-1.058
+1.082
 ],
 [
 0.17,
-1.058
+1.07
 ],
 [
 0.18,
-1.023
+1.037
 ],
 [
 0.19,
-0.965
+0.983
 ],
 [
 0.2,
-0.936
+0.963
 ],
 [
 0.21,
-0.918
+0.938
 ],
 [
 0.22,
-0.912
+0.918
 ],
 [
 0.23,
-0.906
+0.914
 ],
 [
 0.24,
@@ -21771,11 +24346,11 @@
 ],
 [
 0.25,
-0.883
+0.881
 ],
 [
 0.26,
-0.865
+0.864
 ],
 [
 0.27,
@@ -21783,7 +24358,7 @@
 ],
 [
 0.28,
-0.842
+0.844
 ],
 [
 0.29,
@@ -21791,207 +24366,207 @@
 ],
 [
 0.3,
-0.819
+0.807
 ],
 [
 0.31,
-0.819
+0.807
 ],
 [
 0.32,
-0.813
+0.807
 ],
 [
 0.33,
-0.789
+0.786
 ],
 [
 0.34,
-0.784
+0.778
 ],
 [
 0.35,
-0.766
+0.761
 ],
 [
 0.36,
-0.76
+0.757
 ],
 [
 0.37,
-0.754
+0.753
 ],
 [
 0.38,
-0.76
+0.757
 ],
 [
 0.39,
-0.76
+0.753
 ],
 [
 0.4,
-0.754
+0.749
 ],
 [
 0.41,
-0.748
+0.745
 ],
 [
 0.42,
-0.748
+0.741
 ],
 [
 0.43,
-0.748
+0.737
 ],
 [
 0.44,
-0.748
+0.728
 ],
 [
 0.45,
-0.748
+0.728
 ],
 [
 0.46,
-0.743
+0.733
 ],
 [
 0.47,
-0.754
+0.741
 ],
 [
 0.48,
-0.743
+0.733
 ],
 [
 0.49,
-0.725
+0.72
 ],
 [
 0.5,
-0.708
+0.704
 ],
 [
 0.51,
-0.708
+0.7
 ],
 [
 0.52,
-0.696
+0.691
 ],
 [
 0.53,
-0.69
+0.687
 ],
 [
 0.54,
-0.696
+0.691
 ],
 [
 0.55,
-0.69
+0.687
 ],
 [
 0.56,
-0.69
+0.687
 ],
 [
 0.57,
-0.684
+0.671
 ],
 [
 0.58,
-0.684
+0.671
 ],
 [
 0.59,
-0.69
+0.675
 ],
 [
 0.6,
-0.684
-],
-[
-0.61,
-0.684
-],
-[
-0.62,
-0.684
-],
-[
-0.63,
-0.684
-],
-[
-0.64,
-0.678
-],
-[
-0.65,
-0.678
-],
-[
-0.66,
-0.678
-],
-[
-0.67,
 0.667
 ],
 [
+0.61,
+0.663
+],
+[
+0.62,
+0.667
+],
+[
+0.63,
+0.667
+],
+[
+0.64,
+0.663
+],
+[
+0.65,
+0.663
+],
+[
+0.66,
+0.663
+],
+[
+0.67,
+0.654
+],
+[
 0.68,
-0.661
+0.654
 ],
 [
 0.69,
-0.661
+0.654
 ],
 [
 0.7,
-0.661
+0.654
 ],
 [
 0.71,
-0.655
+0.65
 ],
 [
 0.72,
-0.655
+0.646
 ],
 [
 0.73,
-0.655
+0.646
 ],
 [
 0.74,
-0.655
+0.646
 ],
 [
 0.75,
-0.649
+0.642
 ],
 [
 0.76,
-0.649
+0.642
 ],
 [
 0.77,
-0.655
+0.65
 ],
 [
 0.78,
-0.649
+0.646
 ],
 [
 0.79,
-0.637
+0.638
 ],
 [
 0.8,
-0.62
+0.621
 ],
 [
 0.81,
@@ -21999,63 +24574,63 @@
 ],
 [
 0.82,
-0.561
+0.568
 ],
 [
 0.83,
-0.561
+0.568
 ],
 [
 0.84,
-0.55
+0.556
 ],
 [
 0.85,
-0.544
+0.551
 ],
 [
 0.86,
-0.526
+0.539
 ],
 [
 0.87,
-0.515
+0.531
 ],
 [
 0.88,
-0.48
+0.502
 ],
 [
 0.89,
-0.439
+0.465
 ],
 [
 0.9,
-0.398
+0.432
 ],
 [
 0.91,
-0.368
+0.395
 ],
 [
 0.92,
-0.357
+0.383
 ],
 [
 0.93,
-0.351
+0.37
 ],
 [
 0.94,
-0.339
+0.362
 ],
 [
 0.95,
-0.328
+0.342
 ],
 [
 0.96,
-0.31
+0.321
 ],
 [
 0.97,
@@ -22063,7 +24638,7 @@
 ],
 [
 0.98,
-0.286
+0.288
 ],
 [
 0.99,
@@ -22074,122 +24649,524 @@
 0.292
 ]
 ],
-"ioMMyUkbcWc": [
+"gP_3rdwGfF8": [
 [
 0.01,
-1.135
+1.1
 ],
 [
 0.02,
-1.123
+0.9
 ],
 [
 0.03,
-1.11
-],
-[
-0.04,
-1.094
-],
-[
-0.05,
-1.082
-],
-[
-0.06,
-1.07
-],
-[
-0.07,
-1.062
-],
-[
-0.08,
-1.056
-],
-[
-0.09,
-1.056
-],
-[
-0.1,
-1.055
-],
-[
-0.11,
-1.044
-],
-[
-0.12,
-1.048
-],
-[
-0.13,
-1.044
-],
-[
-0.14,
-1.041
-],
-[
-0.15,
-1.034
-],
-[
-0.16,
-1.026
-],
-[
-0.17,
-1.026
-],
-[
-0.18,
-1.02
-],
-[
-0.19,
-1.015
-],
-[
-0.2,
 1.0
 ],
 [
+0.04,
+1.0
+],
+[
+0.05,
+0.9
+],
+[
+0.06,
+0.8
+],
+[
+0.07,
+0.8
+],
+[
+0.08,
+0.8
+],
+[
+0.09,
+0.9
+],
+[
+0.1,
+0.9
+],
+[
+0.11,
+0.9
+],
+[
+0.12,
+0.9
+],
+[
+0.13,
+0.9
+],
+[
+0.14,
+0.8
+],
+[
+0.15,
+0.8
+],
+[
+0.16,
+0.8
+],
+[
+0.17,
+0.9
+],
+[
+0.18,
+1.0
+],
+[
+0.19,
+1.1
+],
+[
+0.2,
+1.1
+],
+[
 0.21,
-0.983
+0.9
 ],
 [
 0.22,
-0.973
+0.8
 ],
 [
 0.23,
-0.952
+0.8
 ],
 [
 0.24,
-0.947
+0.8
 ],
 [
 0.25,
-0.945
+0.8
 ],
 [
 0.26,
-0.942
+0.8
 ],
 [
 0.27,
-0.921
+0.7
 ],
 [
 0.28,
-0.897
+0.6
 ],
 [
 0.29,
-0.873
+0.6
+],
+[
+0.3,
+0.6
+],
+[
+0.31,
+0.6
+],
+[
+0.32,
+0.6
+],
+[
+0.33,
+0.5
+],
+[
+0.34,
+0.5
+],
+[
+0.35,
+0.5
+],
+[
+0.36,
+0.5
+],
+[
+0.37,
+0.5
+],
+[
+0.38,
+0.5
+],
+[
+0.39,
+0.5
+],
+[
+0.4,
+0.5
+],
+[
+0.41,
+0.5
+],
+[
+0.42,
+0.5
+],
+[
+0.43,
+0.5
+],
+[
+0.44,
+0.5
+],
+[
+0.45,
+0.5
+],
+[
+0.46,
+0.5
+],
+[
+0.47,
+0.5
+],
+[
+0.48,
+0.5
+],
+[
+0.49,
+0.5
+],
+[
+0.5,
+0.5
+],
+[
+0.51,
+0.5
+],
+[
+0.52,
+0.6
+],
+[
+0.53,
+0.6
+],
+[
+0.54,
+0.7
+],
+[
+0.55,
+0.5
+],
+[
+0.56,
+0.5
+],
+[
+0.57,
+0.5
+],
+[
+0.58,
+0.5
+],
+[
+0.59,
+0.4
+],
+[
+0.6,
+0.4
+],
+[
+0.61,
+0.3
+],
+[
+0.62,
+0.4
+],
+[
+0.63,
+0.4
+],
+[
+0.64,
+0.4
+],
+[
+0.65,
+0.5
+],
+[
+0.66,
+0.6
+],
+[
+0.67,
+0.7
+],
+[
+0.68,
+0.6
+],
+[
+0.69,
+0.4
+],
+[
+0.7,
+0.4
+],
+[
+0.71,
+0.2
+],
+[
+0.72,
+0.2
+],
+[
+0.73,
+0.2
+],
+[
+0.74,
+0.2
+],
+[
+0.75,
+0.2
+],
+[
+0.76,
+0.2
+],
+[
+0.77,
+0.3
+],
+[
+0.78,
+0.3
+],
+[
+0.79,
+0.3
+],
+[
+0.8,
+0.3
+],
+[
+0.81,
+0.2
+],
+[
+0.82,
+0.2
+],
+[
+0.83,
+0.2
+],
+[
+0.84,
+0.2
+],
+[
+0.85,
+0.3
+],
+[
+0.86,
+0.3
+],
+[
+0.87,
+0.3
+],
+[
+0.88,
+0.3
+],
+[
+0.89,
+0.3
+],
+[
+0.9,
+0.3
+],
+[
+0.91,
+0.3
+],
+[
+0.92,
+0.3
+],
+[
+0.93,
+0.3
+],
+[
+0.94,
+0.3
+],
+[
+0.95,
+0.3
+],
+[
+0.96,
+0.3
+],
+[
+0.97,
+0.3
+],
+[
+0.98,
+0.3
+],
+[
+0.99,
+0.1
+],
+[
+1.0,
+0.1
+]
+],
+"ioMMyUkbcWc": [
+[
+0.01,
+1.138
+],
+[
+0.02,
+1.128
+],
+[
+0.03,
+1.116
+],
+[
+0.04,
+1.101
+],
+[
+0.05,
+1.088
+],
+[
+0.06,
+1.077
+],
+[
+0.07,
+1.069
+],
+[
+0.08,
+1.064
+],
+[
+0.09,
+1.063
+],
+[
+0.1,
+1.059
+],
+[
+0.11,
+1.05
+],
+[
+0.12,
+1.053
+],
+[
+0.13,
+1.05
+],
+[
+0.14,
+1.045
+],
+[
+0.15,
+1.038
+],
+[
+0.16,
+1.032
+],
+[
+0.17,
+1.032
+],
+[
+0.18,
+1.027
+],
+[
+0.19,
+1.022
+],
+[
+0.2,
+1.005
+],
+[
+0.21,
+0.987
+],
+[
+0.22,
+0.978
+],
+[
+0.23,
+0.957
+],
+[
+0.24,
+0.952
+],
+[
+0.25,
+0.95
+],
+[
+0.26,
+0.947
+],
+[
+0.27,
+0.923
+],
+[
+0.28,
+0.9
+],
+[
+0.29,
+0.876
 ],
 [
 0.3,
@@ -22197,7 +25174,7 @@
 ],
 [
 0.31,
-0.853
+0.854
 ],
 [
 0.32,
@@ -22209,23 +25186,23 @@
 ],
 [
 0.34,
-0.839
+0.84
 ],
 [
 0.35,
-0.834
+0.835
 ],
 [
 0.36,
-0.827
+0.828
 ],
 [
 0.37,
-0.825
+0.827
 ],
 [
 0.38,
-0.813
+0.814
 ],
 [
 0.39,
@@ -22233,51 +25210,51 @@
 ],
 [
 0.4,
-0.803
+0.804
 ],
 [
 0.41,
-0.794
+0.796
 ],
 [
 0.42,
-0.788
+0.79
 ],
 [
 0.43,
-0.786
+0.788
 ],
 [
 0.44,
-0.784
+0.787
 ],
 [
 0.45,
-0.77
+0.772
 ],
 [
 0.46,
-0.764
+0.762
 ],
 [
 0.47,
-0.757
+0.756
 ],
 [
 0.48,
-0.757
+0.756
 ],
 [
 0.49,
-0.755
+0.754
 ],
 [
 0.5,
-0.752
+0.751
 ],
 [
 0.51,
-0.752
+0.751
 ],
 [
 0.52,
@@ -22285,7 +25262,7 @@
 ],
 [
 0.53,
-0.752
+0.751
 ],
 [
 0.54,
@@ -22317,571 +25294,571 @@
 ],
 [
 0.61,
-0.731
+0.732
 ],
 [
 0.62,
-0.731
+0.732
 ],
 [
 0.63,
-0.731
+0.732
 ],
 [
 0.64,
-0.728
+0.729
 ],
 [
 0.65,
-0.721
+0.722
 ],
 [
 0.66,
-0.718
+0.719
 ],
 [
 0.67,
-0.719
+0.721
 ],
 [
 0.68,
-0.719
+0.721
 ],
 [
 0.69,
-0.718
+0.719
 ],
 [
 0.7,
-0.716
+0.718
 ],
 [
 0.71,
-0.712
+0.716
 ],
 [
 0.72,
-0.712
+0.716
 ],
 [
 0.73,
-0.707
+0.711
 ],
 [
 0.74,
-0.704
+0.708
 ],
 [
 0.75,
-0.7
+0.705
 ],
 [
 0.76,
-0.692
+0.697
 ],
 [
 0.77,
-0.693
+0.698
 ],
 [
 0.78,
-0.688
+0.693
 ],
 [
 0.79,
-0.688
+0.693
 ],
 [
 0.8,
-0.683
+0.689
 ],
 [
 0.81,
-0.678
+0.684
 ],
 [
 0.82,
-0.675
+0.681
 ],
 [
 0.83,
-0.671
+0.677
 ],
 [
 0.84,
-0.666
+0.673
 ],
 [
 0.85,
-0.666
+0.673
 ],
 [
 0.86,
-0.659
+0.668
 ],
 [
 0.87,
-0.659
+0.668
 ],
 [
 0.88,
-0.654
+0.661
 ],
 [
 0.89,
-0.654
+0.661
 ],
 [
 0.9,
-0.652
+0.66
 ],
 [
 0.91,
-0.613
+0.618
 ],
 [
 0.92,
-0.574
+0.573
 ],
 [
 0.93,
-0.531
+0.525
 ],
 [
 0.94,
-0.502
+0.496
 ],
 [
 0.95,
-0.449
+0.443
 ],
 [
 0.96,
-0.392
+0.384
 ],
 [
 0.97,
-0.317
+0.31
 ],
 [
 0.98,
-0.257
+0.252
 ],
 [
 0.99,
-0.259
+0.254
 ],
 [
 1.0,
-0.257
+0.252
 ]
 ],
 "MCJzcwzwHm4": [
 [
 0.01,
-1.221
+1.225
 ],
 [
 0.02,
-1.197
+1.202
 ],
 [
 0.03,
-1.174
+1.178
 ],
 [
 0.04,
-1.157
+1.162
 ],
 [
 0.05,
-1.145
+1.15
 ],
 [
 0.06,
-1.127
+1.132
 ],
 [
 0.07,
-1.122
+1.127
 ],
 [
 0.08,
-1.114
+1.118
 ],
 [
 0.09,
-1.112
+1.117
 ],
 [
 0.1,
-1.11
+1.115
 ],
 [
 0.11,
-1.104
+1.108
 ],
 [
 0.12,
-1.102
+1.107
 ],
 [
 0.13,
-1.095
+1.1
 ],
 [
 0.14,
-1.085
+1.09
 ],
 [
 0.15,
-1.075
+1.08
 ],
 [
 0.16,
-1.07
+1.075
 ],
 [
 0.17,
-1.074
+1.078
 ],
 [
 0.18,
-1.069
+1.073
 ],
 [
 0.19,
-1.063
+1.068
 ],
 [
 0.2,
-1.058
+1.063
 ],
 [
 0.21,
-1.052
+1.057
 ],
 [
 0.22,
-1.043
+1.048
 ],
 [
 0.23,
-1.042
+1.047
 ],
 [
 0.24,
-1.028
+1.033
 ],
 [
 0.25,
-1.02
+1.025
 ],
 [
 0.26,
-1.017
+1.022
 ],
 [
 0.27,
-1.015
+1.02
 ],
 [
 0.28,
-0.998
+1.003
 ],
 [
 0.29,
-0.988
+0.993
 ],
 [
 0.3,
-0.978
+0.983
 ],
 [
 0.31,
-0.975
+0.98
 ],
 [
 0.32,
-0.97
+0.975
 ],
 [
 0.33,
-0.967
+0.972
 ],
 [
 0.34,
-0.963
+0.968
 ],
 [
 0.35,
-0.962
+0.967
 ],
 [
 0.36,
-0.96
+0.965
 ],
 [
 0.37,
-0.955
+0.96
 ],
 [
 0.38,
-0.952
+0.957
 ],
 [
 0.39,
-0.943
+0.948
 ],
 [
 0.4,
-0.938
+0.943
 ],
 [
 0.41,
-0.933
+0.938
 ],
 [
 0.42,
-0.93
+0.933
 ],
 [
 0.43,
-0.925
+0.928
 ],
 [
 0.44,
-0.92
+0.923
 ],
 [
 0.45,
-0.913
+0.917
 ],
 [
 0.46,
-0.901
+0.905
 ],
 [
 0.47,
-0.898
+0.902
 ],
 [
 0.48,
-0.895
+0.897
 ],
 [
 0.49,
-0.893
+0.895
 ],
 [
 0.5,
-0.891
+0.893
 ],
 [
 0.51,
-0.891
+0.893
 ],
 [
 0.52,
-0.891
+0.893
 ],
 [
 0.53,
-0.891
+0.893
 ],
 [
 0.54,
-0.89
+0.892
 ],
 [
 0.55,
-0.885
+0.887
 ],
 [
 0.56,
-0.878
+0.88
 ],
 [
 0.57,
-0.873
+0.875
 ],
 [
 0.58,
-0.87
+0.872
 ],
 [
 0.59,
-0.868
+0.87
 ],
 [
 0.6,
-0.868
+0.87
 ],
 [
 0.61,
-0.865
+0.867
 ],
 [
 0.62,
-0.866
+0.868
 ],
 [
 0.63,
-0.861
-],
-[
-0.64,
 0.863
 ],
 [
+0.64,
+0.865
+],
+[
 0.65,
-0.861
+0.863
 ],
 [
 0.66,
-0.858
+0.86
 ],
 [
 0.67,
-0.855
+0.857
 ],
 [
 0.68,
-0.853
+0.855
 ],
 [
 0.69,
-0.853
+0.855
 ],
 [
 0.7,
-0.851
+0.853
 ],
 [
 0.71,
-0.851
+0.853
 ],
 [
 0.72,
-0.85
+0.852
 ],
 [
 0.73,
-0.85
+0.852
 ],
 [
 0.74,
-0.845
+0.847
 ],
 [
 0.75,
-0.841
+0.843
 ],
 [
 0.76,
-0.841
+0.843
 ],
 [
 0.77,
-0.841
+0.843
 ],
 [
 0.78,
-0.841
+0.843
 ],
 [
 0.79,
-0.84
+0.842
 ],
 [
 0.8,
-0.829
+0.832
 ],
 [
 0.81,
-0.818
+0.82
 ],
 [
 0.82,
-0.816
+0.818
 ],
 [
 0.83,
-0.811
+0.813
 ],
 [
 0.84,
-0.808
+0.81
 ],
 [
 0.85,
-0.808
+0.81
 ],
 [
 0.86,
-0.806
+0.808
 ],
 [
 0.87,
-0.798
+0.8
 ],
 [
 0.88,
-0.798
+0.8
 ],
 [
 0.89,
-0.783
+0.785
 ],
 [
 0.9,
-0.748
+0.75
 ],
 [
 0.91,
-0.686
+0.688
 ],
 [
 0.92,
-0.61
+0.613
 ],
 [
 0.93,
-0.569
+0.572
 ],
 [
 0.94,
-0.52
+0.523
 ],
 [
 0.95,
-0.48
+0.483
 ],
 [
 0.96,
-0.403
+0.407
 ],
 [
 0.97,
-0.351
+0.355
 ],
 [
 0.98,
-0.306
+0.31
 ],
 [
 0.99,
-0.304
+0.308
 ],
 [
 1.0,
-0.304
+0.308
 ]
 ],
 "af8EcQKMT4M": [
 [
 0.01,
-1.09
+1.091
 ],
 [
 0.02,
@@ -22889,15 +25866,15 @@
 ],
 [
 0.03,
-1.084
+1.086
 ],
 [
 0.04,
-1.082
+1.08
 ],
 [
 0.05,
-1.073
+1.071
 ],
 [
 0.06,
@@ -22909,35 +25886,35 @@
 ],
 [
 0.08,
-1.04
+1.041
 ],
 [
 0.09,
-1.036
+1.038
 ],
 [
 0.1,
-1.034
+1.036
 ],
 [
 0.11,
-1.03
+1.032
 ],
 [
 0.12,
-1.029
+1.03
 ],
 [
 0.13,
-1.027
-],
-[
-0.14,
 1.029
 ],
 [
+0.14,
+1.03
+],
+[
 0.15,
-1.015
+1.016
 ],
 [
 0.16,
@@ -22949,27 +25926,27 @@
 ],
 [
 0.18,
-0.912
+0.909
 ],
 [
 0.19,
-0.885
+0.882
 ],
 [
 0.2,
-0.868
+0.863
 ],
 [
 0.21,
-0.847
+0.843
 ],
 [
 0.22,
-0.834
+0.83
 ],
 [
 0.23,
-0.821
+0.816
 ],
 [
 0.24,
@@ -22977,291 +25954,291 @@
 ],
 [
 0.25,
-0.777
+0.775
 ],
 [
 0.26,
-0.777
+0.775
 ],
 [
 0.27,
-0.767
+0.766
 ],
 [
 0.28,
-0.756
+0.755
 ],
 [
 0.29,
-0.752
+0.75
 ],
 [
 0.3,
-0.742
+0.741
 ],
 [
 0.31,
-0.731
+0.729
 ],
 [
 0.32,
-0.723
-],
-[
-0.33,
 0.721
 ],
 [
+0.33,
+0.716
+],
+[
 0.34,
-0.712
+0.705
 ],
 [
 0.35,
-0.7
+0.693
 ],
 [
 0.36,
-0.697
-],
-[
-0.37,
-0.698
-],
-[
-0.38,
-0.695
-],
-[
-0.39,
 0.689
 ],
 [
+0.37,
+0.691
+],
+[
+0.38,
+0.686
+],
+[
+0.39,
+0.68
+],
+[
 0.4,
-0.687
+0.679
 ],
 [
 0.41,
-0.679
+0.671
 ],
 [
 0.42,
-0.679
+0.671
 ],
 [
 0.43,
-0.677
-],
-[
-0.44,
-0.674
-],
-[
-0.45,
 0.67
 ],
 [
-0.46,
-0.664
-],
-[
-0.47,
+0.44,
 0.666
 ],
 [
-0.48,
-0.66
+0.45,
+0.662
 ],
 [
-0.49,
-0.658
-],
-[
-0.5,
+0.46,
 0.657
 ],
 [
+0.47,
+0.659
+],
+[
+0.48,
+0.654
+],
+[
+0.49,
+0.652
+],
+[
+0.5,
+0.65
+],
+[
 0.51,
-0.653
+0.645
 ],
 [
 0.52,
-0.653
+0.645
 ],
 [
 0.53,
-0.655
+0.646
 ],
 [
 0.54,
-0.655
+0.646
 ],
 [
 0.55,
-0.649
+0.641
 ],
 [
 0.56,
-0.651
+0.641
 ],
 [
 0.57,
-0.655
+0.645
 ],
 [
 0.58,
-0.651
-],
-[
-0.59,
-0.647
-],
-[
-0.6,
-0.645
-],
-[
-0.61,
-0.645
-],
-[
-0.62,
 0.639
 ],
 [
+0.59,
+0.637
+],
+[
+0.6,
+0.636
+],
+[
+0.61,
+0.636
+],
+[
+0.62,
+0.63
+],
+[
 0.63,
-0.635
+0.627
 ],
 [
 0.64,
-0.63
+0.621
 ],
 [
 0.65,
-0.632
+0.621
 ],
 [
 0.66,
-0.632
+0.621
 ],
 [
 0.67,
-0.63
-],
-[
-0.68,
-0.628
-],
-[
-0.69,
-0.626
-],
-[
-0.7,
-0.622
-],
-[
-0.71,
-0.622
-],
-[
-0.72,
-0.624
-],
-[
-0.73,
 0.62
 ],
 [
-0.74,
-0.622
-],
-[
-0.75,
-0.624
-],
-[
-0.76,
-0.624
-],
-[
-0.77,
+0.68,
 0.618
 ],
 [
-0.78,
-0.615
-],
-[
-0.79,
+0.69,
 0.616
 ],
 [
-0.8,
-0.615
-],
-[
-0.81,
+0.7,
 0.613
 ],
 [
-0.82,
-0.615
+0.71,
+0.611
 ],
 [
-0.83,
+0.72,
+0.613
+],
+[
+0.73,
+0.611
+],
+[
+0.74,
+0.613
+],
+[
+0.75,
+0.614
+],
+[
+0.76,
+0.614
+],
+[
+0.77,
 0.609
 ],
 [
-0.84,
+0.78,
 0.605
 ],
 [
+0.79,
+0.607
+],
+[
+0.8,
+0.605
+],
+[
+0.81,
+0.604
+],
+[
+0.82,
+0.605
+],
+[
+0.83,
+0.598
+],
+[
+0.84,
+0.595
+],
+[
 0.85,
-0.603
+0.591
 ],
 [
 0.86,
-0.597
-],
-[
-0.87,
 0.586
 ],
 [
+0.87,
+0.575
+],
+[
 0.88,
-0.567
+0.555
 ],
 [
 0.89,
-0.525
+0.516
 ],
 [
 0.9,
-0.464
+0.455
 ],
 [
 0.91,
-0.414
+0.407
 ],
 [
 0.92,
-0.387
+0.382
 ],
 [
 0.93,
-0.344
+0.343
 ],
 [
 0.94,
-0.267
+0.268
 ],
 [
 0.95,
-0.216
+0.218
 ],
 [
 0.96,
-0.162
+0.163
 ],
 [
 0.97,
@@ -23269,33 +26246,33 @@
 ],
 [
 0.98,
-0.105
+0.102
 ],
 [
 0.99,
-0.105
+0.102
 ],
 [
 1.0,
-0.105
+0.104
 ]
 ],
 "fhzghhE-WLw": [
 [
 0.01,
-1.25
+1.247
 ],
 [
 0.02,
-1.227
+1.225
 ],
 [
 0.03,
-1.204
+1.202
 ],
 [
 0.04,
-1.192
+1.191
 ],
 [
 0.05,
@@ -23303,103 +26280,103 @@
 ],
 [
 0.06,
-1.157
+1.152
 ],
 [
 0.07,
-1.139
+1.135
 ],
 [
 0.08,
-1.122
+1.118
 ],
 [
 0.09,
-1.116
+1.112
 ],
 [
 0.1,
-1.099
+1.095
 ],
 [
 0.11,
-1.099
+1.095
 ],
 [
 0.12,
-1.099
+1.095
 ],
 [
 0.13,
-1.093
+1.09
 ],
 [
 0.14,
-1.081
+1.079
 ],
 [
 0.15,
-1.081
+1.079
 ],
 [
 0.16,
-1.076
+1.073
 ],
 [
 0.17,
-1.064
+1.062
 ],
 [
 0.18,
-1.035
+1.034
 ],
 [
 0.19,
-1.0
+0.994
 ],
 [
 0.2,
-1.0
+0.994
 ],
 [
 0.21,
-0.983
+0.978
 ],
 [
 0.22,
-0.965
+0.961
 ],
 [
 0.23,
-0.936
+0.933
 ],
 [
 0.24,
-0.919
+0.916
 ],
 [
 0.25,
-0.878
+0.876
 ],
 [
 0.26,
-0.878
+0.876
 ],
 [
 0.27,
-0.878
+0.876
 ],
 [
 0.28,
-0.872
+0.871
 ],
 [
 0.29,
-0.872
+0.871
 ],
 [
 0.3,
-0.855
+0.854
 ],
 [
 0.31,
@@ -23407,75 +26384,75 @@
 ],
 [
 0.32,
-0.831
+0.832
 ],
 [
 0.33,
-0.802
+0.803
 ],
 [
 0.34,
-0.791
+0.792
 ],
 [
 0.35,
-0.785
+0.781
 ],
 [
 0.36,
-0.779
+0.775
 ],
 [
 0.37,
-0.762
+0.758
 ],
 [
 0.38,
-0.762
+0.758
 ],
 [
 0.39,
-0.762
+0.758
 ],
 [
 0.4,
-0.744
+0.742
 ],
 [
 0.41,
-0.733
+0.73
 ],
 [
 0.42,
-0.733
+0.73
 ],
 [
 0.43,
-0.733
+0.73
 ],
 [
 0.44,
-0.733
+0.73
 ],
 [
 0.45,
-0.721
+0.719
 ],
 [
 0.46,
-0.721
+0.719
 ],
 [
 0.47,
-0.721
+0.719
 ],
 [
 0.48,
-0.709
+0.708
 ],
 [
 0.49,
-0.703
+0.702
 ],
 [
 0.5,
@@ -23491,11 +26468,11 @@
 ],
 [
 0.53,
-0.651
+0.652
 ],
 [
 0.54,
-0.651
+0.652
 ],
 [
 0.55,
@@ -23511,441 +26488,441 @@
 ],
 [
 0.58,
-0.628
+0.629
 ],
 [
 0.59,
-0.634
+0.635
 ],
 [
 0.6,
-0.634
+0.635
 ],
 [
 0.61,
-0.634
+0.635
 ],
 [
 0.62,
-0.628
+0.629
 ],
 [
 0.63,
-0.61
+0.612
 ],
 [
 0.64,
-0.61
+0.612
 ],
 [
 0.65,
-0.616
+0.618
 ],
 [
 0.66,
-0.616
+0.618
 ],
 [
 0.67,
-0.616
+0.618
 ],
 [
 0.68,
-0.616
+0.618
 ],
 [
 0.69,
-0.616
+0.618
 ],
 [
 0.7,
-0.616
+0.618
 ],
 [
 0.71,
-0.616
+0.618
 ],
 [
 0.72,
-0.616
+0.618
 ],
 [
 0.73,
-0.622
+0.624
 ],
 [
 0.74,
-0.622
+0.624
 ],
 [
 0.75,
-0.622
+0.624
 ],
 [
 0.76,
-0.622
+0.624
 ],
 [
 0.77,
-0.622
+0.624
 ],
 [
 0.78,
-0.622
+0.624
 ],
 [
 0.79,
-0.616
+0.618
 ],
 [
 0.8,
-0.616
+0.618
 ],
 [
 0.81,
-0.616
+0.618
 ],
 [
 0.82,
-0.605
+0.607
 ],
 [
 0.83,
-0.576
+0.579
 ],
 [
 0.84,
-0.576
+0.579
 ],
 [
 0.85,
-0.57
+0.573
 ],
 [
 0.86,
-0.558
+0.562
 ],
 [
 0.87,
-0.546
+0.545
 ],
 [
 0.88,
-0.523
+0.522
 ],
 [
 0.89,
-0.5
+0.494
 ],
 [
 0.9,
-0.454
+0.449
 ],
 [
 0.91,
-0.43
+0.427
 ],
 [
 0.92,
-0.424
+0.421
 ],
 [
 0.93,
-0.419
+0.41
 ],
 [
 0.94,
-0.395
+0.388
 ],
 [
 0.95,
-0.384
+0.376
 ],
 [
 0.96,
-0.331
+0.326
 ],
 [
 0.97,
-0.308
+0.303
 ],
 [
 0.98,
-0.308
+0.303
 ],
 [
 0.99,
-0.308
+0.303
 ],
 [
 1.0,
-0.308
+0.303
 ]
 ],
 "oslOrNfwvrk": [
 [
 0.01,
-0.833
+0.875
 ],
 [
 0.02,
-0.833
+0.792
 ],
 [
 0.03,
-0.778
+0.792
 ],
 [
 0.04,
-0.889
+0.917
 ],
 [
 0.05,
-0.778
+0.833
 ],
 [
 0.06,
-0.667
+0.75
 ],
 [
 0.07,
-0.611
+0.667
 ],
 [
 0.08,
-0.5
+0.542
 ],
 [
 0.09,
-0.444
+0.5
 ],
 [
 0.1,
-0.5
+0.542
 ],
 [
 0.11,
-0.5
+0.542
 ],
 [
 0.12,
-0.5
+0.542
 ],
 [
 0.13,
-0.5
+0.542
 ],
 [
 0.14,
-0.389
+0.458
 ],
 [
 0.15,
-0.389
+0.458
 ],
 [
 0.16,
-0.389
+0.417
 ],
 [
 0.17,
-0.333
+0.375
 ],
 [
 0.18,
-0.333
+0.375
 ],
 [
 0.19,
-0.333
+0.375
 ],
 [
 0.2,
-0.333
+0.375
 ],
 [
 0.21,
-0.333
+0.375
 ],
 [
 0.22,
-0.278
+0.292
 ],
 [
 0.23,
-0.278
+0.292
 ],
 [
 0.24,
-0.278
+0.292
 ],
 [
 0.25,
-0.278
+0.292
 ],
 [
 0.26,
-0.278
+0.292
 ],
 [
 0.27,
-0.278
+0.292
 ],
 [
 0.28,
-0.278
+0.292
 ],
 [
 0.29,
-0.278
+0.292
 ],
 [
 0.3,
-0.278
+0.292
 ],
 [
 0.31,
-0.278
+0.292
 ],
 [
 0.32,
-0.278
+0.25
 ],
 [
 0.33,
-0.278
+0.208
 ],
 [
 0.34,
-0.278
+0.25
 ],
 [
 0.35,
-0.222
+0.167
 ],
 [
 0.36,
-0.278
+0.25
 ],
 [
 0.37,
-0.278
+0.208
 ],
 [
 0.38,
-0.278
+0.25
 ],
 [
 0.39,
-0.278
+0.25
 ],
 [
 0.4,
-0.278
+0.25
 ],
 [
 0.41,
-0.278
+0.25
 ],
 [
 0.42,
-0.278
+0.25
 ],
 [
 0.43,
-0.278
+0.25
 ],
 [
 0.44,
-0.278
+0.25
 ],
 [
 0.45,
-0.222
+0.167
 ],
 [
 0.46,
-0.222
+0.208
 ],
 [
 0.47,
-0.222
+0.167
 ],
 [
 0.48,
-0.222
+0.208
 ],
 [
 0.49,
-0.222
+0.208
 ],
 [
 0.5,
-0.222
+0.208
 ],
 [
 0.51,
-0.222
+0.167
 ],
 [
 0.52,
-0.222
+0.208
 ],
 [
 0.53,
-0.222
+0.167
 ],
 [
 0.54,
-0.222
+0.208
 ],
 [
 0.55,
-0.222
+0.208
 ],
 [
 0.56,
-0.222
+0.208
 ],
 [
 0.57,
-0.222
+0.208
 ],
 [
 0.58,
-0.222
+0.167
 ],
 [
 0.59,
-0.222
+0.208
 ],
 [
 0.6,
-0.222
+0.167
 ],
 [
 0.61,
-0.222
+0.208
 ],
 [
 0.62,
-0.222
+0.25
 ],
 [
 0.63,
-0.222
+0.208
 ],
 [
 0.64,
-0.222
+0.208
 ],
 [
 0.65,
-0.222
+0.208
 ],
 [
 0.66,
-0.278
+0.25
 ],
 [
 0.67,
@@ -23953,11 +26930,11 @@
 ],
 [
 0.68,
-0.222
+0.208
 ],
 [
 0.69,
-0.222
+0.167
 ],
 [
 0.7,
@@ -23965,7 +26942,7 @@
 ],
 [
 0.71,
-0.167
+0.125
 ],
 [
 0.72,
@@ -23989,7 +26966,7 @@
 ],
 [
 0.77,
-0.167
+0.125
 ],
 [
 0.78,
@@ -24001,843 +26978,843 @@
 ],
 [
 0.8,
-0.167
+0.125
 ],
 [
 0.81,
-0.167
+0.125
 ],
 [
 0.82,
-0.167
+0.125
 ],
 [
 0.83,
-0.167
+0.125
 ],
 [
 0.84,
-0.167
+0.125
 ],
 [
 0.85,
-0.167
+0.125
 ],
 [
 0.86,
-0.167
+0.125
 ],
 [
 0.87,
-0.167
+0.125
 ],
 [
 0.88,
-0.167
+0.125
 ],
 [
 0.89,
-0.167
+0.125
 ],
 [
 0.9,
-0.167
+0.125
 ],
 [
 0.91,
-0.167
+0.125
 ],
 [
 0.92,
-0.167
+0.125
 ],
 [
 0.93,
-0.167
+0.125
 ],
 [
 0.94,
-0.167
+0.125
 ],
 [
 0.95,
-0.167
+0.125
 ],
 [
 0.96,
-0.111
+0.083
 ],
 [
 0.97,
-0.111
+0.083
 ],
 [
 0.98,
-0.111
+0.083
 ],
 [
 0.99,
-0.111
+0.083
 ],
 [
 1.0,
-0.056
+0.042
 ]
 ],
 "kHYt0ggOy0M": [
 [
 0.01,
-1.4
+1.382
 ],
 [
 0.02,
-1.368
+1.35
 ],
 [
 0.03,
-1.343
+1.328
 ],
 [
 0.04,
-1.321
+1.305
 ],
 [
 0.05,
-1.289
+1.274
 ],
 [
 0.06,
-1.27
+1.257
 ],
 [
 0.07,
-1.245
+1.229
 ],
 [
 0.08,
-1.23
+1.216
 ],
 [
 0.09,
-1.221
+1.209
 ],
 [
 0.1,
-1.211
+1.199
 ],
 [
 0.11,
-1.2
+1.19
 ],
 [
 0.12,
-1.192
-],
-[
-0.13,
-1.189
-],
-[
-0.14,
-1.187
-],
-[
-0.15,
 1.183
 ],
 [
-0.16,
+0.13,
 1.177
 ],
 [
-0.17,
-1.151
+0.14,
+1.175
 ],
 [
-0.18,
+0.15,
+1.169
+],
+[
+0.16,
+1.162
+],
+[
+0.17,
 1.138
 ],
 [
-0.19,
-1.134
-],
-[
-0.2,
+0.18,
 1.125
 ],
 [
+0.19,
+1.121
+],
+[
+0.2,
+1.114
+],
+[
 0.21,
-1.115
+1.101
 ],
 [
 0.22,
-1.102
+1.089
 ],
 [
 0.23,
-1.085
+1.071
 ],
 [
 0.24,
-1.075
-],
-[
-0.25,
 1.062
 ],
 [
+0.25,
+1.048
+],
+[
 0.26,
-1.036
+1.022
 ],
 [
 0.27,
-1.019
+1.007
 ],
 [
 0.28,
-0.998
+0.983
 ],
 [
 0.29,
-0.975
+0.963
 ],
 [
 0.3,
-0.949
+0.935
 ],
 [
 0.31,
-0.934
+0.92
 ],
 [
 0.32,
-0.911
+0.898
 ],
 [
 0.33,
-0.9
+0.886
 ],
 [
 0.34,
-0.892
+0.877
 ],
 [
 0.35,
-0.885
+0.87
 ],
 [
 0.36,
-0.881
+0.862
 ],
 [
 0.37,
-0.875
+0.858
 ],
 [
 0.38,
-0.86
+0.844
 ],
 [
 0.39,
-0.86
+0.844
 ],
 [
 0.4,
-0.849
-],
-[
-0.41,
-0.849
-],
-[
-0.42,
-0.84
-],
-[
-0.43,
-0.838
-],
-[
-0.44,
 0.832
 ],
 [
+0.41,
+0.832
+],
+[
+0.42,
+0.825
+],
+[
+0.43,
+0.823
+],
+[
+0.44,
+0.818
+],
+[
 0.45,
-0.83
+0.816
 ],
 [
 0.46,
-0.826
+0.812
 ],
 [
 0.47,
-0.819
+0.806
 ],
 [
 0.48,
-0.813
+0.799
 ],
 [
 0.49,
-0.811
+0.795
 ],
 [
 0.5,
-0.804
+0.79
 ],
 [
 0.51,
-0.794
+0.78
 ],
 [
 0.52,
-0.789
-],
-[
-0.53,
-0.789
-],
-[
-0.54,
-0.787
-],
-[
-0.55,
-0.783
-],
-[
-0.56,
-0.783
-],
-[
-0.57,
-0.783
-],
-[
-0.58,
-0.783
-],
-[
-0.59,
-0.785
-],
-[
-0.6,
-0.781
-],
-[
-0.61,
 0.777
 ],
 [
+0.53,
+0.777
+],
+[
+0.54,
+0.775
+],
+[
+0.55,
+0.771
+],
+[
+0.56,
+0.771
+],
+[
+0.57,
+0.773
+],
+[
+0.58,
+0.771
+],
+[
+0.59,
+0.771
+],
+[
+0.6,
+0.767
+],
+[
+0.61,
+0.763
+],
+[
 0.62,
-0.772
+0.758
 ],
 [
 0.63,
-0.77
+0.756
 ],
 [
 0.64,
-0.768
+0.75
 ],
 [
 0.65,
-0.764
+0.749
 ],
 [
 0.66,
-0.762
+0.747
 ],
 [
 0.67,
-0.766
+0.75
 ],
 [
 0.68,
-0.768
+0.752
 ],
 [
 0.69,
-0.764
+0.747
 ],
 [
 0.7,
-0.762
+0.745
 ],
 [
 0.71,
-0.764
+0.749
 ],
 [
 0.72,
-0.764
+0.747
 ],
 [
 0.73,
-0.762
+0.745
 ],
 [
 0.74,
-0.762
+0.745
 ],
 [
 0.75,
-0.76
+0.743
 ],
 [
 0.76,
-0.76
+0.745
 ],
 [
 0.77,
-0.76
+0.745
 ],
 [
 0.78,
-0.753
+0.737
 ],
 [
 0.79,
-0.73
+0.717
 ],
 [
 0.8,
-0.713
+0.7
 ],
 [
 0.81,
-0.708
+0.697
 ],
 [
 0.82,
-0.698
-],
-[
-0.83,
-0.696
-],
-[
-0.84,
 0.687
 ],
 [
+0.83,
+0.683
+],
+[
+0.84,
+0.676
+],
+[
 0.85,
-0.67
+0.659
 ],
 [
 0.86,
-0.651
+0.635
 ],
 [
 0.87,
-0.643
+0.628
 ],
 [
 0.88,
-0.621
+0.605
 ],
 [
 0.89,
-0.602
+0.589
 ],
 [
 0.9,
-0.592
-],
-[
-0.91,
 0.577
 ],
 [
-0.92,
+0.91,
 0.562
 ],
 [
+0.92,
+0.547
+],
+[
 0.93,
-0.538
+0.523
 ],
 [
 0.94,
-0.521
+0.503
 ],
 [
 0.95,
-0.491
+0.471
 ],
 [
 0.96,
-0.451
+0.434
 ],
 [
 0.97,
-0.411
+0.399
 ],
 [
 0.98,
-0.409
+0.397
 ],
 [
 0.99,
-0.409
+0.397
 ],
 [
 1.0,
-0.409
+0.397
 ]
 ],
 "CSALDm0AVU0": [
 [
 0.01,
-1.221
+1.222
 ],
 [
 0.02,
-1.198
+1.201
 ],
 [
 0.03,
-1.179
+1.182
 ],
 [
 0.04,
-1.162
+1.166
 ],
 [
 0.05,
-1.152
+1.155
 ],
 [
 0.06,
-1.145
+1.147
 ],
 [
 0.07,
-1.139
+1.141
 ],
 [
 0.08,
-1.131
+1.132
 ],
 [
 0.09,
-1.118
+1.119
 ],
 [
 0.1,
-1.116
+1.117
 ],
 [
 0.11,
-1.114
+1.115
 ],
 [
 0.12,
-1.112
+1.111
 ],
 [
 0.13,
-1.109
+1.111
 ],
 [
 0.14,
-1.107
+1.109
 ],
 [
 0.15,
-1.091
+1.092
 ],
 [
 0.16,
-1.053
+1.054
 ],
 [
 0.17,
-1.03
+1.031
 ],
 [
 0.18,
-0.996
+0.998
 ],
 [
 0.19,
-0.97
+0.973
 ],
 [
 0.2,
-0.947
+0.95
 ],
 [
 0.21,
-0.93
+0.933
 ],
 [
 0.22,
-0.92
+0.922
 ],
 [
 0.23,
-0.893
+0.895
 ],
 [
 0.24,
-0.876
+0.878
 ],
 [
 0.25,
-0.857
+0.86
 ],
 [
 0.26,
-0.836
+0.839
 ],
 [
 0.27,
-0.813
+0.816
 ],
 [
 0.28,
-0.798
+0.801
 ],
 [
 0.29,
-0.785
+0.79
 ],
 [
 0.3,
-0.783
+0.788
 ],
 [
 0.31,
-0.777
+0.782
 ],
 [
 0.32,
-0.764
+0.769
 ],
 [
 0.33,
-0.737
+0.742
 ],
 [
 0.34,
-0.718
+0.723
 ],
 [
 0.35,
-0.714
+0.717
 ],
 [
 0.36,
-0.697
+0.7
 ],
 [
 0.37,
-0.695
+0.698
 ],
 [
 0.38,
-0.691
+0.694
 ],
 [
 0.39,
-0.682
+0.685
 ],
 [
 0.4,
-0.678
+0.681
 ],
 [
 0.41,
-0.669
+0.673
 ],
 [
 0.42,
-0.667
+0.671
 ],
 [
 0.43,
-0.653
+0.656
 ],
 [
 0.44,
-0.648
+0.652
 ],
 [
 0.45,
-0.644
+0.648
 ],
 [
 0.46,
-0.64
+0.644
 ],
 [
 0.47,
-0.636
+0.639
 ],
 [
 0.48,
-0.638
+0.639
 ],
 [
 0.49,
-0.63
+0.631
 ],
 [
 0.5,
-0.627
+0.629
 ],
 [
 0.51,
-0.621
+0.623
 ],
 [
 0.52,
-0.617
+0.618
 ],
 [
 0.53,
-0.613
+0.614
 ],
 [
 0.54,
-0.608
+0.61
 ],
 [
 0.55,
-0.606
+0.608
 ],
 [
 0.56,
-0.602
+0.604
 ],
 [
 0.57,
-0.596
+0.598
 ],
 [
 0.58,
-0.6
+0.602
 ],
 [
 0.59,
-0.6
+0.602
 ],
 [
 0.6,
-0.596
+0.598
 ],
 [
 0.61,
-0.592
+0.593
 ],
 [
 0.62,
-0.592
+0.593
 ],
 [
 0.63,
-0.59
+0.591
 ],
 [
 0.64,
-0.59
+0.591
 ],
 [
 0.65,
-0.592
+0.593
 ],
 [
 0.66,
-0.592
+0.593
 ],
 [
 0.67,
-0.594
+0.595
 ],
 [
 0.68,
-0.592
+0.593
 ],
 [
 0.69,
-0.592
+0.593
 ],
 [
 0.7,
-0.592
+0.593
 ],
 [
 0.71,
-0.59
+0.591
 ],
 [
 0.72,
-0.594
+0.595
 ],
 [
 0.73,
-0.587
+0.589
 ],
 [
 0.74,
-0.587
+0.589
 ],
 [
 0.75,
-0.585
-],
-[
-0.76,
 0.587
 ],
 [
+0.76,
+0.589
+],
+[
 0.77,
-0.585
+0.587
 ],
 [
 0.78,
-0.583
+0.585
 ],
 [
 0.79,
-0.583
+0.585
 ],
 [
 0.8,
-0.579
+0.581
 ],
 [
 0.81,
-0.577
+0.579
 ],
 [
 0.82,
-0.571
+0.572
 ],
 [
 0.83,
-0.554
+0.558
 ],
 [
 0.84,
-0.526
+0.528
 ],
 [
 0.85,
-0.52
+0.522
 ],
 [
 0.86,
-0.493
+0.495
 ],
 [
 0.87,
-0.467
+0.468
 ],
 [
 0.88,
-0.425
+0.426
 ],
 [
 0.89,
@@ -24845,157 +27822,157 @@
 ],
 [
 0.9,
-0.385
+0.386
 ],
 [
 0.91,
-0.366
+0.367
 ],
 [
 0.92,
-0.358
+0.359
 ],
 [
 0.93,
-0.343
+0.344
 ],
 [
 0.94,
-0.324
+0.325
 ],
 [
 0.95,
-0.309
+0.31
 ],
 [
 0.96,
-0.284
+0.285
 ],
 [
 0.97,
-0.272
+0.273
 ],
 [
 0.98,
-0.263
+0.264
 ],
 [
 0.99,
-0.261
+0.262
 ],
 [
 1.0,
-0.259
+0.26
 ]
 ],
 "LR9YkqCJvG8": [
 [
 0.01,
-1.221
+1.218
 ],
 [
 0.02,
-1.204
+1.202
 ],
 [
 0.03,
-1.179
+1.178
 ],
 [
 0.04,
-1.153
+1.151
 ],
 [
 0.05,
-1.151
+1.149
 ],
 [
 0.06,
-1.151
+1.149
 ],
 [
 0.07,
-1.148
+1.147
 ],
 [
 0.08,
-1.138
+1.137
 ],
 [
 0.09,
-1.138
+1.137
 ],
 [
 0.1,
-1.136
+1.135
 ],
 [
 0.11,
-1.126
+1.125
 ],
 [
 0.12,
-1.113
+1.112
 ],
 [
 0.13,
-1.109
+1.108
 ],
 [
 0.14,
-1.07
+1.069
 ],
 [
 0.15,
-1.041
+1.039
 ],
 [
 0.16,
-1.019
+1.016
 ],
 [
 0.17,
-0.99
+0.988
 ],
 [
 0.18,
-0.986
+0.984
 ],
 [
 0.19,
-0.965
+0.963
 ],
 [
 0.2,
-0.946
+0.945
 ],
 [
 0.21,
-0.942
+0.941
 ],
 [
 0.22,
-0.932
+0.931
 ],
 [
 0.23,
-0.915
+0.914
 ],
 [
 0.24,
-0.901
+0.9
 ],
 [
 0.25,
-0.893
+0.892
 ],
 [
 0.26,
-0.891
+0.89
 ],
 [
 0.27,
-0.889
+0.888
 ],
 [
 0.28,
@@ -25003,15 +27980,15 @@
 ],
 [
 0.29,
-0.872
+0.871
 ],
 [
 0.3,
-0.858
+0.857
 ],
 [
 0.31,
-0.854
+0.853
 ],
 [
 0.32,
@@ -25035,11 +28012,11 @@
 ],
 [
 0.37,
-0.817
+0.816
 ],
 [
 0.38,
-0.817
+0.816
 ],
 [
 0.39,
@@ -25063,19 +28040,19 @@
 ],
 [
 0.44,
-0.783
+0.784
 ],
 [
 0.45,
-0.783
+0.784
 ],
 [
 0.46,
-0.781
+0.782
 ],
 [
 0.47,
-0.777
+0.778
 ],
 [
 0.48,
@@ -25087,47 +28064,47 @@
 ],
 [
 0.5,
-0.75
+0.751
 ],
 [
 0.51,
-0.74
+0.741
 ],
 [
 0.52,
-0.74
+0.741
 ],
 [
 0.53,
-0.74
+0.741
 ],
 [
 0.54,
-0.74
+0.741
 ],
 [
 0.55,
-0.744
+0.745
 ],
 [
 0.56,
-0.74
+0.741
 ],
 [
 0.57,
-0.74
+0.741
 ],
 [
 0.58,
-0.74
+0.741
 ],
 [
 0.59,
-0.73
+0.731
 ],
 [
 0.6,
-0.726
+0.727
 ],
 [
 0.61,
@@ -25147,123 +28124,123 @@
 ],
 [
 0.65,
-0.713
+0.714
 ],
 [
 0.66,
-0.713
+0.714
 ],
 [
 0.67,
-0.713
+0.714
 ],
 [
 0.68,
-0.705
+0.706
 ],
 [
 0.69,
-0.703
+0.704
 ],
 [
 0.7,
-0.701
+0.702
 ],
 [
 0.71,
-0.701
+0.702
 ],
 [
 0.72,
-0.701
+0.702
 ],
 [
 0.73,
-0.701
+0.702
 ],
 [
 0.74,
-0.701
+0.702
 ],
 [
 0.75,
-0.699
+0.7
 ],
 [
 0.76,
-0.699
+0.7
 ],
 [
 0.77,
-0.697
+0.698
 ],
 [
 0.78,
-0.695
+0.696
 ],
 [
 0.79,
-0.695
+0.696
 ],
 [
 0.8,
-0.693
+0.694
 ],
 [
 0.81,
-0.678
+0.68
 ],
 [
 0.82,
-0.676
+0.678
 ],
 [
 0.83,
-0.662
+0.663
 ],
 [
 0.84,
-0.66
+0.661
 ],
 [
 0.85,
-0.652
+0.653
 ],
 [
 0.86,
-0.65
+0.651
 ],
 [
 0.87,
-0.647
+0.649
 ],
 [
 0.88,
-0.645
+0.647
 ],
 [
 0.89,
-0.635
+0.637
 ],
 [
 0.9,
-0.612
+0.614
 ],
 [
 0.91,
-0.538
+0.541
 ],
 [
 0.92,
-0.495
+0.496
 ],
 [
 0.93,
-0.46
+0.461
 ],
 [
 0.94,
-0.431
+0.433
 ],
 [
 0.95,
@@ -25271,11 +28248,11 @@
 ],
 [
 0.96,
-0.357
+0.355
 ],
 [
 0.97,
-0.305
+0.304
 ],
 [
 0.98,
@@ -25293,421 +28270,19 @@
 "djySk5T0Uxk": [
 [
 0.01,
-1.136
+1.167
 ],
 [
 0.02,
-1.136
+1.167
 ],
 [
 0.03,
-1.091
+1.125
 ],
 [
 0.04,
-1.091
-],
-[
-0.05,
-1.045
-],
-[
-0.06,
-1.045
-],
-[
-0.07,
-1.045
-],
-[
-0.08,
-1.0
-],
-[
-0.09,
-1.0
-],
-[
-0.1,
-1.0
-],
-[
-0.11,
-1.0
-],
-[
-0.12,
-1.0
-],
-[
-0.13,
-1.0
-],
-[
-0.14,
-0.955
-],
-[
-0.15,
-0.955
-],
-[
-0.16,
-0.955
-],
-[
-0.17,
-0.955
-],
-[
-0.18,
-0.909
-],
-[
-0.19,
-0.955
-],
-[
-0.2,
-0.955
-],
-[
-0.21,
-0.909
-],
-[
-0.22,
-0.909
-],
-[
-0.23,
-0.909
-],
-[
-0.24,
-0.909
-],
-[
-0.25,
-0.909
-],
-[
-0.26,
-0.909
-],
-[
-0.27,
-0.909
-],
-[
-0.28,
-0.909
-],
-[
-0.29,
-0.909
-],
-[
-0.3,
-0.909
-],
-[
-0.31,
-0.909
-],
-[
-0.32,
-0.909
-],
-[
-0.33,
-0.909
-],
-[
-0.34,
-0.909
-],
-[
-0.35,
-0.864
-],
-[
-0.36,
-0.864
-],
-[
-0.37,
-0.864
-],
-[
-0.38,
-0.864
-],
-[
-0.39,
-0.864
-],
-[
-0.4,
-0.864
-],
-[
-0.41,
-0.864
-],
-[
-0.42,
-0.864
-],
-[
-0.43,
-0.818
-],
-[
-0.44,
-0.818
-],
-[
-0.45,
-0.818
-],
-[
-0.46,
-0.818
-],
-[
-0.47,
-0.818
-],
-[
-0.48,
-0.818
-],
-[
-0.49,
-0.818
-],
-[
-0.5,
-0.818
-],
-[
-0.51,
-0.818
-],
-[
-0.52,
-0.773
-],
-[
-0.53,
-0.773
-],
-[
-0.54,
-0.773
-],
-[
-0.55,
-0.773
-],
-[
-0.56,
-0.773
-],
-[
-0.57,
-0.773
-],
-[
-0.58,
-0.773
-],
-[
-0.59,
-0.773
-],
-[
-0.6,
-0.773
-],
-[
-0.61,
-0.773
-],
-[
-0.62,
-0.773
-],
-[
-0.63,
-0.773
-],
-[
-0.64,
-0.773
-],
-[
-0.65,
-0.773
-],
-[
-0.66,
-0.773
-],
-[
-0.67,
-0.773
-],
-[
-0.68,
-0.773
-],
-[
-0.69,
-0.773
-],
-[
-0.7,
-0.773
-],
-[
-0.71,
-0.773
-],
-[
-0.72,
-0.773
-],
-[
-0.73,
-0.773
-],
-[
-0.74,
-0.773
-],
-[
-0.75,
-0.773
-],
-[
-0.76,
-0.773
-],
-[
-0.77,
-0.773
-],
-[
-0.78,
-0.773
-],
-[
-0.79,
-0.773
-],
-[
-0.8,
-0.773
-],
-[
-0.81,
-0.773
-],
-[
-0.82,
-0.773
-],
-[
-0.83,
-0.773
-],
-[
-0.84,
-0.773
-],
-[
-0.85,
-0.773
-],
-[
-0.86,
-0.773
-],
-[
-0.87,
-0.727
-],
-[
-0.88,
-0.727
-],
-[
-0.89,
-0.682
-],
-[
-0.9,
-0.682
-],
-[
-0.91,
-0.636
-],
-[
-0.92,
-0.591
-],
-[
-0.93,
-0.591
-],
-[
-0.94,
-0.455
-],
-[
-0.95,
-0.455
-],
-[
-0.96,
-0.409
-],
-[
-0.97,
-0.318
-],
-[
-0.98,
-0.182
-],
-[
-0.99,
-0.182
-],
-[
-1.0,
-0.182
-]
-],
-"VEyrf_5p_no": [
-[
-0.01,
-1.14
-],
-[
-0.02,
-1.11
-],
-[
-0.03,
-1.097
-],
-[
-0.04,
-1.092
+1.125
 ],
 [
 0.05,
@@ -25715,11 +28290,413 @@
 ],
 [
 0.06,
-1.072
+1.083
 ],
 [
 0.07,
-1.067
+1.083
+],
+[
+0.08,
+1.042
+],
+[
+0.09,
+1.042
+],
+[
+0.1,
+1.042
+],
+[
+0.11,
+1.042
+],
+[
+0.12,
+1.042
+],
+[
+0.13,
+1.042
+],
+[
+0.14,
+1.0
+],
+[
+0.15,
+1.0
+],
+[
+0.16,
+1.0
+],
+[
+0.17,
+1.0
+],
+[
+0.18,
+0.958
+],
+[
+0.19,
+1.0
+],
+[
+0.2,
+1.0
+],
+[
+0.21,
+0.958
+],
+[
+0.22,
+0.958
+],
+[
+0.23,
+0.917
+],
+[
+0.24,
+0.917
+],
+[
+0.25,
+0.917
+],
+[
+0.26,
+0.917
+],
+[
+0.27,
+0.917
+],
+[
+0.28,
+0.917
+],
+[
+0.29,
+0.917
+],
+[
+0.3,
+0.917
+],
+[
+0.31,
+0.917
+],
+[
+0.32,
+0.917
+],
+[
+0.33,
+0.917
+],
+[
+0.34,
+0.917
+],
+[
+0.35,
+0.875
+],
+[
+0.36,
+0.875
+],
+[
+0.37,
+0.875
+],
+[
+0.38,
+0.875
+],
+[
+0.39,
+0.875
+],
+[
+0.4,
+0.875
+],
+[
+0.41,
+0.875
+],
+[
+0.42,
+0.875
+],
+[
+0.43,
+0.833
+],
+[
+0.44,
+0.833
+],
+[
+0.45,
+0.833
+],
+[
+0.46,
+0.833
+],
+[
+0.47,
+0.833
+],
+[
+0.48,
+0.833
+],
+[
+0.49,
+0.833
+],
+[
+0.5,
+0.833
+],
+[
+0.51,
+0.833
+],
+[
+0.52,
+0.792
+],
+[
+0.53,
+0.792
+],
+[
+0.54,
+0.792
+],
+[
+0.55,
+0.792
+],
+[
+0.56,
+0.792
+],
+[
+0.57,
+0.792
+],
+[
+0.58,
+0.792
+],
+[
+0.59,
+0.792
+],
+[
+0.6,
+0.792
+],
+[
+0.61,
+0.792
+],
+[
+0.62,
+0.792
+],
+[
+0.63,
+0.792
+],
+[
+0.64,
+0.792
+],
+[
+0.65,
+0.792
+],
+[
+0.66,
+0.792
+],
+[
+0.67,
+0.792
+],
+[
+0.68,
+0.792
+],
+[
+0.69,
+0.792
+],
+[
+0.7,
+0.792
+],
+[
+0.71,
+0.792
+],
+[
+0.72,
+0.792
+],
+[
+0.73,
+0.792
+],
+[
+0.74,
+0.792
+],
+[
+0.75,
+0.792
+],
+[
+0.76,
+0.792
+],
+[
+0.77,
+0.792
+],
+[
+0.78,
+0.792
+],
+[
+0.79,
+0.792
+],
+[
+0.8,
+0.792
+],
+[
+0.81,
+0.792
+],
+[
+0.82,
+0.792
+],
+[
+0.83,
+0.792
+],
+[
+0.84,
+0.792
+],
+[
+0.85,
+0.792
+],
+[
+0.86,
+0.792
+],
+[
+0.87,
+0.75
+],
+[
+0.88,
+0.75
+],
+[
+0.89,
+0.708
+],
+[
+0.9,
+0.667
+],
+[
+0.91,
+0.625
+],
+[
+0.92,
+0.583
+],
+[
+0.93,
+0.583
+],
+[
+0.94,
+0.458
+],
+[
+0.95,
+0.458
+],
+[
+0.96,
+0.417
+],
+[
+0.97,
+0.333
+],
+[
+0.98,
+0.208
+],
+[
+0.99,
+0.208
+],
+[
+1.0,
+0.208
+]
+],
+"VEyrf_5p_no": [
+[
+0.01,
+1.139
+],
+[
+0.02,
+1.109
+],
+[
+0.03,
+1.096
+],
+[
+0.04,
+1.091
+],
+[
+0.05,
+1.083
+],
+[
+0.06,
+1.071
+],
+[
+0.07,
+1.066
 ],
 [
 0.08,
@@ -25727,7 +28704,7 @@
 ],
 [
 0.09,
-1.055
+1.054
 ],
 [
 0.1,
@@ -25739,11 +28716,11 @@
 ],
 [
 0.12,
-1.052
+1.051
 ],
 [
 0.13,
-1.042
+1.041
 ],
 [
 0.14,
@@ -25775,15 +28752,15 @@
 ],
 [
 0.21,
-0.943
+0.942
 ],
 [
 0.22,
-0.927
+0.926
 ],
 [
 0.23,
-0.907
+0.906
 ],
 [
 0.24,
@@ -25791,7 +28768,7 @@
 ],
 [
 0.25,
-0.875
+0.874
 ],
 [
 0.26,
@@ -25799,11 +28776,11 @@
 ],
 [
 0.27,
-0.872
+0.871
 ],
 [
 0.28,
-0.87
+0.869
 ],
 [
 0.29,
@@ -25899,7 +28876,7 @@
 ],
 [
 0.52,
-0.773
+0.774
 ],
 [
 0.53,
@@ -25907,7 +28884,7 @@
 ],
 [
 0.54,
-0.766
+0.767
 ],
 [
 0.55,
@@ -25915,7 +28892,7 @@
 ],
 [
 0.56,
-0.761
+0.762
 ],
 [
 0.57,
@@ -25923,51 +28900,51 @@
 ],
 [
 0.58,
-0.751
+0.752
 ],
 [
 0.59,
-0.741
+0.742
 ],
 [
 0.6,
-0.736
-],
-[
-0.61,
-0.733
-],
-[
-0.62,
 0.735
 ],
 [
+0.61,
+0.732
+],
+[
+0.62,
+0.734
+],
+[
 0.63,
-0.73
+0.729
 ],
 [
 0.64,
-0.723
+0.722
 ],
 [
 0.65,
-0.723
+0.722
 ],
 [
 0.66,
-0.725
+0.724
 ],
 [
 0.67,
-0.72
+0.719
 ],
 [
 0.68,
-0.718
+0.717
 ],
 [
 0.69,
-0.713
+0.712
 ],
 [
 0.7,
@@ -25975,11 +28952,11 @@
 ],
 [
 0.71,
-0.713
+0.712
 ],
 [
 0.72,
-0.713
+0.712
 ],
 [
 0.73,
@@ -25987,11 +28964,11 @@
 ],
 [
 0.74,
-0.705
+0.704
 ],
 [
 0.75,
-0.695
+0.694
 ],
 [
 0.76,
@@ -26043,7 +29020,7 @@
 ],
 [
 0.88,
-0.629
+0.63
 ],
 [
 0.89,
@@ -26055,61 +29032,61 @@
 ],
 [
 0.91,
-0.596
+0.597
 ],
 [
 0.92,
-0.561
+0.56
 ],
 [
 0.93,
-0.511
+0.509
 ],
 [
 0.94,
-0.469
+0.466
 ],
 [
 0.95,
-0.412
+0.41
 ],
 [
 0.96,
-0.352
+0.35
 ],
 [
 0.97,
-0.29
+0.288
 ],
 [
 0.98,
-0.24
+0.238
 ],
 [
 0.99,
-0.235
+0.233
 ],
 [
 1.0,
-0.234
+0.231
 ]
 ],
 "QiJCdirVwf0": [
 [
 0.01,
-1.103
+1.101
 ],
 [
 0.02,
-1.097
+1.096
 ],
 [
 0.03,
-1.078
+1.077
 ],
 [
 0.04,
-1.072
+1.071
 ],
 [
 0.05,
@@ -26117,7 +29094,7 @@
 ],
 [
 0.06,
-1.072
+1.071
 ],
 [
 0.07,
@@ -26125,7 +29102,7 @@
 ],
 [
 0.08,
-1.067
+1.066
 ],
 [
 0.09,
@@ -26133,7 +29110,7 @@
 ],
 [
 0.1,
-1.042
+1.041
 ],
 [
 0.11,
@@ -26149,15 +29126,15 @@
 ],
 [
 0.14,
-0.873
+0.871
 ],
 [
 0.15,
-0.82
+0.819
 ],
 [
 0.16,
-0.787
+0.786
 ],
 [
 0.17,
@@ -26169,7 +29146,7 @@
 ],
 [
 0.19,
-0.742
+0.743
 ],
 [
 0.2,
@@ -26193,67 +29170,67 @@
 ],
 [
 0.25,
-0.665
+0.666
 ],
 [
 0.26,
-0.659
+0.66
 ],
 [
 0.27,
-0.64
+0.641
 ],
 [
 0.28,
-0.637
+0.638
 ],
 [
 0.29,
-0.615
+0.616
 ],
 [
 0.3,
-0.596
+0.597
 ],
 [
 0.31,
-0.585
+0.586
 ],
 [
 0.32,
-0.582
+0.584
 ],
 [
 0.33,
-0.565
+0.567
 ],
 [
 0.34,
-0.548
+0.551
 ],
 [
 0.35,
-0.532
+0.534
 ],
 [
 0.36,
-0.515
+0.518
 ],
 [
 0.37,
-0.515
+0.518
 ],
 [
 0.38,
-0.512
+0.515
 ],
 [
 0.39,
-0.507
+0.51
 ],
 [
 0.4,
-0.504
+0.507
 ],
 [
 0.41,
@@ -26273,7 +29250,7 @@
 ],
 [
 0.45,
-0.468
+0.469
 ],
 [
 0.46,
@@ -26285,15 +29262,15 @@
 ],
 [
 0.48,
-0.446
+0.447
 ],
 [
 0.49,
-0.446
+0.447
 ],
 [
 0.5,
-0.44
+0.441
 ],
 [
 0.51,
@@ -26301,167 +29278,167 @@
 ],
 [
 0.52,
-0.443
+0.444
 ],
 [
 0.53,
-0.44
+0.441
 ],
 [
 0.54,
-0.435
+0.436
 ],
 [
 0.55,
-0.432
+0.433
 ],
 [
 0.56,
-0.435
+0.436
 ],
 [
 0.57,
-0.435
+0.436
 ],
 [
 0.58,
-0.432
+0.433
 ],
 [
 0.59,
-0.429
+0.43
 ],
 [
 0.6,
-0.429
+0.43
 ],
 [
 0.61,
-0.415
+0.416
 ],
 [
 0.62,
-0.396
+0.397
 ],
 [
 0.63,
-0.396
+0.397
 ],
 [
 0.64,
-0.391
+0.392
 ],
 [
 0.65,
-0.391
+0.392
 ],
 [
 0.66,
-0.385
+0.386
 ],
 [
 0.67,
-0.385
+0.386
 ],
 [
 0.68,
-0.388
+0.389
 ],
 [
 0.69,
-0.382
+0.384
 ],
 [
 0.7,
-0.38
+0.381
 ],
 [
 0.71,
-0.374
+0.375
 ],
 [
 0.72,
-0.374
+0.378
 ],
 [
 0.73,
-0.377
+0.381
 ],
 [
 0.74,
-0.368
+0.373
 ],
 [
 0.75,
-0.366
+0.37
 ],
 [
 0.76,
-0.366
+0.37
 ],
 [
 0.77,
-0.366
+0.37
 ],
 [
 0.78,
-0.363
+0.367
 ],
 [
 0.79,
-0.357
+0.362
 ],
 [
 0.8,
-0.346
+0.351
 ],
 [
 0.81,
-0.346
+0.351
 ],
 [
 0.82,
-0.341
+0.343
 ],
 [
 0.83,
-0.346
+0.348
 ],
 [
 0.84,
-0.346
+0.348
 ],
 [
 0.85,
-0.346
+0.348
 ],
 [
 0.86,
-0.341
+0.343
 ],
 [
 0.87,
-0.341
+0.343
 ],
 [
 0.88,
-0.346
+0.348
 ],
 [
 0.89,
-0.344
+0.345
 ],
 [
 0.9,
-0.332
+0.334
 ],
 [
 0.91,
-0.321
+0.323
 ],
 [
 0.92,
-0.316
+0.318
 ],
 [
 0.93,
@@ -26473,73 +29450,73 @@
 ],
 [
 0.95,
-0.224
+0.225
 ],
 [
 0.96,
-0.194
+0.195
 ],
 [
 0.97,
-0.155
+0.153
 ],
 [
 0.98,
-0.125
+0.123
 ],
 [
 0.99,
-0.105
+0.104
 ],
 [
 1.0,
-0.105
+0.104
 ]
 ],
 "j77WWUhiWcg": [
 [
 0.01,
-1.279
+1.277
 ],
 [
 0.02,
-1.258
+1.257
 ],
 [
 0.03,
-1.23
+1.229
 ],
 [
 0.04,
-1.212
+1.211
 ],
 [
 0.05,
-1.194
+1.193
 ],
 [
 0.06,
-1.188
+1.187
 ],
 [
 0.07,
-1.174
+1.173
 ],
 [
 0.08,
-1.168
+1.167
 ],
 [
 0.09,
-1.148
+1.147
 ],
 [
 0.1,
-1.142
+1.141
 ],
 [
 0.11,
-1.134
+1.133
 ],
 [
 0.12,
@@ -26599,7 +29576,7 @@
 ],
 [
 0.26,
-0.886
+0.887
 ],
 [
 0.27,
@@ -26611,51 +29588,51 @@
 ],
 [
 0.29,
-0.86
+0.861
 ],
 [
 0.3,
-0.848
+0.849
 ],
 [
 0.31,
-0.836
+0.837
 ],
 [
 0.32,
-0.836
+0.837
 ],
 [
 0.33,
-0.832
+0.833
 ],
 [
 0.34,
-0.826
+0.827
 ],
 [
 0.35,
-0.818
+0.817
 ],
 [
 0.36,
-0.804
+0.803
 ],
 [
 0.37,
-0.794
+0.793
 ],
 [
 0.38,
-0.796
+0.795
 ],
 [
 0.39,
-0.786
+0.785
 ],
 [
 0.4,
-0.77
+0.769
 ],
 [
 0.41,
@@ -26671,27 +29648,27 @@
 ],
 [
 0.44,
-0.752
+0.751
 ],
 [
 0.45,
-0.748
+0.747
 ],
 [
 0.46,
-0.74
+0.739
 ],
 [
 0.47,
-0.74
+0.739
 ],
 [
 0.48,
-0.732
+0.731
 ],
 [
 0.49,
-0.728
+0.727
 ],
 [
 0.5,
@@ -26815,55 +29792,55 @@
 ],
 [
 0.8,
-0.649
+0.647
 ],
 [
 0.81,
-0.641
+0.639
 ],
 [
 0.82,
-0.623
+0.621
 ],
 [
 0.83,
-0.601
+0.6
 ],
 [
 0.84,
-0.595
+0.594
 ],
 [
 0.85,
-0.579
+0.578
 ],
 [
 0.86,
-0.553
+0.552
 ],
 [
 0.87,
-0.507
+0.506
 ],
 [
 0.88,
-0.467
+0.466
 ],
 [
 0.89,
-0.441
+0.44
 ],
 [
 0.9,
-0.427
+0.426
 ],
 [
 0.91,
-0.405
+0.404
 ],
 [
 0.92,
-0.381
+0.38
 ],
 [
 0.93,
@@ -26883,845 +29860,41 @@
 ],
 [
 0.97,
-0.271
+0.269
 ],
 [
 0.98,
-0.269
+0.267
 ],
 [
 0.99,
-0.269
+0.267
 ],
 [
 1.0,
-0.269
+0.267
 ]
 ],
 "8uz6lh4O06U": [
 [
 0.01,
-1.1
+1.154
 ],
 [
 0.02,
-1.0
+1.077
 ],
 [
 0.03,
-1.0
+1.077
 ],
 [
 0.04,
-1.0
+1.077
 ],
 [
 0.05,
-1.0
-],
-[
-0.06,
-1.0
-],
-[
-0.07,
-1.0
-],
-[
-0.08,
-1.0
-],
-[
-0.09,
-1.0
-],
-[
-0.1,
-1.0
-],
-[
-0.11,
-0.9
-],
-[
-0.12,
-1.0
-],
-[
-0.13,
-1.0
-],
-[
-0.14,
-1.0
-],
-[
-0.15,
-1.0
-],
-[
-0.16,
-0.9
-],
-[
-0.17,
-0.8
-],
-[
-0.18,
-0.8
-],
-[
-0.19,
-0.8
-],
-[
-0.2,
-0.8
-],
-[
-0.21,
-0.7
-],
-[
-0.22,
-0.6
-],
-[
-0.23,
-0.7
-],
-[
-0.24,
-0.6
-],
-[
-0.25,
-0.6
-],
-[
-0.26,
-0.6
-],
-[
-0.27,
-0.6
-],
-[
-0.28,
-0.6
-],
-[
-0.29,
-0.6
-],
-[
-0.3,
-0.5
-],
-[
-0.31,
-0.5
-],
-[
-0.32,
-0.5
-],
-[
-0.33,
-0.5
-],
-[
-0.34,
-0.5
-],
-[
-0.35,
-0.5
-],
-[
-0.36,
-0.5
-],
-[
-0.37,
-0.5
-],
-[
-0.38,
-0.5
-],
-[
-0.39,
-0.5
-],
-[
-0.4,
-0.5
-],
-[
-0.41,
-0.5
-],
-[
-0.42,
-0.5
-],
-[
-0.43,
-0.5
-],
-[
-0.44,
-0.4
-],
-[
-0.45,
-0.4
-],
-[
-0.46,
-0.5
-],
-[
-0.47,
-0.5
-],
-[
-0.48,
-0.5
-],
-[
-0.49,
-0.5
-],
-[
-0.5,
-0.5
-],
-[
-0.51,
-0.5
-],
-[
-0.52,
-0.5
-],
-[
-0.53,
-0.5
-],
-[
-0.54,
-0.5
-],
-[
-0.55,
-0.5
-],
-[
-0.56,
-0.5
-],
-[
-0.57,
-0.5
-],
-[
-0.58,
-0.5
-],
-[
-0.59,
-0.5
-],
-[
-0.6,
-0.5
-],
-[
-0.61,
-0.5
-],
-[
-0.62,
-0.5
-],
-[
-0.63,
-0.5
-],
-[
-0.64,
-0.5
-],
-[
-0.65,
-0.5
-],
-[
-0.66,
-0.5
-],
-[
-0.67,
-0.5
-],
-[
-0.68,
-0.5
-],
-[
-0.69,
-0.5
-],
-[
-0.7,
-0.5
-],
-[
-0.71,
-0.5
-],
-[
-0.72,
-0.5
-],
-[
-0.73,
-0.5
-],
-[
-0.74,
-0.5
-],
-[
-0.75,
-0.6
-],
-[
-0.76,
-0.6
-],
-[
-0.77,
-0.6
-],
-[
-0.78,
-0.6
-],
-[
-0.79,
-0.6
-],
-[
-0.8,
-0.6
-],
-[
-0.81,
-0.6
-],
-[
-0.82,
-0.5
-],
-[
-0.83,
-0.5
-],
-[
-0.84,
-0.5
-],
-[
-0.85,
-0.5
-],
-[
-0.86,
-0.5
-],
-[
-0.87,
-0.5
-],
-[
-0.88,
-0.5
-],
-[
-0.89,
-0.5
-],
-[
-0.9,
-0.4
-],
-[
-0.91,
-0.3
-],
-[
-0.92,
-0.2
-],
-[
-0.93,
-0.2
-],
-[
-0.94,
-0.2
-],
-[
-0.95,
-0.2
-],
-[
-0.96,
-0.1
-],
-[
-0.97,
-0.1
-],
-[
-0.98,
-0.1
-],
-[
-0.99,
-0.1
-],
-[
-1.0,
-0.1
-]
-],
-"GyIRtDrrTFQ": [
-[
-0.01,
-1.072
-],
-[
-0.02,
-1.064
-],
-[
-0.03,
-1.04
-],
-[
-0.04,
-1.032
-],
-[
-0.05,
-1.03
-],
-[
-0.06,
-1.024
-],
-[
-0.07,
-1.024
-],
-[
-0.08,
-1.016
-],
-[
-0.09,
-0.96
-],
-[
-0.1,
-0.906
-],
-[
-0.11,
-0.885
-],
-[
-0.12,
-0.858
-],
-[
-0.13,
-0.85
-],
-[
-0.14,
-0.837
-],
-[
-0.15,
-0.826
-],
-[
-0.16,
-0.815
-],
-[
-0.17,
-0.796
-],
-[
-0.18,
-0.78
-],
-[
-0.19,
-0.767
-],
-[
-0.2,
-0.745
-],
-[
-0.21,
-0.74
-],
-[
-0.22,
-0.721
-],
-[
-0.23,
-0.694
-],
-[
-0.24,
-0.692
-],
-[
-0.25,
-0.686
-],
-[
-0.26,
-0.676
-],
-[
-0.27,
-0.676
-],
-[
-0.28,
-0.668
-],
-[
-0.29,
-0.673
-],
-[
-0.3,
-0.654
-],
-[
-0.31,
-0.635
-],
-[
-0.32,
-0.617
-],
-[
-0.33,
-0.611
-],
-[
-0.34,
-0.603
-],
-[
-0.35,
-0.595
-],
-[
-0.36,
-0.587
-],
-[
-0.37,
-0.574
-],
-[
-0.38,
-0.568
-],
-[
-0.39,
-0.571
-],
-[
-0.4,
-0.571
-],
-[
-0.41,
-0.568
-],
-[
-0.42,
-0.566
-],
-[
-0.43,
-0.566
-],
-[
-0.44,
-0.566
-],
-[
-0.45,
-0.55
-],
-[
-0.46,
-0.544
-],
-[
-0.47,
-0.539
-],
-[
-0.48,
-0.533
-],
-[
-0.49,
-0.525
-],
-[
-0.5,
-0.517
-],
-[
-0.51,
-0.517
-],
-[
-0.52,
-0.507
-],
-[
-0.53,
-0.496
-],
-[
-0.54,
-0.496
-],
-[
-0.55,
-0.493
-],
-[
-0.56,
-0.491
-],
-[
-0.57,
-0.488
-],
-[
-0.58,
-0.485
-],
-[
-0.59,
-0.483
-],
-[
-0.6,
-0.469
-],
-[
-0.61,
-0.458
-],
-[
-0.62,
-0.456
-],
-[
-0.63,
-0.453
-],
-[
-0.64,
-0.453
-],
-[
-0.65,
-0.453
-],
-[
-0.66,
-0.45
-],
-[
-0.67,
-0.456
-],
-[
-0.68,
-0.45
-],
-[
-0.69,
-0.453
-],
-[
-0.7,
-0.442
-],
-[
-0.71,
-0.429
-],
-[
-0.72,
-0.413
-],
-[
-0.73,
-0.41
-],
-[
-0.74,
-0.407
-],
-[
-0.75,
-0.402
-],
-[
-0.76,
-0.397
-],
-[
-0.77,
-0.4
-],
-[
-0.78,
-0.4
-],
-[
-0.79,
-0.394
-],
-[
-0.8,
-0.4
-],
-[
-0.81,
-0.4
-],
-[
-0.82,
-0.397
-],
-[
-0.83,
-0.391
-],
-[
-0.84,
-0.386
-],
-[
-0.85,
-0.383
-],
-[
-0.86,
-0.381
-],
-[
-0.87,
-0.375
-],
-[
-0.88,
-0.367
-],
-[
-0.89,
-0.365
-],
-[
-0.9,
-0.349
-],
-[
-0.91,
-0.343
-],
-[
-0.92,
-0.351
-],
-[
-0.93,
-0.34
-],
-[
-0.94,
-0.327
-],
-[
-0.95,
-0.284
-],
-[
-0.96,
-0.252
-],
-[
-0.97,
-0.209
-],
-[
-0.98,
-0.139
-],
-[
-0.99,
-0.113
-],
-[
-1.0,
-0.107
-]
-],
-"8_uGzQBbn4k": [
-[
-0.01,
-1.144
-],
-[
-0.02,
-1.119
-],
-[
-0.03,
-1.107
-],
-[
-0.04,
-1.089
-],
-[
-0.05,
-1.082
+1.077
 ],
 [
 0.06,
@@ -27729,2009 +29902,481 @@
 ],
 [
 0.07,
-1.071
+1.077
 ],
 [
 0.08,
-1.068
+1.077
 ],
 [
 0.09,
-1.066
+1.077
 ],
 [
 0.1,
-1.058
+1.077
 ],
 [
 0.11,
-1.057
+1.0
 ],
 [
 0.12,
-1.055
+1.077
 ],
 [
 0.13,
-1.049
+1.0
 ],
 [
 0.14,
-1.025
+1.0
 ],
 [
 0.15,
-1.019
+1.0
 ],
 [
 0.16,
-1.014
+0.923
 ],
 [
 0.17,
-1.01
+0.846
 ],
 [
 0.18,
-0.998
+0.846
 ],
 [
 0.19,
-0.987
+0.846
 ],
 [
 0.2,
-0.989
+0.846
 ],
 [
 0.21,
-0.98
-],
-[
-0.22,
-0.968
-],
-[
-0.23,
-0.954
-],
-[
-0.24,
-0.948
-],
-[
-0.25,
-0.948
-],
-[
-0.26,
-0.945
-],
-[
-0.27,
-0.937
-],
-[
-0.28,
-0.935
-],
-[
-0.29,
-0.924
-],
-[
-0.3,
-0.915
-],
-[
-0.31,
-0.904
-],
-[
-0.32,
-0.9
-],
-[
-0.33,
-0.9
-],
-[
-0.34,
-0.897
-],
-[
-0.35,
-0.896
-],
-[
-0.36,
-0.896
-],
-[
-0.37,
-0.894
-],
-[
-0.38,
-0.893
-],
-[
-0.39,
-0.891
-],
-[
-0.4,
-0.888
-],
-[
-0.41,
-0.886
-],
-[
-0.42,
-0.883
-],
-[
-0.43,
-0.882
-],
-[
-0.44,
-0.88
-],
-[
-0.45,
-0.883
-],
-[
-0.46,
-0.878
-],
-[
-0.47,
-0.874
-],
-[
-0.48,
-0.872
-],
-[
-0.49,
-0.87
-],
-[
-0.5,
-0.869
-],
-[
-0.51,
-0.866
-],
-[
-0.52,
-0.864
-],
-[
-0.53,
-0.864
-],
-[
-0.54,
-0.864
-],
-[
-0.55,
-0.863
-],
-[
-0.56,
-0.863
-],
-[
-0.57,
-0.859
-],
-[
-0.58,
-0.852
-],
-[
-0.59,
-0.848
-],
-[
-0.6,
-0.844
-],
-[
-0.61,
-0.842
-],
-[
-0.62,
-0.84
-],
-[
-0.63,
-0.84
-],
-[
-0.64,
-0.836
-],
-[
-0.65,
-0.833
-],
-[
-0.66,
-0.829
-],
-[
-0.67,
-0.828
-],
-[
-0.68,
-0.826
-],
-[
-0.69,
-0.823
-],
-[
-0.7,
-0.823
-],
-[
-0.71,
-0.82
-],
-[
-0.72,
-0.817
-],
-[
-0.73,
-0.817
-],
-[
-0.74,
-0.817
-],
-[
-0.75,
-0.817
-],
-[
-0.76,
-0.817
-],
-[
-0.77,
-0.818
-],
-[
-0.78,
-0.818
-],
-[
-0.79,
-0.815
-],
-[
-0.8,
-0.817
-],
-[
-0.81,
-0.807
-],
-[
-0.82,
-0.793
-],
-[
-0.83,
-0.784
-],
-[
-0.84,
-0.776
-],
-[
-0.85,
-0.768
-],
-[
-0.86,
-0.766
-],
-[
-0.87,
-0.765
-],
-[
-0.88,
-0.763
-],
-[
-0.89,
-0.763
-],
-[
-0.9,
-0.741
-],
-[
-0.91,
-0.662
-],
-[
-0.92,
-0.572
-],
-[
-0.93,
-0.501
-],
-[
-0.94,
-0.471
-],
-[
-0.95,
-0.423
-],
-[
-0.96,
-0.351
-],
-[
-0.97,
-0.291
-],
-[
-0.98,
-0.248
-],
-[
-0.99,
-0.248
-],
-[
-1.0,
-0.248
-]
-],
-"Nj80CfJd65c": [
-[
-0.01,
-1.114
-],
-[
-0.02,
-1.103
-],
-[
-0.03,
-1.079
-],
-[
-0.04,
-1.07
-],
-[
-0.05,
-1.064
-],
-[
-0.06,
-1.055
-],
-[
-0.07,
-1.044
-],
-[
-0.08,
-1.042
-],
-[
-0.09,
-1.046
-],
-[
-0.1,
-1.038
-],
-[
-0.11,
-1.038
-],
-[
-0.12,
-1.033
-],
-[
-0.13,
-1.013
-],
-[
-0.14,
-0.982
-],
-[
-0.15,
-0.956
-],
-[
-0.16,
-0.93
-],
-[
-0.17,
-0.914
-],
-[
-0.18,
-0.908
-],
-[
-0.19,
-0.895
-],
-[
-0.2,
-0.888
-],
-[
-0.21,
-0.873
-],
-[
-0.22,
-0.864
-],
-[
-0.23,
-0.857
-],
-[
-0.24,
-0.855
-],
-[
-0.25,
-0.853
-],
-[
-0.26,
-0.844
-],
-[
-0.27,
-0.815
-],
-[
-0.28,
-0.815
-],
-[
-0.29,
-0.798
-],
-[
-0.3,
-0.774
-],
-[
-0.31,
 0.769
 ],
 [
-0.32,
-0.765
-],
-[
-0.33,
-0.765
-],
-[
-0.34,
-0.763
-],
-[
-0.35,
-0.763
-],
-[
-0.36,
-0.762
-],
-[
-0.37,
-0.739
-],
-[
-0.38,
-0.736
-],
-[
-0.39,
-0.734
-],
-[
-0.4,
-0.728
-],
-[
-0.41,
-0.721
-],
-[
-0.42,
-0.721
-],
-[
-0.43,
-0.717
-],
-[
-0.44,
-0.717
-],
-[
-0.45,
-0.697
-],
-[
-0.46,
-0.69
-],
-[
-0.47,
-0.688
-],
-[
-0.48,
-0.684
-],
-[
-0.49,
-0.684
-],
-[
-0.5,
-0.675
-],
-[
-0.51,
-0.675
-],
-[
-0.52,
-0.677
-],
-[
-0.53,
-0.668
-],
-[
-0.54,
-0.67
-],
-[
-0.55,
-0.668
-],
-[
-0.56,
-0.664
-],
-[
-0.57,
-0.662
-],
-[
-0.58,
-0.659
-],
-[
-0.59,
-0.659
-],
-[
-0.6,
-0.655
-],
-[
-0.61,
-0.651
-],
-[
-0.62,
-0.65
-],
-[
-0.63,
-0.64
-],
-[
-0.64,
-0.633
-],
-[
-0.65,
-0.627
-],
-[
-0.66,
-0.627
-],
-[
-0.67,
-0.629
-],
-[
-0.68,
-0.624
-],
-[
-0.69,
-0.622
-],
-[
-0.7,
-0.622
-],
-[
-0.71,
-0.62
-],
-[
-0.72,
-0.62
-],
-[
-0.73,
-0.62
-],
-[
-0.74,
-0.618
-],
-[
-0.75,
-0.613
-],
-[
-0.76,
-0.609
-],
-[
-0.77,
-0.609
-],
-[
-0.78,
-0.611
-],
-[
-0.79,
-0.607
-],
-[
-0.8,
-0.604
-],
-[
-0.81,
-0.607
-],
-[
-0.82,
-0.604
-],
-[
-0.83,
-0.589
-],
-[
-0.84,
-0.573
-],
-[
-0.85,
-0.571
-],
-[
-0.86,
-0.567
-],
-[
-0.87,
-0.561
-],
-[
-0.88,
-0.56
-],
-[
-0.89,
-0.56
-],
-[
-0.9,
-0.547
-],
-[
-0.91,
-0.523
-],
-[
-0.92,
-0.459
-],
-[
-0.93,
-0.391
-],
-[
-0.94,
-0.354
-],
-[
-0.95,
-0.292
-],
-[
-0.96,
-0.224
-],
-[
-0.97,
-0.184
-],
-[
-0.98,
-0.136
-],
-[
-0.99,
-0.136
-],
-[
-1.0,
-0.136
-]
-],
-"VEXEFZqElpw": [
-[
-0.01,
-1.155
-],
-[
-0.02,
-1.136
-],
-[
-0.03,
-1.116
-],
-[
-0.04,
-1.092
-],
-[
-0.05,
-1.085
-],
-[
-0.06,
-1.078
-],
-[
-0.07,
-1.069
-],
-[
-0.08,
-1.063
-],
-[
-0.09,
-1.056
-],
-[
-0.1,
-1.052
-],
-[
-0.11,
-1.048
-],
-[
-0.12,
-1.048
-],
-[
-0.13,
-1.031
-],
-[
-0.14,
-1.019
-],
-[
-0.15,
-1.011
-],
-[
-0.16,
-1.008
-],
-[
-0.17,
-1.002
-],
-[
-0.18,
-0.991
-],
-[
-0.19,
-0.978
-],
-[
-0.2,
-0.967
-],
-[
-0.21,
-0.961
-],
-[
 0.22,
-0.953
-],
-[
-0.23,
-0.942
-],
-[
-0.24,
-0.926
-],
-[
-0.25,
-0.919
-],
-[
-0.26,
-0.917
-],
-[
-0.27,
-0.909
-],
-[
-0.28,
-0.901
-],
-[
-0.29,
-0.892
-],
-[
-0.3,
-0.884
-],
-[
-0.31,
-0.872
-],
-[
-0.32,
-0.865
-],
-[
-0.33,
-0.862
-],
-[
-0.34,
-0.861
-],
-[
-0.35,
-0.856
-],
-[
-0.36,
-0.855
-],
-[
-0.37,
-0.847
-],
-[
-0.38,
-0.845
-],
-[
-0.39,
-0.837
-],
-[
-0.4,
-0.836
-],
-[
-0.41,
-0.836
-],
-[
-0.42,
-0.834
-],
-[
-0.43,
-0.833
-],
-[
-0.44,
-0.831
-],
-[
-0.45,
-0.831
-],
-[
-0.46,
-0.825
-],
-[
-0.47,
-0.823
-],
-[
-0.48,
-0.818
-],
-[
-0.49,
-0.82
-],
-[
-0.5,
-0.82
-],
-[
-0.51,
-0.82
-],
-[
-0.52,
-0.818
-],
-[
-0.53,
-0.818
-],
-[
-0.54,
-0.815
-],
-[
-0.55,
-0.809
-],
-[
-0.56,
-0.809
-],
-[
-0.57,
-0.807
-],
-[
-0.58,
-0.806
-],
-[
-0.59,
-0.804
-],
-[
-0.6,
-0.804
-],
-[
-0.61,
-0.803
-],
-[
-0.62,
-0.8
-],
-[
-0.63,
-0.793
-],
-[
-0.64,
-0.79
-],
-[
-0.65,
-0.789
-],
-[
-0.66,
-0.789
-],
-[
-0.67,
-0.789
-],
-[
-0.68,
-0.786
-],
-[
-0.69,
-0.784
-],
-[
-0.7,
-0.786
-],
-[
-0.71,
-0.786
-],
-[
-0.72,
-0.784
-],
-[
-0.73,
-0.784
-],
-[
-0.74,
-0.781
-],
-[
-0.75,
-0.776
-],
-[
-0.76,
-0.776
-],
-[
-0.77,
-0.776
-],
-[
-0.78,
-0.773
-],
-[
-0.79,
-0.767
-],
-[
-0.8,
-0.759
-],
-[
-0.81,
-0.747
-],
-[
-0.82,
-0.735
-],
-[
-0.83,
-0.731
-],
-[
-0.84,
-0.726
-],
-[
-0.85,
-0.725
-],
-[
-0.86,
-0.723
-],
-[
-0.87,
-0.723
-],
-[
-0.88,
-0.723
-],
-[
-0.89,
-0.703
-],
-[
-0.9,
-0.634
-],
-[
-0.91,
-0.568
-],
-[
-0.92,
-0.529
-],
-[
-0.93,
-0.485
-],
-[
-0.94,
-0.422
-],
-[
-0.95,
-0.357
-],
-[
-0.96,
-0.288
-],
-[
-0.97,
-0.229
-],
-[
-0.98,
-0.174
-],
-[
-0.99,
-0.174
-],
-[
-1.0,
-0.172
-]
-],
-"I5uXwKxzuUs": [
-[
-0.01,
-1.247
-],
-[
-0.02,
-1.232
-],
-[
-0.03,
-1.205
-],
-[
-0.04,
-1.188
-],
-[
-0.05,
-1.179
-],
-[
-0.06,
-1.16
-],
-[
-0.07,
-1.157
-],
-[
-0.08,
-1.138
-],
-[
-0.09,
-1.131
-],
-[
-0.1,
-1.124
-],
-[
-0.11,
-1.124
-],
-[
-0.12,
-1.114
-],
-[
-0.13,
-1.111
-],
-[
-0.14,
-1.103
-],
-[
-0.15,
-1.098
-],
-[
-0.16,
-1.09
-],
-[
-0.17,
-1.072
-],
-[
-0.18,
-1.055
-],
-[
-0.19,
-1.037
-],
-[
-0.2,
-1.013
-],
-[
-0.21,
-0.991
-],
-[
-0.22,
-0.965
-],
-[
-0.23,
-0.928
-],
-[
-0.24,
-0.908
-],
-[
-0.25,
-0.891
-],
-[
-0.26,
-0.873
-],
-[
-0.27,
-0.856
-],
-[
-0.28,
-0.847
-],
-[
-0.29,
-0.834
-],
-[
-0.3,
-0.812
-],
-[
-0.31,
-0.804
-],
-[
-0.32,
-0.797
-],
-[
-0.33,
-0.793
-],
-[
-0.34,
-0.78
-],
-[
-0.35,
-0.766
-],
-[
-0.36,
-0.747
-],
-[
-0.37,
-0.74
-],
-[
-0.38,
-0.738
-],
-[
-0.39,
-0.729
-],
-[
-0.4,
-0.716
-],
-[
-0.41,
-0.701
-],
-[
-0.42,
 0.692
 ],
 [
-0.43,
-0.686
-],
-[
-0.44,
-0.684
-],
-[
-0.45,
-0.683
-],
-[
-0.46,
-0.673
-],
-[
-0.47,
-0.664
-],
-[
-0.48,
-0.659
-],
-[
-0.49,
-0.653
-],
-[
-0.5,
-0.644
-],
-[
-0.51,
-0.638
-],
-[
-0.52,
-0.633
-],
-[
-0.53,
-0.633
-],
-[
-0.54,
-0.627
-],
-[
-0.55,
-0.622
-],
-[
-0.56,
-0.618
-],
-[
-0.57,
-0.613
-],
-[
-0.58,
-0.611
-],
-[
-0.59,
-0.607
-],
-[
-0.6,
-0.605
-],
-[
-0.61,
-0.603
-],
-[
-0.62,
-0.603
-],
-[
-0.63,
-0.602
-],
-[
-0.64,
-0.602
-],
-[
-0.65,
-0.6
-],
-[
-0.66,
-0.6
-],
-[
-0.67,
-0.596
-],
-[
-0.68,
-0.587
-],
-[
-0.69,
-0.59
-],
-[
-0.7,
-0.589
-],
-[
-0.71,
-0.585
-],
-[
-0.72,
-0.583
-],
-[
-0.73,
-0.583
-],
-[
-0.74,
-0.583
-],
-[
-0.75,
-0.589
-],
-[
-0.76,
-0.587
-],
-[
-0.77,
-0.585
-],
-[
-0.78,
-0.585
-],
-[
-0.79,
-0.568
-],
-[
-0.8,
-0.546
-],
-[
-0.81,
-0.528
-],
-[
-0.82,
-0.52
-],
-[
-0.83,
-0.504
-],
-[
-0.84,
-0.483
-],
-[
-0.85,
-0.454
-],
-[
-0.86,
-0.426
-],
-[
-0.87,
-0.408
-],
-[
-0.88,
-0.393
-],
-[
-0.89,
-0.386
-],
-[
-0.9,
-0.369
-],
-[
-0.91,
-0.352
-],
-[
-0.92,
-0.341
-],
-[
-0.93,
-0.321
-],
-[
-0.94,
-0.303
-],
-[
-0.95,
-0.29
-],
-[
-0.96,
-0.275
-],
-[
-0.97,
-0.21
-],
-[
-0.98,
-0.207
-],
-[
-0.99,
-0.207
-],
-[
-1.0,
-0.207
-]
-],
-"95g6q9HMUPc": [
-[
-0.01,
-1.166
-],
-[
-0.02,
-1.143
-],
-[
-0.03,
-1.132
-],
-[
-0.04,
-1.11
-],
-[
-0.05,
-1.093
-],
-[
-0.06,
-1.08
-],
-[
-0.07,
-1.074
-],
-[
-0.08,
-1.07
-],
-[
-0.09,
-1.067
-],
-[
-0.1,
-1.056
-],
-[
-0.11,
-1.061
-],
-[
-0.12,
-1.061
-],
-[
-0.13,
-1.045
-],
-[
-0.14,
-1.036
-],
-[
-0.15,
-1.02
-],
-[
-0.16,
-1.01
-],
-[
-0.17,
-1.004
-],
-[
-0.18,
-0.996
-],
-[
-0.19,
-0.99
-],
-[
-0.2,
-0.977
-],
-[
-0.21,
-0.96
-],
-[
-0.22,
-0.941
-],
-[
 0.23,
-0.936
+0.769
 ],
 [
 0.24,
-0.926
-],
-[
-0.25,
-0.92
-],
-[
-0.26,
-0.913
-],
-[
-0.27,
-0.909
-],
-[
-0.28,
-0.897
-],
-[
-0.29,
-0.884
-],
-[
-0.3,
-0.87
-],
-[
-0.31,
-0.863
-],
-[
-0.32,
-0.857
-],
-[
-0.33,
-0.852
-],
-[
-0.34,
-0.85
-],
-[
-0.35,
-0.85
-],
-[
-0.36,
-0.848
-],
-[
-0.37,
-0.842
-],
-[
-0.38,
-0.838
-],
-[
-0.39,
-0.831
-],
-[
-0.4,
-0.828
-],
-[
-0.41,
-0.822
-],
-[
-0.42,
-0.819
-],
-[
-0.43,
-0.818
-],
-[
-0.44,
-0.813
-],
-[
-0.45,
-0.81
-],
-[
-0.46,
-0.807
-],
-[
-0.47,
-0.807
-],
-[
-0.48,
-0.805
-],
-[
-0.49,
-0.805
-],
-[
-0.5,
-0.805
-],
-[
-0.51,
-0.803
-],
-[
-0.52,
-0.803
-],
-[
-0.53,
-0.803
-],
-[
-0.54,
-0.802
-],
-[
-0.55,
-0.799
-],
-[
-0.56,
-0.793
-],
-[
-0.57,
-0.79
-],
-[
-0.58,
-0.789
-],
-[
-0.59,
-0.786
-],
-[
-0.6,
-0.786
-],
-[
-0.61,
-0.784
-],
-[
-0.62,
-0.78
-],
-[
-0.63,
-0.773
-],
-[
-0.64,
-0.77
-],
-[
-0.65,
-0.763
-],
-[
-0.66,
-0.758
-],
-[
-0.67,
-0.757
-],
-[
-0.68,
-0.755
-],
-[
-0.69,
-0.752
-],
-[
-0.7,
-0.754
-],
-[
-0.71,
-0.754
-],
-[
-0.72,
-0.755
-],
-[
-0.73,
-0.75
-],
-[
-0.74,
-0.744
-],
-[
-0.75,
-0.735
-],
-[
-0.76,
-0.735
-],
-[
-0.77,
-0.734
-],
-[
-0.78,
-0.731
-],
-[
-0.79,
-0.731
-],
-[
-0.8,
-0.731
-],
-[
-0.81,
-0.727
-],
-[
-0.82,
-0.713
-],
-[
-0.83,
-0.708
-],
-[
-0.84,
-0.705
-],
-[
-0.85,
-0.702
-],
-[
-0.86,
-0.699
-],
-[
-0.87,
-0.698
-],
-[
-0.88,
-0.695
-],
-[
-0.89,
 0.692
 ],
 [
+0.25,
+0.692
+],
+[
+0.26,
+0.692
+],
+[
+0.27,
+0.692
+],
+[
+0.28,
+0.692
+],
+[
+0.29,
+0.692
+],
+[
+0.3,
+0.615
+],
+[
+0.31,
+0.615
+],
+[
+0.32,
+0.615
+],
+[
+0.33,
+0.538
+],
+[
+0.34,
+0.538
+],
+[
+0.35,
+0.538
+],
+[
+0.36,
+0.538
+],
+[
+0.37,
+0.538
+],
+[
+0.38,
+0.538
+],
+[
+0.39,
+0.538
+],
+[
+0.4,
+0.538
+],
+[
+0.41,
+0.538
+],
+[
+0.42,
+0.538
+],
+[
+0.43,
+0.538
+],
+[
+0.44,
+0.461
+],
+[
+0.45,
+0.461
+],
+[
+0.46,
+0.538
+],
+[
+0.47,
+0.538
+],
+[
+0.48,
+0.538
+],
+[
+0.49,
+0.538
+],
+[
+0.5,
+0.538
+],
+[
+0.51,
+0.538
+],
+[
+0.52,
+0.538
+],
+[
+0.53,
+0.538
+],
+[
+0.54,
+0.538
+],
+[
+0.55,
+0.538
+],
+[
+0.56,
+0.538
+],
+[
+0.57,
+0.538
+],
+[
+0.58,
+0.538
+],
+[
+0.59,
+0.538
+],
+[
+0.6,
+0.538
+],
+[
+0.61,
+0.538
+],
+[
+0.62,
+0.538
+],
+[
+0.63,
+0.538
+],
+[
+0.64,
+0.538
+],
+[
+0.65,
+0.538
+],
+[
+0.66,
+0.538
+],
+[
+0.67,
+0.538
+],
+[
+0.68,
+0.538
+],
+[
+0.69,
+0.538
+],
+[
+0.7,
+0.538
+],
+[
+0.71,
+0.538
+],
+[
+0.72,
+0.538
+],
+[
+0.73,
+0.538
+],
+[
+0.74,
+0.538
+],
+[
+0.75,
+0.615
+],
+[
+0.76,
+0.615
+],
+[
+0.77,
+0.615
+],
+[
+0.78,
+0.615
+],
+[
+0.79,
+0.615
+],
+[
+0.8,
+0.615
+],
+[
+0.81,
+0.615
+],
+[
+0.82,
+0.538
+],
+[
+0.83,
+0.538
+],
+[
+0.84,
+0.538
+],
+[
+0.85,
+0.538
+],
+[
+0.86,
+0.538
+],
+[
+0.87,
+0.615
+],
+[
+0.88,
+0.615
+],
+[
+0.89,
+0.615
+],
+[
 0.9,
-0.683
+0.538
 ],
 [
 0.91,
-0.648
+0.308
 ],
 [
 0.92,
-0.618
+0.154
 ],
 [
 0.93,
-0.575
+0.154
 ],
 [
 0.94,
-0.547
+0.154
 ],
 [
 0.95,
-0.502
+0.154
 ],
 [
 0.96,
-0.425
+0.077
 ],
 [
 0.97,
-0.318
+0.077
 ],
 [
 0.98,
-0.259
+0.077
 ],
 [
 0.99,
-0.252
+0.077
 ],
 [
 1.0,
-0.252
+0.077
 ]
 ]
 },
 "ypp": {
-"subscribers": 100,
+"subscribers": 103,
 "subscribers_needed": 1000,
-"watch_hours_365d": 8.8,
+"watch_hours_365d": 9.3,
 "watch_hours_needed": 4000,
-"shorts_views_90d": 57595,
+"shorts_views_90d": 59326,
 "shorts_views_needed": 10000000,
 "analytics_live": true,
-"analytics_through": "2026-11-30"
+"analytics_through": "2026-12-01"
 },
 "budget": {
 "elevenlabs": {
 "tier": "starter",
-"used": 6948,
+"used": 7144,
 "limit": 31496,
 "resets": "2026-12-09"
 }
 },
 "comments": [
+{
+"video": "_kXSvaAUtLw",
+"title": "Can you name this Pokémon from its sound? (Legendary Pokémon) · Ep. 118 #shorts",
+"author": "@playitbyearquiz",
+"text": "How many points did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-04T13:55:42Z"
+},
+{
+"video": "14afFNQC0w8",
+"title": "Name 7 Pokémon from their sounds (Water-type Pokémon) #shorts",
+"author": "@Yeet123handle2",
+"text": "7/7!",
+"likes": 0,
+"at": "2026-12-04T07:19:45Z"
+},
+{
+"video": "AJQqXn3wbHE",
+"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
+"author": "@GabrielGraceGaming",
+"text": "5",
+"likes": 0,
+"at": "2026-12-04T04:47:54Z"
+},
+{
+"video": "AJQqXn3wbHE",
+"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
+"author": "@playitbyearquiz",
+"text": "How many did you get? Drop your score 👇",
+"likes": 1,
+"at": "2026-12-04T01:58:30Z"
+},
+{
+"video": "14afFNQC0w8",
+"title": "Name 7 Pokémon from their sounds (Water-type Pokémon) #shorts",
+"author": "@playitbyearquiz",
+"text": "How many did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-03T22:55:53Z"
+},
+{
+"video": "8EKaklkMKZ4",
+"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
+"author": "@Recorders-forever",
+"text": "All",
+"likes": 0,
+"at": "2026-12-03T21:42:29Z"
+},
+{
+"video": "Dx1WVJ6gSdE",
+"title": "Name 5 Pokémon from their shadows #shorts",
+"author": "@playitbyearquiz",
+"text": "How many did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-03T20:58:02Z"
+},
+{
+"video": "QX2EEFXi8L4",
+"title": "Name 7 Pokémon from their sounds (Psychic-type Pokémon) #shorts",
+"author": "@playitbyearquiz",
+"text": "How many did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-03T18:20:34Z"
+},
+{
+"video": "G23pvFlZZtk",
+"title": "Only real fans know this Pokémon by its sound (Starter Pokémon) · Ep. 117 #shorts",
+"author": "@playitbyearquiz",
+"text": "How many points did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-03T16:56:29Z"
+},
+{
+"video": "VPzTasOW2JE",
+"title": "Only 1% of fans can name this Pokémon by its sound (Electric-type Pokémon) · Ep. 116 #shorts",
+"author": "@playitbyearquiz",
+"text": "How many points did you get? Drop your score 👇",
+"likes": 0,
+"at": "2026-12-03T13:58:24Z"
+},
 {
 "video": "jQuDZTXKA2s",
 "title": "Pokémon or dinosaur? Only real fans get 5/5 #shorts",
@@ -29921,7 +30566,7 @@
 "title": "Only 1% of fans can name this Pokémon by its sound (Grass-type Pokémon) · Ep. 112 #shorts",
 "author": "@playitbyearquiz",
 "text": "How many points did you get? Drop your score 👇",
-"likes": 0,
+"likes": 1,
 "at": "2026-12-01T13:48:37Z"
 },
 {
@@ -30019,118 +30664,6 @@
 "text": "How many points did you get? Drop your score 👇",
 "likes": 0,
 "at": "2026-11-30T13:48:54Z"
-},
-{
-"video": "af8EcQKMT4M",
-"title": "Name 3 Pokémon from their Pokédex entries #shorts",
-"author": "@Yori.d.eepynovafox",
-"text": "3",
-"likes": 0,
-"at": "2026-11-30T04:01:42Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@MatooHimself",
-"text": "pie loss win 😭😭😭",
-"likes": 0,
-"at": "2026-11-30T03:17:24Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@AdlarptheRayquaza",
-"text": "All",
-"likes": 0,
-"at": "2026-11-30T03:09:26Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@CarbonPip",
-"text": "5/5, knowing all pokemon names by heart makes this too easy",
-"likes": 1,
-"at": "2026-11-30T02:36:09Z"
-},
-{
-"video": "ioMMyUkbcWc",
-"title": "Pokémon or IKEA? Only real fans get 5/5 #shorts",
-"author": "@playitbyearquiz",
-"text": "How many did you get? Drop your score 👇",
-"likes": 0,
-"at": "2026-11-30T01:48:15Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@Berryjuicedrinker",
-"text": "5/5 I know some medicines on here and pokemon so I can make the medicine into pokemon  :]",
-"likes": 0,
-"at": "2026-11-30T01:37:03Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@PeytonEagle-s5r",
-"text": "Me only knowing this because I know which ones are Pokemon😎",
-"likes": 1,
-"at": "2026-11-30T00:59:52Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@azurelake1994",
-"text": "5/5 and I didn't know any medicines. I just know Pokemon",
-"likes": 0,
-"at": "2026-11-30T00:55:58Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@notMinecraftSteve",
-"text": "I love how excited the voice sounds when it says medicine",
-"likes": 1,
-"at": "2026-11-30T00:23:34Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@Stevangamer87",
-"text": "I got all correct",
-"likes": 0,
-"at": "2026-11-30T00:21:40Z"
-},
-{
-"video": "af8EcQKMT4M",
-"title": "Name 3 Pokémon from their Pokédex entries #shorts",
-"author": "@meng867",
-"text": "All😊",
-"likes": 0,
-"at": "2026-11-29T23:59:36Z"
-},
-{
-"video": "MCJzcwzwHm4",
-"title": "Pokémon or medicine? Only real fans get 5/5 #shorts",
-"author": "@playitbyearquiz",
-"text": "How many did you get? Drop your score 👇",
-"likes": 0,
-"at": "2026-11-29T22:48:30Z"
-},
-{
-"video": "af8EcQKMT4M",
-"title": "Name 3 Pokémon from their Pokédex entries #shorts",
-"author": "@playitbyearquiz",
-"text": "How many did you get? Drop your score 👇",
-"likes": 0,
-"at": "2026-11-29T20:47:46Z"
-},
-{
-"video": "fhzghhE-WLw",
-"title": "Can you name this Pokémon from its sound? (Ghost-type Pokémon) · Ep. 109 #shorts",
-"author": "@playitbyearquiz",
-"text": "How many points did you get? Drop your score 👇",
-"likes": 0,
-"at": "2026-11-29T18:48:26Z"
 }
 ],
 "experiments": {
@@ -30473,6 +31006,39 @@
 },
 "chip": {
 "points_ladder": "false"
+}
+}
+},
+{
+"id": "motion",
+"parallel": true,
+"metric": "views7d",
+"min_n": 8,
+"max_n": 16,
+"question": "Calm scenes, or lively (push-in, pulsing disc, countdown number, punch on the reveal)?",
+"variants": {
+"calm": {
+"motion": "calm"
+},
+"lively": {
+"motion": "lively"
+}
+}
+},
+{
+"id": "rapidmotion",
+"format": "rapid",
+"parallel": true,
+"metric": "views7d",
+"min_n": 8,
+"max_n": 16,
+"question": "Rapid-fire: calm scenes, or lively (push-in, pulsing disc, countdown number, punch on the reveal)?",
+"variants": {
+"calm": {
+"motion": "calm"
+},
+"lively": {
+"motion": "lively"
 }
 }
 },
@@ -31246,8 +31812,8 @@
 "thumb": {
 "sil": {
 "n": 4,
-"avp": 26.674999999999997,
-"views": 103.0,
+"avp": 26.45,
+"views": 103.25,
 "subs": 0.5,
 "metric": "views7d",
 "score": 95.25,
@@ -31284,15 +31850,15 @@
 "title": {
 "question": {
 "n": 1,
-"avp": 64.6266519917042,
-"views": 178.84498170658162,
+"avp": 64.55283594422636,
+"views": 179.41519039592728,
 "subs": 0.0,
 "metric": "avp",
-"score": 64.6266519917042,
+"score": 64.55283594422636,
 "packs": {
 "pokemon": {
 "n": 1,
-"score": 64.6266519917042
+"score": 64.55283594422636
 }
 }
 },
@@ -31311,16 +31877,16 @@
 }
 },
 "only1": {
-"n": 0,
-"avp": null,
-"views": null,
-"subs": null,
+"n": 2,
+"avp": 68.44918989288998,
+"views": 325.5584222299961,
+"subs": 0.5,
 "metric": "avp",
-"score": null,
+"score": 68.44918989288998,
 "packs": {
 "pokemon": {
-"n": 0,
-"score": null
+"n": 2,
+"score": 68.44918989288998
 }
 }
 }
@@ -31645,30 +32211,31 @@
 },
 "rapidtail": {
 "spoken": {
-"n": 27,
-"avp": 59.10293860333813,
-"views": 579.8850700417493,
-"subs": 0.37037037037037035,
+"n": 28,
+"avp": 58.73230411541996,
+"views": 599.4255513483213,
+"subs": 0.35714285714285715,
 "metric": "avp",
-"score": 59.46577696089547,
+"score": 59.130770972296105,
 "balanced_on": [
 "icon",
 "known"
 ],
 "packs": {
 "pokemon": {
-"n": 27,
-"score": 59.46577696089547
+"n": 28,
+"score": 59.130770972296105
 }
-}
+},
+"rel": 1.002
 },
 "loop": {
 "n": 11,
-"avp": 58.864065933008106,
-"views": 731.8306920808012,
+"avp": 58.796394483086466,
+"views": 748.5003699091831,
 "subs": 1.2727272727272727,
 "metric": "avp",
-"score": 58.90859722387978,
+"score": 58.842386943072285,
 "balanced_on": [
 "icon",
 "known"
@@ -31676,19 +32243,20 @@
 "packs": {
 "pokemon": {
 "n": 11,
-"score": 58.90859722387978
+"score": 58.842386943072285
 }
-}
+},
+"rel": 0.998
 }
 },
 "rapidvoice": {
 "coral": {
 "n": 11,
-"avp": 58.58760054306943,
-"views": 527.7335882436523,
+"avp": 58.769639504939576,
+"views": 544.8505007140703,
 "subs": 0.2727272727272727,
 "metric": "avp",
-"score": 59.09378918545626,
+"score": 59.222593321796154,
 "balanced_on": [
 "icon",
 "known"
@@ -31696,29 +32264,29 @@
 "packs": {
 "pokemon": {
 "n": 11,
-"score": 59.09378918545626
+"score": 59.222593321796154
 }
 },
-"rel": 0.992
+"rel": 0.999
 },
 "liam": {
-"n": 14,
-"avp": 60.02608121189587,
-"views": 741.3510766896691,
-"subs": 0.7857142857142857,
+"n": 15,
+"avp": 59.13666117772719,
+"views": 751.9949302005207,
+"subs": 0.7333333333333333,
 "metric": "avp",
-"score": 60.09137877482474,
+"score": 59.39644510921254,
 "balanced_on": [
 "icon",
 "known"
 ],
 "packs": {
 "pokemon": {
-"n": 14,
-"score": 60.09137877482474
+"n": 15,
+"score": 59.39644510921254
 }
 },
-"rel": 1.008
+"rel": 1.001
 }
 },
 "hints": {
@@ -31761,12 +32329,12 @@
 },
 "order": {
 "cry": {
-"n": 12,
-"avp": 77.31424614601188,
-"views": 402.83224976201336,
-"subs": 0.3333333333333333,
+"n": 14,
+"avp": 75.38372729915828,
+"views": 408.8935397927483,
+"subs": 0.35714285714285715,
 "metric": "avp",
-"score": 79.30060064224499,
+"score": 77.84100884390146,
 "balanced_on": [
 "deep|liam",
 "icon|liam",
@@ -31774,18 +32342,18 @@
 ],
 "packs": {
 "pokemon": {
-"n": 12,
-"score": 79.30060064224499
+"n": 14,
+"score": 77.84100884390146
 }
 }
 },
 "dex": {
 "n": 13,
-"avp": 72.63727364588225,
-"views": 964.7199477140827,
+"avp": 72.38836178104611,
+"views": 980.3846186364741,
 "subs": 0.46153846153846156,
 "metric": "avp",
-"score": 70.60416615024214,
+"score": 70.5301851700077,
 "balanced_on": [
 "deep|liam",
 "icon|liam",
@@ -31794,80 +32362,180 @@
 "packs": {
 "pokemon": {
 "n": 13,
-"score": 70.60416615024214
+"score": 70.5301851700077
 }
 }
 }
 },
 "voice2": {
 "liam": {
-"n": 1,
-"avp": 92.00435571687841,
-"views": 345.9459459459459,
-"subs": 0.0,
+"n": 2,
+"avp": 83.17328834978363,
+"views": 350.05726549824976,
+"subs": 0.5,
 "metric": "avp",
-"score": 92.00435571687841,
+"score": 83.17328834978363,
+"balanced_on": [
+"deep",
+"known"
+],
 "packs": {
 "pokemon": {
-"n": 1,
-"score": 92.00435571687841
+"n": 2,
+"score": 83.17328834978363
 }
 }
 },
 "ash": {
-"n": 1,
-"avp": 94.84718693284938,
-"views": 390.35,
+"n": 2,
+"avp": 76.39093844347535,
+"views": 436.3596886741814,
 "subs": 0.0,
 "metric": "avp",
-"score": 94.84718693284938,
+"score": 76.39093844347535,
+"balanced_on": [
+"deep",
+"known"
+],
 "packs": {
 "pokemon": {
-"n": 1,
-"score": 94.84718693284938
+"n": 2,
+"score": 76.39093844347535
 }
 }
 }
 },
 "ladder2": {
 "dots": {
-"n": 1,
-"avp": 94.84718693284938,
-"views": 390.35,
+"n": 2,
+"avp": 76.39093844347535,
+"views": 436.3596886741814,
 "subs": 0.0,
 "metric": "avp",
-"score": 94.84718693284938,
+"score": 76.39093844347535,
+"balanced_on": [
+"deep",
+"known"
+],
 "packs": {
 "pokemon": {
-"n": 1,
-"score": 94.84718693284938
+"n": 2,
+"score": 76.39093844347535
 }
 }
 },
 "chip": {
-"n": 1,
-"avp": 92.00435571687841,
-"views": 345.9459459459459,
-"subs": 0.0,
+"n": 2,
+"avp": 83.17328834978363,
+"views": 350.05726549824976,
+"subs": 0.5,
 "metric": "avp",
-"score": 92.00435571687841,
+"score": 83.17328834978363,
+"balanced_on": [
+"deep",
+"known"
+],
 "packs": {
 "pokemon": {
-"n": 1,
-"score": 92.00435571687841
+"n": 2,
+"score": 83.17328834978363
 }
 }
+}
+},
+"motion": {
+"calm": {
+"n": 0,
+"avp": null,
+"views": null,
+"subs": null,
+"metric": "views7d",
+"score": null,
+"packs": {}
+},
+"lively": {
+"n": 0,
+"avp": null,
+"views": null,
+"subs": null,
+"metric": "views7d",
+"score": null,
+"packs": {}
+}
+},
+"rapidmotion": {
+"calm": {
+"n": 0,
+"avp": null,
+"views": null,
+"subs": null,
+"metric": "views7d",
+"score": null,
+"packs": {}
+},
+"lively": {
+"n": 0,
+"avp": null,
+"views": null,
+"subs": null,
+"metric": "views7d",
+"score": null,
+"packs": {}
 }
 }
 }
 }
 },
 "formats": {
+"ladder": {
+"n": 54,
+"median_views": 598.0,
+"avp": 71.7,
+"fitness": 1.0,
+"slot": "short",
+"mech": "ladder",
+"cue": "sound",
+"twist": "none",
+"label": "Name that Pokémon (hints)"
+},
+"or-medicine-rm": {
+"n": 3,
+"median_views": 961,
+"avp": 79.6,
+"fitness": 1.13,
+"slot": "rapid",
+"mech": "binary",
+"cue": "word",
+"twist": "cross-domain",
+"label": "Pokémon or medicine? (Remotion look)"
+},
+"cries": {
+"n": 36,
+"median_views": 555.0,
+"avp": 63.1,
+"fitness": 0.65,
+"slot": "rapid",
+"mech": "rapid",
+"cue": "sound",
+"twist": "none",
+"label": "Rapid-fire cries"
+},
+"shadows": {
+"n": 3,
+"median_views": 991,
+"avp": 71.7,
+"fitness": 1.16,
+"slot": "rapid",
+"mech": "rapid",
+"cue": "image",
+"twist": "none",
+"label": "Name the shadow"
+},
 "or-dinosaur": {
 "n": 2,
-"median_views": 645.5,
+"median_views": 995.0,
 "avp": 78.5,
-"fitness": 0.85,
+"fitness": 1.17,
 "slot": "rapid",
 "mech": "binary",
 "cue": "word",
@@ -31876,9 +32544,9 @@
 },
 "or-medicine": {
 "n": 11,
-"median_views": 693,
-"avp": 79.8,
-"fitness": 0.91,
+"median_views": 991,
+"avp": 79.9,
+"fitness": 1.16,
 "slot": "rapid",
 "mech": "binary",
 "cue": "word",
@@ -31887,9 +32555,9 @@
 },
 "or-tech": {
 "n": 2,
-"median_views": 668.0,
+"median_views": 947.5,
 "avp": 70.1,
-"fitness": 0.88,
+"fitness": 1.11,
 "slot": "rapid",
 "mech": "binary",
 "cue": "word",
@@ -31898,41 +32566,19 @@
 },
 "or-cheese": {
 "n": 2,
-"median_views": 1002.5,
-"avp": 79.8,
-"fitness": 1.32,
+"median_views": 986.5,
+"avp": 78.7,
+"fitness": 1.16,
 "slot": "rapid",
 "mech": "binary",
 "cue": "word",
 "twist": "cross-domain",
 "label": "Pokémon or cheese?"
 },
-"cries": {
-"n": 37,
-"median_views": 546,
-"avp": 63.3,
-"fitness": 0.72,
-"slot": "rapid",
-"mech": "rapid",
-"cue": "sound",
-"twist": "none",
-"label": "Rapid-fire cries"
-},
-"or-medicine-rm": {
-"n": 2,
-"median_views": 1025.0,
-"avp": 78.7,
-"fitness": 1.35,
-"slot": "rapid",
-"mech": "binary",
-"cue": "word",
-"twist": "cross-domain",
-"label": "Pokémon or medicine? (Remotion look)"
-},
 "or-pair": {
 "n": 2,
-"median_views": 875.5,
-"avp": 72.5,
+"median_views": 979.5,
+"avp": 72.8,
 "fitness": 1.15,
 "slot": "rapid",
 "mech": "binary",
@@ -31942,9 +32588,9 @@
 },
 "cries-busy": {
 "n": 2,
-"median_views": 574.5,
-"avp": 55.0,
-"fitness": 0.76,
+"median_views": 705.0,
+"avp": 54.9,
+"fitness": 0.83,
 "slot": "rapid",
 "mech": "rapid",
 "cue": "sound",
@@ -31953,9 +32599,9 @@
 },
 "or-ikea": {
 "n": 2,
-"median_views": 988.5,
-"avp": 74.2,
-"fitness": 1.3,
+"median_views": 1017.0,
+"avp": 74.3,
+"fitness": 1.19,
 "slot": "rapid",
 "mech": "binary",
 "cue": "word",
@@ -31964,31 +32610,20 @@
 },
 "dex-only": {
 "n": 2,
-"median_views": 884.5,
-"avp": 76.1,
-"fitness": 1.16,
+"median_views": 926.0,
+"avp": 75.8,
+"fitness": 1.09,
 "slot": "rapid",
 "mech": "rapid",
 "cue": "text",
 "twist": "none",
 "label": "Name it from the Pokédex"
 },
-"shadows": {
-"n": 2,
-"median_views": 1000.5,
-"avp": 71.6,
-"fitness": 1.32,
-"slot": "rapid",
-"mech": "rapid",
-"cue": "image",
-"twist": "none",
-"label": "Name the shadow"
-},
 "slow": {
 "n": 4,
-"median_views": 586.5,
+"median_views": 589.5,
 "avp": 46.9,
-"fitness": 0.77,
+"fitness": 0.69,
 "slot": "rapid",
 "mech": "rapid",
 "cue": "sound",
@@ -31997,30 +32632,19 @@
 },
 "then-now": {
 "n": 2,
-"median_views": 443.0,
-"avp": 58.5,
-"fitness": 0.58,
+"median_views": 443.5,
+"avp": 59.8,
+"fitness": 0.52,
 "slot": "rapid",
 "mech": "rapid",
 "cue": "sound",
 "twist": "nostalgia",
 "label": "Then & Now cries"
 },
-"ladder": {
-"n": 56,
-"median_views": 562.0,
-"avp": 72.4,
-"fitness": 1.0,
-"slot": "short",
-"mech": "ladder",
-"cue": "sound",
-"twist": "none",
-"label": "Name that Pokémon (hints)"
-},
 "long": {
 "n": 3,
 "median_views": 28,
-"avp": 27.6,
+"avp": 38.3,
 "fitness": 1.0,
 "slot": "long",
 "mech": "ladder",
@@ -32030,9 +32654,9 @@
 },
 "marathon": {
 "n": 2,
-"median_views": 24.5,
-"avp": 15.5,
-"fitness": 0.88,
+"median_views": 33.5,
+"avp": 15.1,
+"fitness": 1.2,
 "slot": "long",
 "mech": "binary",
 "cue": "word",
@@ -32041,106 +32665,106 @@
 }
 },
 "explore": {
-"updated": "2026-12-03",
+"updated": "2026-12-04",
 "formats": {
 "cries-busy": {
 "label": "Rapid-fire cries + runner strip",
 "n": 2,
 "judged": 2,
 "status": "trial",
-"median_views": 769,
-"best": 769,
+"median_views": 777,
+"best": 777,
 "subs": 1,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "dex-only": {
 "label": "Name it from the Pokédex",
 "n": 2,
 "judged": 2,
 "status": "trial",
-"median_views": 928,
-"best": 928,
+"median_views": 1009,
+"best": 1009,
 "subs": 0,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-cheese": {
 "label": "Pokémon or cheese?",
 "n": 2,
-"judged": 1,
+"judged": 2,
 "status": "trial",
-"median_views": 1023,
-"best": 1023,
+"median_views": 1024,
+"best": 1024,
 "subs": 0,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-dinosaur": {
 "label": "Pokémon or dinosaur?",
 "n": 2,
 "judged": 1,
 "status": "trial",
-"median_views": 993,
-"best": 993,
+"median_views": 995,
+"best": 995,
 "subs": 2,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-ikea": {
 "label": "Pokémon or IKEA?",
 "n": 2,
 "judged": 2,
 "status": "trial",
-"median_views": 1056,
-"best": 1056,
+"median_views": 1058,
+"best": 1058,
 "subs": 1,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-medicine-rm": {
 "label": "Pokémon or medicine? (Remotion look)",
-"n": 2,
-"judged": 1,
+"n": 3,
+"judged": 2,
 "status": "trial",
-"median_views": 1077,
-"best": 1077,
+"median_views": 1080,
+"best": 1080,
 "subs": 0,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-pair": {
 "label": "Which Pokémon is it? (A or B)",
 "n": 2,
 "judged": 2,
 "status": "trial",
-"median_views": 1050,
-"best": 1050,
+"median_views": 1057,
+"best": 1057,
 "subs": 1,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "or-tech": {
 "label": "Pokémon or tech company?",
 "n": 2,
 "judged": 1,
 "status": "trial",
-"median_views": 1037,
-"best": 1037,
+"median_views": 1038,
+"best": 1038,
 "subs": 0,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 },
 "shadows": {
 "label": "Name the shadow",
-"n": 2,
+"n": 3,
 "judged": 2,
 "status": "trial",
-"median_views": 1010,
-"best": 1010,
+"median_views": 1014,
+"best": 1014,
 "subs": 4,
-"baseline_median": 755,
-"baseline_p90": 1009
+"baseline_median": 548,
+"baseline_p90": 1021
 }
 }
 }
