@@ -1,18 +1,19 @@
 {
-  "date": "2026-12-03", "written_at": "2026-12-03T12:40:00Z",
-  "headline": "Six uploads, no failures, and Shorts are now drawn by Remotion.",
+  "date": "2026-12-04", "written_at": "2026-12-04T12:45:00Z",
+  "headline": "Six uploads, no failures, but analytics are stuck at Nov 30.",
   "metrics": [
-    {"label": "Subscribers", "value": "100", "delta": "+3"},
+    {"label": "Subscribers", "value": "100"},
     {"label": "Views · Nov 30", "value": "3,580"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "226,971", "delta": "+4,835"},
+    {"label": "Instagram views", "value": "226,971"},
     {"label": "ElevenLabs credits used", "value": "6,948 / 31,496"}
   ],
   "happened": [
-    "Shorts Ep. 114 and 115 went public, Generation 1 and Fire.",
-    "Four rapid-fire and explore Shorts went public, medicine, tech company and dinosaur.",
-    "Shorts now render in Remotion, with the Pillow scene as fallback."
+    "Shorts Ep. 116 and 117 went public, Electric and Starter.",
+    "Two Name 7 Pokémon rapid-fire Shorts went public, Psychic and Water.",
+    "Shadows and Pokémon or medicine explore Shorts went public.",
+    "A silent draining ring now shows in every guess window."
   ],
   "decisions": [],
   "tests": [
@@ -25,12 +26,11 @@
   ],
   "ideas": [],
   "watch": [
-    "Ep. 116 and the Electric long-form show no YouTube link in the log.",
-    "Facebook still shows almost no views.",
-    "Analytics only run through Nov 30."
+    "Analytics still end at Nov 30, so the nightly job may not have run.",
+    "Facebook still shows almost no views."
   ],
   "changes": [
-    "Shorts are drawn by Remotion from now on.",
-    "Binary quizzes build the verdict from calm to excited."
+    "Calm versus lively scenes are now an A/B test.",
+    "Shorts keep everything inside the centre 4:5 for Instagram."
   ]
 }
