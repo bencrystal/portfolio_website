@@ -1,36 +1,37 @@
 {
-  "date": "2026-12-04", "written_at": "2026-12-04T12:45:00Z",
-  "headline": "Six uploads, no failures, but analytics are stuck at Nov 30.",
+  "date": "2026-12-05",
+  "written_at": "2026-12-05T12:45:00Z",
+  "headline": "Six uploads, no run failures, one Instagram post missed.",
   "metrics": [
-    {"label": "Subscribers", "value": "100"},
-    {"label": "Views · Nov 30", "value": "3,580"},
+    {"label": "Subscribers", "value": "103", "delta": "+3"},
+    {"label": "Views · Dec 1", "value": "4,949"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "226,971"},
-    {"label": "ElevenLabs credits used", "value": "6,948 / 31,496"}
+    {"label": "Instagram views", "value": "232,697", "delta": "+5,726"},
+    {"label": "ElevenLabs credits used", "value": "7,144 / 31,496"}
   ],
   "happened": [
-    "Shorts Ep. 116 and 117 went public, Electric and Starter.",
-    "Two Name 7 Pokémon rapid-fire Shorts went public, Psychic and Water.",
-    "Shadows and Pokémon or medicine explore Shorts went public.",
-    "A silent draining ring now shows in every guess window."
+    "Shorts Ep. 118 and 119 went public, Legendary and Generation 2.",
+    "Two Name 7 Pokémon rapid-fire Shorts went public, Ghost and Mix.",
+    "Pokédex entries and Pokémon or IKEA explore Shorts went public.",
+    "The Pokédex entries Short failed to post to Instagram."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Order", "a": "cry 79.3 (12)", "b": "dex 70.6 (13)", "status": "leading"},
-    {"name": "Rapid ending", "a": "spoken 59.5 (27)", "b": "loop 58.9 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 60.1 (14)", "b": "coral 59.1 (11)", "status": "tie"},
-    {"name": "Title", "a": "question 64.6 (1)", "b": "only1 (0)", "status": "early"},
-    {"name": "Voice re-test", "a": "ash 94.8 (1)", "b": "liam 92.0 (1)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 94.8 (1)", "b": "chip 92.0 (1)", "status": "early"}
+    {"name": "Order", "a": "cry 77.8 (14)", "b": "dex 70.5 (13)", "status": "leading"},
+    {"name": "Rapid ending", "a": "spoken 59.1 (28)", "b": "loop 58.8 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 59.4 (15)", "b": "coral 59.2 (11)", "status": "tie"},
+    {"name": "Title", "a": "only1 68.4 (2)", "b": "question 64.6 (1)", "status": "early"},
+    {"name": "Voice re-test", "a": "liam 83.2 (2)", "b": "ash 76.4 (2)", "status": "early"},
+    {"name": "Ladder re-test", "a": "chip 83.2 (2)", "b": "dots 76.4 (2)", "status": "early"},
+    {"name": "Motion", "a": "lively (0)", "b": "calm (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics still end at Nov 30, so the nightly job may not have run.",
+    "Analytics end at Dec 1, four days behind.",
     "Facebook still shows almost no views."
   ],
   "changes": [
-    "Calm versus lively scenes are now an A/B test.",
-    "Shorts keep everything inside the centre 4:5 for Instagram."
+    "A new opening test puts the question in big type on frame one."
   ]
 }
