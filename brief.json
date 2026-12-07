@@ -1,32 +1,32 @@
 {
-  "date": "2026-12-06", "written_at": "2026-12-06T12:45:00Z",
-  "headline": "Six uploads, no run failures, subscribers up five to 108.",
+  "date": "2026-12-07", "written_at": "2026-12-07T12:45:00Z",
+  "headline": "Six uploads, no run failures, subscribers at 113.",
   "metrics": [
-    {"label": "Subscribers", "value": "108", "delta": "+5"},
-    {"label": "Views · Dec 2", "value": "4,485"},
+    {"label": "Subscribers", "value": "113", "delta": "+5"},
+    {"label": "Views · Dec 3", "value": "5,947"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "238,418", "delta": "+5,721"},
-    {"label": "ElevenLabs credits used", "value": "7,206 / 31,496"}
+    {"label": "Instagram views", "value": "245,576", "delta": "+7,158"},
+    {"label": "ElevenLabs credits used", "value": "7,288 / 31,496"}
   ],
   "happened": [
-    "Shorts Ep. 120 and 121 went public, Grass and Generation 3.",
-    "Three Name 7 Pokémon rapid-fire Shorts went public, Bug, Mix and Dragon.",
-    "A Pokémon or dinosaur explore Short went public."
+    "Shorts Ep. 122 and 123 went public, Fire and Water.",
+    "Rapid-fire Shorts went public on shadows and Legendary Pokémon.",
+    "Pokémon or cheese and Pokémon or tech company explore Shorts went public."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Order", "a": "cry 77.8 (16)", "b": "dex 70.7 (13)", "status": "leading"},
-    {"name": "Rapid ending", "a": "spoken 59.2 (28)", "b": "loop 58.8 (11)", "status": "tie"},
-    {"name": "Rapid voice", "a": "coral 59.5 (11)", "b": "liam 59.5 (15)", "status": "tie"},
-    {"name": "Title", "a": "only1 72.1 (2)", "b": "challenge 60.6 (1)", "status": "early"},
-    {"name": "Voice re-test", "a": "liam 81.9 (2)", "b": "ash 67.6 (4)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 75.5 (3)", "b": "chip 60.6 (3)", "status": "early"},
+    {"name": "Order", "a": "cry 76.5 (18)", "b": "dex 70.5 (13)", "status": "leading"},
+    {"name": "Rapid ending", "a": "spoken 58.7 (30)", "b": "loop 58.7 (11)", "status": "tie"},
+    {"name": "Rapid voice", "a": "coral 59.3 (11)", "b": "liam 58.7 (17)", "status": "tie"},
+    {"name": "Title", "a": "only1 72.3 (3)", "b": "challenge 61.1 (2)", "status": "early"},
+    {"name": "Voice re-test", "a": "liam 82.0 (4)", "b": "ash 67.0 (4)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 75.7 (4)", "b": "chip 61.1 (4)", "status": "early"},
     {"name": "Opening", "a": "punch (0)", "b": "stakes (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics end at Dec 2, three days behind.",
+    "Analytics end at Dec 3, four days behind.",
     "Facebook still shows almost no views.",
     "Motion and opening tests have no scored Shorts yet."
   ],
