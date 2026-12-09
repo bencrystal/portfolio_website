@@ -1,19 +1,20 @@
 {
-  "date": "2026-12-08", "written_at": "2026-12-08T12:40:00Z",
-  "headline": "Seven uploads, no run failures, subscribers at 119.",
+  "date": "2026-12-09",
+  "written_at": "2026-12-09T12:45:00Z",
+  "headline": "Six uploads, no failures, dinosaur format promoted, subscribers at 121.",
   "metrics": [
-    {"label": "Subscribers", "value": "119", "delta": "+6"},
+    {"label": "Subscribers", "value": "121", "delta": "+2"},
     {"label": "Views · Dec 5", "value": "6,469"},
-    {"label": "Uploads · since yesterday", "value": "7"},
+    {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "255,187", "delta": "+9,611"},
-    {"label": "ElevenLabs credits used", "value": "7,952 / 31,496"}
+    {"label": "Instagram views", "value": "260,548", "delta": "+5,361"},
+    {"label": "ElevenLabs credits used", "value": "8,037 / 31,496"}
   ],
   "happened": [
-    "Ghost-type long form went public.",
-    "Shorts Ep. 124 and 125 went public, Generation 1 and 4.",
-    "Rapid-fire Shorts went public on Generation 3 and Then & Now.",
-    "Explore Shorts went public: Which Pokémon is it and Pokémon or medicine."
+    "Pokémon or dinosaur was promoted into the rapid-fire rotation.",
+    "Rapid-fire cries with the runner strip got five more trial videos.",
+    "Shorts Ep. 126 and 127 went public, Electric and Dragon.",
+    "Rapid-fire and explore Shorts went public: medicine, Pokémon Mix twice."
   ],
   "decisions": [],
   "tests": [
@@ -21,15 +22,19 @@
     {"name": "Rapid ending", "a": "loop 58.5 (13)", "b": "spoken 57.8 (32)", "status": "tie"},
     {"name": "Rapid voice", "a": "liam 58.4 (19)", "b": "coral 57.3 (13)", "status": "tie"},
     {"name": "Title", "a": "only1 74.3 (5)", "b": "question 60.5 (4)", "status": "early"},
-    {"name": "Voice re-test", "a": "liam 72.8 (6)", "b": "ash 68.0 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.4 (7)", "b": "chip 66.6 (5)", "status": "early"},
+    {"name": "Voice re-test", "a": "liam 72.7 (6)", "b": "ash 68.0 (6)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.4 (7)", "b": "chip 66.4 (5)", "status": "early"},
     {"name": "Opening", "a": "punch (0)", "b": "stakes (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics end at Dec 5, three days behind.",
+    "Analytics end at Dec 5, four days behind.",
     "Facebook still shows almost no views.",
     "Motion and opening tests have no scored Shorts yet."
   ],
-  "changes": []
+  "changes": [
+    "Explore lane now has three slots a day.",
+    "New explorers: which Pokémon is heavier, and name the type.",
+    "Holiday explorers added: Pokémon or holiday treat, reindeer or dwarf."
+  ]
 }
