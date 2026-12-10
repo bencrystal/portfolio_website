@@ -1,40 +1,37 @@
 {
-  "date": "2026-12-09",
-  "written_at": "2026-12-09T12:45:00Z",
-  "headline": "Six uploads, no failures, dinosaur format promoted, subscribers at 121.",
+  "date": "2026-12-10", "written_at": "2026-12-10T12:50:00Z",
+  "headline": "Order test decided for cry first, three explorers promoted, no failures.",
   "metrics": [
-    {"label": "Subscribers", "value": "121", "delta": "+2"},
-    {"label": "Views · Dec 5", "value": "6,469"},
+    {"label": "Subscribers", "value": "123", "delta": "+2"},
+    {"label": "Views · Dec 7", "value": "4,137"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "260,548", "delta": "+5,361"},
-    {"label": "ElevenLabs credits used", "value": "8,037 / 31,496"}
+    {"label": "Instagram views", "value": "267,155", "delta": "+6,607"},
+    {"label": "ElevenLabs credits used", "value": "261 / 53,448"}
   ],
   "happened": [
-    "Pokémon or dinosaur was promoted into the rapid-fire rotation.",
-    "Rapid-fire cries with the runner strip got five more trial videos.",
-    "Shorts Ep. 126 and 127 went public, Electric and Dragon.",
-    "Rapid-fire and explore Shorts went public: medicine, Pokémon Mix twice."
+    "Order test decided: cry first beat Pokédex first.",
+    "Three explorers promoted: cheese, tech company and Which Pokémon is it?"
   ],
   "decisions": [],
   "tests": [
-    {"name": "Order", "a": "cry 77.8 (20)", "b": "dex 68.3 (15)", "status": "leading"},
-    {"name": "Rapid ending", "a": "loop 58.5 (13)", "b": "spoken 57.8 (32)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 58.4 (19)", "b": "coral 57.3 (13)", "status": "tie"},
-    {"name": "Title", "a": "only1 74.3 (5)", "b": "question 60.5 (4)", "status": "early"},
-    {"name": "Voice re-test", "a": "liam 72.7 (6)", "b": "ash 68.0 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.4 (7)", "b": "chip 66.4 (5)", "status": "early"},
+    {"name": "Order", "a": "cry 77.7 (23)", "b": "dex 67.8 (16)", "status": "decided", "note": "cry first kept"},
+    {"name": "Title", "a": "only1 66.9 (7)", "b": "challenge 66.1 (4)", "status": "early", "note": "only1 arm retired"},
+    {"name": "Voice re-test", "a": "liam 72.5 (9)", "b": "ash 66.4 (7)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 74.7 (10)", "b": "chip 67.1 (6)", "status": "early"},
+    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 57.6 (34)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 58.1 (21)", "b": "coral 57.8 (13)", "status": "tie"},
     {"name": "Opening", "a": "punch (0)", "b": "stakes (0)", "status": "early"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics end at Dec 5, four days behind.",
+    "Analytics end at Dec 7, three days behind.",
     "Facebook still shows almost no views.",
     "Motion and opening tests have no scored Shorts yet."
   ],
   "changes": [
-    "Explore lane now has three slots a day.",
-    "New explorers: which Pokémon is heavier, and name the type.",
-    "Holiday explorers added: Pokémon or holiday treat, reindeer or dwarf."
+    "The Only 1% title arm was retired as cheesy and untrue.",
+    "True or false? explorer went live with sourced statements.",
+    "Descriptions now carry a hashtag per pack."
   ]
 }
