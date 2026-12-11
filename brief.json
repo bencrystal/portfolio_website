@@ -1,37 +1,35 @@
 {
-  "date": "2026-12-10", "written_at": "2026-12-10T12:50:00Z",
-  "headline": "Order test decided for cry first, three explorers promoted, no failures.",
+  "date": "2026-12-11",
+  "written_at": "2026-12-11T12:45:00Z",
+  "headline": "Ear tests and photo reveals went live; no failures, Dec 8 views dipped.",
   "metrics": [
-    {"label": "Subscribers", "value": "123", "delta": "+2"},
-    {"label": "Views · Dec 7", "value": "4,137"},
+    {"label": "Subscribers", "value": "126", "delta": "+3"},
+    {"label": "Views · Dec 8", "value": "3,169"},
     {"label": "Uploads · since yesterday", "value": "6"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "267,155", "delta": "+6,607"},
-    {"label": "ElevenLabs credits used", "value": "261 / 53,448"}
+    {"label": "Instagram views", "value": "271,105", "delta": "+3,950"},
+    {"label": "ElevenLabs credits used", "value": "372 / 53,448"}
   ],
   "happened": [
-    "Order test decided: cry first beat Pokédex first.",
-    "Three explorers promoted: cheese, tech company and Which Pokémon is it?"
+    "Dec 8 was the lowest views day of the last ten."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Order", "a": "cry 77.7 (23)", "b": "dex 67.8 (16)", "status": "decided", "note": "cry first kept"},
-    {"name": "Title", "a": "only1 66.9 (7)", "b": "challenge 66.1 (4)", "status": "early", "note": "only1 arm retired"},
-    {"name": "Voice re-test", "a": "liam 72.5 (9)", "b": "ash 66.4 (7)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 74.7 (10)", "b": "chip 67.1 (6)", "status": "early"},
-    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 57.6 (34)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 58.1 (21)", "b": "coral 57.8 (13)", "status": "tie"},
-    {"name": "Opening", "a": "punch (0)", "b": "stakes (0)", "status": "early"}
+    {"name": "Title", "a": "challenge 69.9 (5)", "b": "question 61.9 (4)", "status": "early"},
+    {"name": "Voice re-test", "a": "liam 71.6 (10)", "b": "ash 66.3 (8)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.8 (11)", "b": "chip 68.0 (7)", "status": "early"},
+    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.1 (34)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 58.8 (21)", "b": "coral 57.8 (13)", "status": "tie"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics end at Dec 7, three days behind.",
+    "Analytics end at Dec 8, three days behind.",
     "Facebook still shows almost no views.",
-    "Motion and opening tests have no scored Shorts yet."
+    "Comments flag Kakuna and medicine-word pronunciations."
   ],
   "changes": [
-    "The Only 1% title arm was retired as cheesy and untrue.",
-    "True or false? explorer went live with sourced statements.",
-    "Descriptions now carry a hashtag per pack."
+    "Ear test explorer Which note is higher? went live.",
+    "Word-list reveals now show real Wikimedia photos with credits.",
+    "Photo fetching now backs off on rate limits and falls back to icons."
   ]
 }
