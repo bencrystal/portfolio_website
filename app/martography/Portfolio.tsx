@@ -8,6 +8,8 @@ import { DesignA } from './DesignA'
 import { DesignB } from './DesignB'
 import { DesignC } from './DesignC'
 import { DesignD } from './DesignD'
+import { DesignE } from './DesignE'
+import { DesignF } from './DesignF'
 import type { Photo } from './types'
 
 const DESIGNS = [
@@ -15,6 +17,8 @@ const DESIGNS = [
   { id: 'b', name: 'Reel' },
   { id: 'c', name: 'Cinema' },
   { id: 'd', name: 'Index' },
+  { id: 'e', name: 'Coverflow' },
+  { id: 'f', name: 'Peek' },
 ] as const
 
 type DesignId = (typeof DESIGNS)[number]['id']
@@ -27,7 +31,7 @@ export function Portfolio({ photos }: { photos: Photo[] }) {
 
   const design: DesignId = DESIGNS.find((d) => d.id === params.get('d'))?.id ?? 'a'
   const full = params.get('full') === '1'
-  const light = design === 'a'
+  const light = design === 'a' || design === 'f'
 
   const setParams = useCallback(
     (next: Record<string, string | null>) => {
@@ -54,14 +58,18 @@ export function Portfolio({ photos }: { photos: Photo[] }) {
   )
   const close = useCallback(() => setOpen(null), [])
 
-  const props = { photos, onOpen: setOpen }
+  const props = { photos, onOpen: setOpen, locked: open !== null }
 
   return (
     // The root layout pads for Ben's header, which is hidden on this page.
     <div
       className={cn(
         '-mt-16 min-h-screen transition-colors duration-500',
-        light ? 'bg-[#f6f3ee] text-[#1c1b19]' : 'bg-[#0a0a0a] text-[#ece9e2]'
+        design === 'a'
+          ? 'bg-[#f6f3ee] text-[#1c1b19]'
+          : design === 'f'
+            ? 'bg-[#efece6] text-[#1c1b19]'
+            : 'bg-[#0a0a0a] text-[#ece9e2]'
       )}
     >
       <nav
@@ -103,6 +111,8 @@ export function Portfolio({ photos }: { photos: Photo[] }) {
       {design === 'b' && <DesignB {...props} />}
       {design === 'c' && <DesignC {...props} />}
       {design === 'd' && <DesignD {...props} />}
+      {design === 'e' && <DesignE {...props} />}
+      {design === 'f' && <DesignF {...props} />}
 
       {open !== null && design !== 'c' && (
         <Lightbox photos={photos} index={open} onClose={close} onStep={step} />
