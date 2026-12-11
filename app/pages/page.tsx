@@ -54,6 +54,7 @@ const GROUPS: IndexGroup[] = [
     title: 'Client pages',
     entries: [
       { href: '/mezcal', label: '/mezcal', note: "Gary's Mezcal Journey — tasting invite" },
+      { href: '/martography', label: '/martography', note: "Martina's photo portfolio, edit data/martography.ts + public/martography/" },
       { href: '/fetus', label: '/fetus', note: 'Fetal length by week (cm / in) with fruit/veg and everyday-object comparisons' },
       { href: '/drgarycrystal', label: '/drgarycrystal', note: 'Dr. Gary Crystal site redesign preview', external: true },
       { href: '/modernfamilydentistryjc', label: '/modernfamilydentistryjc', note: 'Modern Family Dentistry JC demo', external: true },

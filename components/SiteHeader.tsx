@@ -76,6 +76,9 @@ const NavLink = ({ item, active }: { item: NavItem; active: boolean }) => {
 export const SiteHeader = () => {
   const pathname = usePathname()
 
+  // Martina's portfolio is her own page; don't brand it with Ben's nav.
+  if (pathname?.startsWith('/martography')) return null
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-sm border-b border-white/10">
       <div className="px-4 sm:px-6 py-4">
