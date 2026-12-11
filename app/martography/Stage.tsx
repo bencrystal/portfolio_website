@@ -22,6 +22,10 @@ export interface StageCfg {
   reach: number
   /** Center-photo height as a share of the viewport height. */
   heightVh: number
+  /** Arc: px each step rises above the last, squared (0 = straight row). */
+  lift?: number
+  /** Arc: in-plane lean of side items toward the center, degrees per step. */
+  roll?: number
 }
 
 // One carousel engine behind both Coverflow (E) and Peek (F): the focused
@@ -36,6 +40,7 @@ export function Stage({
   dark,
   glow,
   minimap,
+  onFocus,
 }: {
   photos: Photo[]
   onOpen: (i: number) => void
@@ -44,6 +49,8 @@ export function Stage({
   dark: boolean
   glow?: boolean
   minimap?: boolean
+  /** Called with the focused photo's index whenever it changes. */
+  onFocus?: (i: number) => void
 }) {
   const n = photos.length
   const [cur, setCur] = useState(0)
@@ -70,6 +77,8 @@ export function Stage({
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [cur, go, locked])
+
+  useEffect(() => onFocus?.(cur), [cur, onFocus])
 
   useEffect(() => {
     const el = strip.current?.children[cur] as HTMLElement | undefined
@@ -104,13 +113,24 @@ export function Stage({
     }
   }
 
+  // Arc layout: sides rise along a parabola, so the stage needs headroom and
+  // the centre photo sits lower to keep the whole curve on screen.
+  const lift = cfg.lift ?? 0
+  const rise = lift * cfg.reach * cfg.reach
+  const drop = rise * 0.45
+
   const p = photos[cur]
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div
         className="relative flex-1 select-none overflow-hidden"
-        style={{ minHeight: H + 48, opacity: size ? 1 : 0, transition: 'opacity 400ms' }}
+        style={{
+          minHeight: H + 48 + rise * 0.8,
+          opacity: size ? 1 : 0,
+          transition: 'opacity 400ms',
+          touchAction: 'pan-y',
+        }}
         onPointerDown={(e) => (drag.current = { x: e.clientX, moved: false })}
         onPointerMove={(e) => {
           if (drag.current && Math.abs(e.clientX - drag.current.x) > 8) drag.current.moved = true
@@ -171,7 +191,7 @@ export function Stage({
                   pointerEvents: visible ? 'auto' : 'none',
                   cursor: o === 0 ? 'zoom-in' : 'pointer',
                   backgroundColor: ph.color,
-                  transform: `translate3d(${x}px,0,${-a * cfg.depth}px) rotateY(${-dir * cfg.rot}deg) scale(${cfg.scales[k]})`,
+                  transform: `translate3d(${x}px,${drop - lift * a * a}px,${-a * cfg.depth}px) rotateZ(${-dir * (cfg.roll ?? 0) * a}deg) rotateY(${-dir * cfg.rot}deg) scale(${cfg.scales[k]})`,
                   transition:
                     'transform 750ms cubic-bezier(.2,.8,.2,1), opacity 500ms, filter 500ms',
                   boxShadow: dark

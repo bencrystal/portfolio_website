@@ -10,6 +10,7 @@ import { DesignC } from './DesignC'
 import { DesignD } from './DesignD'
 import { DesignE } from './DesignE'
 import { DesignF } from './DesignF'
+import { DesignG } from './DesignG'
 import type { Photo } from './types'
 
 const DESIGNS = [
@@ -19,6 +20,7 @@ const DESIGNS = [
   { id: 'd', name: 'Index' },
   { id: 'e', name: 'Coverflow' },
   { id: 'f', name: 'Peek' },
+  { id: 'g', name: 'Arc' },
 ] as const
 
 type DesignId = (typeof DESIGNS)[number]['id']
@@ -113,6 +115,7 @@ export function Portfolio({ photos }: { photos: Photo[] }) {
       {design === 'd' && <DesignD {...props} />}
       {design === 'e' && <DesignE {...props} />}
       {design === 'f' && <DesignF {...props} />}
+      {design === 'g' && <DesignG {...props} />}
 
       {open !== null && design !== 'c' && (
         <Lightbox photos={photos} index={open} onClose={close} onStep={step} />
