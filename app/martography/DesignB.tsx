@@ -90,7 +90,7 @@ export function DesignB({ photos, onOpen }: DesignProps) {
 
       <div
         ref={scroller}
-        className="relative mt-6 flex snap-x snap-mandatory items-center gap-4 overflow-x-auto py-6 [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+        className="relative mt-6 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto py-6 [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
         style={{ paddingLeft: pad.l, paddingRight: pad.r }}
       >
         {photos.map((p, i) => (
@@ -100,8 +100,14 @@ export function DesignB({ photos, onOpen }: DesignProps) {
               cards.current[i] = n
             }}
             onClick={() => (i === active ? onOpen(i) : goTo(i))}
-            className="group relative h-[50svh] shrink-0 snap-center cursor-pointer overflow-hidden rounded-[28px] will-change-transform sm:h-[50svh]"
-            style={{ aspectRatio: `${p.w} / ${p.h}`, maxWidth: '88vw', backgroundColor: p.color }}
+            className="group relative h-auto w-[min(62vw,calc(52svh*var(--ar)))] shrink-0 snap-center cursor-pointer overflow-hidden rounded-[22px] will-change-transform sm:h-[50svh] sm:w-auto sm:max-w-[88vw] sm:rounded-[28px]"
+            style={
+              {
+                aspectRatio: `${p.w} / ${p.h}`,
+                backgroundColor: p.color,
+                '--ar': p.w / p.h,
+              } as React.CSSProperties
+            }
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
