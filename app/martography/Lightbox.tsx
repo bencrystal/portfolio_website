@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
+import { useWheelStep } from './input'
 import type { Photo } from './types'
 
 export function Lightbox({
@@ -15,6 +16,9 @@ export function Lightbox({
   onStep: (dir: 1 | -1) => void
 }) {
   const step = useCallback((d: 1 | -1) => onStep(d), [onStep])
+  const gesture = useRef<{ x: number; y: number } | null>(null)
+  const suppressClick = useRef(0)
+  const onWheel = useWheelStep(step)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -38,13 +42,36 @@ export function Lightbox({
       aria-modal="true"
       aria-label={p.title}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-[#070706]/95 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      style={{ touchAction: 'none' }}
+      onPointerDown={(e) => {
+        if (e.button === 0) gesture.current = { x: e.clientX, y: e.clientY }
+      }}
+      onPointerUp={(e) => {
+        const g = gesture.current
+        gesture.current = null
+        if (!g) return
+        const dx = e.clientX - g.x
+        const dy = e.clientY - g.y
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClick.current = performance.now() + 300
+          step(dx < 0 ? 1 : -1)
+        } else if (dy > 90 && dy > Math.abs(dx)) {
+          suppressClick.current = performance.now() + 300
+          onClose()
+        }
+      }}
+      onPointerCancel={() => (gesture.current = null)}
+      onWheel={onWheel}
+      onClick={() => {
+        if (performance.now() >= suppressClick.current) onClose()
+      }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={p.src}
         alt={p.title}
-        className="max-h-[86vh] max-w-full object-contain"
+        draggable={false}
+        className="max-h-[86vh] max-w-full select-none object-contain"
         onClick={(e) => e.stopPropagation()}
       />
       <p className="pointer-events-none absolute bottom-5 left-0 right-0 text-center text-xs uppercase tracking-[0.3em] text-white/60">

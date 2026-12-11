@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useWheelStep } from './input'
 import type { Photo } from './types'
 
 export interface StageCfg {
@@ -56,7 +57,7 @@ export function Stage({
   const [cur, setCur] = useState(0)
   const [size, setSize] = useState<{ w: number; h: number } | null>(null)
   const drag = useRef<{ x: number; moved: boolean } | null>(null)
-  const wheelAt = useRef(0)
+  const suppressClick = useRef(0)
   const strip = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -67,6 +68,7 @@ export function Stage({
   }, [])
 
   const go = useCallback((to: number) => setCur(((to % n) + n) % n), [n])
+  const onWheel = useWheelStep((d) => go(cur + d))
 
   useEffect(() => {
     if (locked) return
@@ -131,23 +133,28 @@ export function Stage({
           transition: 'opacity 400ms',
           touchAction: 'pan-y',
         }}
-        onPointerDown={(e) => (drag.current = { x: e.clientX, moved: false })}
+        onPointerDown={(e) => {
+          if (e.button === 0) drag.current = { x: e.clientX, moved: false }
+        }}
         onPointerMove={(e) => {
           if (drag.current && Math.abs(e.clientX - drag.current.x) > 8) drag.current.moved = true
         }}
         onPointerUp={(e) => {
           const d = drag.current
           drag.current = null
-          if (d && Math.abs(e.clientX - d.x) > 50) go(cur + (e.clientX < d.x ? 1 : -1))
+          if (!d) return
+          const dx = e.clientX - d.x
+          // Swallow the click that follows a drag so it doesn't open / refocus a photo.
+          if (d.moved) suppressClick.current = performance.now() + 300
+          // A longer drag travels further: roughly one photo per ~half a photo-width.
+          if (Math.abs(dx) > 50) {
+            const steps = Math.max(1, Math.min(4, Math.floor(Math.abs(dx) / (widths[cur] * 0.55))))
+            go(cur + (dx < 0 ? steps : -steps))
+          }
         }}
+        onPointerCancel={() => (drag.current = null)}
         onPointerLeave={() => (drag.current = null)}
-        onWheel={(e) => {
-          if (Math.abs(e.deltaX) < 24 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return
-          const now = Date.now()
-          if (now - wheelAt.current < 380) return
-          wheelAt.current = now
-          go(cur + (e.deltaX > 0 ? 1 : -1))
-        }}
+        onWheel={onWheel}
       >
         {glow && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -156,7 +163,7 @@ export function Stage({
             src={p.src}
             alt=""
             aria-hidden
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 blur-[90px] saturate-150 transition-opacity duration-700 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 blur-[90px] saturate-150 transition-opacity duration-700 [-webkit-mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
           />
         )}
 
@@ -175,7 +182,7 @@ export function Stage({
                 tabIndex={visible ? 0 : -1}
                 aria-label={o === 0 ? `Open ${ph.title}` : `Show ${ph.title}`}
                 onClick={() => {
-                  if (drag.current?.moved) return
+                  if (performance.now() < suppressClick.current) return
                   if (o === 0) onOpen(i)
                   else go(i)
                 }}

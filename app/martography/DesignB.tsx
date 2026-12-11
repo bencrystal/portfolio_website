@@ -2,13 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { martography } from '@/data/martography'
+import { useWheelStep } from './input'
 import type { DesignProps } from './types'
 
-export function DesignB({ photos, onOpen }: DesignProps) {
+export function DesignB({ photos, onOpen, locked }: DesignProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const imgs = useRef<(HTMLImageElement | null)[]>([])
   const [active, setActive] = useState(0)
+  const activeRef = useRef(0)
+  const suppressClick = useRef(0)
   const [pad, setPad] = useState({ l: 24, r: 24 })
 
   // Drive scale / fade / parallax straight on the DOM nodes so scrolling
@@ -32,6 +35,7 @@ export function DesignB({ photos, onOpen }: DesignProps) {
         best = i
       }
     })
+    activeRef.current = best
     setActive(best)
   }, [])
 
@@ -63,10 +67,88 @@ export function DesignB({ photos, onOpen }: DesignProps) {
     }
   }, [photos.length, update])
 
-  const goTo = (i: number) => {
-    const n = Math.max(0, Math.min(photos.length - 1, i))
-    cards.current[n]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-  }
+  const goTo = useCallback(
+    (i: number) => {
+      const n = Math.max(0, Math.min(photos.length - 1, i))
+      cards.current[n]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    },
+    [photos.length]
+  )
+
+  const stepByWheel = useWheelStep((d) => goTo(activeRef.current + d))
+
+  // Touch and trackpads scroll the carousel natively. Add the rest: mouse
+  // drag, and the plain vertical mouse wheel when the page itself isn't
+  // scrollable.
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    let start: { x: number; left: number; idx: number } | null = null
+    let dragging = false
+
+    const onMove = (e: PointerEvent) => {
+      if (!start) return
+      const dx = e.clientX - start.x
+      if (!dragging && Math.abs(dx) > 6) {
+        dragging = true
+        el.style.scrollSnapType = 'none'
+        el.style.cursor = 'grabbing'
+      }
+      if (dragging) el.scrollLeft = start.left - dx
+    }
+    const onUp = (e: PointerEvent) => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+      const s = start
+      start = null
+      if (!s || !dragging) return
+      dragging = false
+      suppressClick.current = performance.now() + 300
+      el.style.cursor = ''
+      update()
+      const dx = e.clientX - s.x
+      let to = activeRef.current
+      // A short flick that stays on the same card still moves one over.
+      if (to === s.idx && Math.abs(dx) > 50) to = s.idx + (dx < 0 ? 1 : -1)
+      goTo(to)
+      setTimeout(() => (el.style.scrollSnapType = ''), 600)
+    }
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      start = { x: e.clientX, left: el.scrollLeft, idx: activeRef.current }
+      dragging = false
+      window.addEventListener('pointermove', onMove)
+      window.addEventListener('pointerup', onUp)
+      window.addEventListener('pointercancel', onUp)
+    }
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return // already horizontal: native
+      if (document.documentElement.scrollHeight > window.innerHeight + 1) return // page scrolls
+      e.preventDefault()
+      // One card per gesture: raw scrollLeft nudges just snap back on notched wheels.
+      stepByWheel(e)
+    }
+    el.addEventListener('pointerdown', onDown)
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      el.removeEventListener('pointerdown', onDown)
+      el.removeEventListener('wheel', onWheel)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [update, goTo, stepByWheel])
+
+  useEffect(() => {
+    if (locked) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') goTo(activeRef.current + 1)
+      else if (e.key === 'ArrowLeft') goTo(activeRef.current - 1)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [goTo, locked])
 
   return (
     <main className="flex min-h-screen flex-col justify-center overflow-hidden pb-8 pt-20 font-[family-name:var(--font-tight)]">
@@ -90,7 +172,7 @@ export function DesignB({ photos, onOpen }: DesignProps) {
 
       <div
         ref={scroller}
-        className="relative mt-6 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto py-6 [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+        className="relative mt-6 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto py-6 [scrollbar-width:none] sm:cursor-grab sm:gap-6 [&::-webkit-scrollbar]:hidden"
         style={{ paddingLeft: pad.l, paddingRight: pad.r }}
       >
         {photos.map((p, i) => (
@@ -99,7 +181,11 @@ export function DesignB({ photos, onOpen }: DesignProps) {
             ref={(n) => {
               cards.current[i] = n
             }}
-            onClick={() => (i === active ? onOpen(i) : goTo(i))}
+            onClick={() => {
+              if (performance.now() < suppressClick.current) return
+              if (i === active) onOpen(i)
+              else goTo(i)
+            }}
             className="group relative h-auto w-[min(62vw,calc(52svh*var(--ar)))] shrink-0 snap-center cursor-pointer overflow-hidden rounded-[22px] will-change-transform sm:h-[50svh] sm:w-auto sm:max-w-[88vw] sm:rounded-[28px]"
             style={
               {

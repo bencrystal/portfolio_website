@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { martography } from '@/data/martography'
+import { useWheelStep } from './input'
 import type { DesignProps, Photo } from './types'
 
 const MONO = 'font-[family-name:var(--font-mono)]'
@@ -22,6 +23,7 @@ function Frame({ p, fade }: { p: Photo; fade?: boolean }) {
         src={p.src}
         alt=""
         aria-hidden
+        draggable={false}
         className="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-[70px] saturate-150"
       />
       <div className="absolute inset-0 flex items-center justify-center px-4 pb-3 pt-16 sm:px-24 sm:pb-6 sm:pt-16">
@@ -29,6 +31,7 @@ function Frame({ p, fade }: { p: Photo; fade?: boolean }) {
         <img
           src={p.src}
           alt={p.title}
+          draggable={false}
           className="max-h-full max-w-full object-contain shadow-[0_30px_120px_rgba(0,0,0,0.7)]"
         />
       </div>
@@ -41,7 +44,7 @@ export function DesignC({ photos }: DesignProps) {
   const [prev, setPrev] = useState<number | null>(null)
   const [playing, setPlaying] = useState(true)
   const strip = useRef<HTMLDivElement>(null)
-  const touchX = useRef<number | null>(null)
+  const dragX = useRef<number | null>(null)
   const n = photos.length
 
   const go = useCallback(
@@ -55,6 +58,8 @@ export function DesignC({ photos }: DesignProps) {
     },
     [n]
   )
+
+  const onWheel = useWheelStep((d) => go(cur + d))
 
   useEffect(() => {
     if (prev === null) return
@@ -90,14 +95,22 @@ export function DesignC({ photos }: DesignProps) {
 
   return (
     <main
-      className="relative flex h-[100svh] flex-col overflow-hidden bg-black"
-      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touchX.current === null) return
-        const dx = e.changedTouches[0].clientX - touchX.current
-        touchX.current = null
+      className="relative flex h-[100svh] select-none flex-col overflow-hidden bg-black"
+      style={{ touchAction: 'pan-y' }}
+      onPointerDown={(e) => {
+        // The film strip scrolls on its own; don't also change slide.
+        const ignore = (e.target as HTMLElement).closest('[data-nodrag]')
+        dragX.current = e.button === 0 && !ignore ? e.clientX : null
+      }}
+      onPointerUp={(e) => {
+        const x = dragX.current
+        dragX.current = null
+        if (x === null) return
+        const dx = e.clientX - x
         if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1))
       }}
+      onPointerCancel={() => (dragX.current = null)}
+      onWheel={onWheel}
     >
       <style>{`
         @keyframes marto-fade { from { opacity: 0; transform: scale(1.03) } to { opacity: 1; transform: scale(1) } }
@@ -124,6 +137,7 @@ export function DesignC({ photos }: DesignProps) {
             key={k}
             type="button"
             aria-label={k === 'prev' ? 'Previous photo' : 'Next photo'}
+            data-nodrag
             onClick={() => go(cur + (k === 'prev' ? -1 : 1))}
             className={`absolute top-0 hidden h-full w-20 items-center text-4xl text-white/0 transition-colors hover:text-white/80 sm:flex ${
               k === 'prev' ? 'left-0 justify-start pl-5' : 'right-0 justify-end pr-5'
@@ -134,7 +148,7 @@ export function DesignC({ photos }: DesignProps) {
         ))}
       </div>
 
-      <div className="relative z-10 bg-black/80 backdrop-blur-md">
+      <div data-nodrag className="relative z-10 bg-black/80 backdrop-blur-md">
         {playing && (
           <div
             key={cur}
