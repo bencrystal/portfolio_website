@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-12", "written_at": "2026-12-12T12:45:00Z",
-  "headline": "Runner-strip cries dropped as an explorer; no failures, no decisions waiting.",
+  "date": "2026-12-13",
+  "written_at": "2026-12-13T12:40:00Z",
+  "headline": "Holiday treat quiz promoted into rapid-fire; no failures, no decisions waiting.",
   "metrics": [
-    {"label": "Subscribers", "value": "128", "delta": "+2"},
-    {"label": "Views · Dec 9", "value": "4,825"},
+    {"label": "Subscribers", "value": "128", "delta": "+0"},
+    {"label": "Views · Dec 10", "value": "6,124"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "276,552", "delta": "+5,447"},
-    {"label": "ElevenLabs credits used", "value": "544 / 53,448"}
+    {"label": "Instagram views", "value": "281,352", "delta": "+4,800"},
+    {"label": "ElevenLabs credits used", "value": "570 / 53,448"}
   ],
   "happened": [
-    "Rapid-fire cries with a runner strip was dropped as an explorer.",
-    "Views recovered on Dec 9 after the Dec 8 low."
+    "Pokémon or holiday treat? was promoted into the rapid-fire rotation."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Title", "a": "challenge 69.3 (6)", "b": "question 61.8 (4)", "status": "early"},
-    {"name": "Voice re-test", "a": "liam 71.3 (10)", "b": "ash 67.2 (9)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.3 (12)", "b": "chip 67.4 (7)", "status": "early"},
-    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.1 (34)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 58.9 (21)", "b": "coral 57.8 (13)", "status": "tie"}
+    {"name": "Title", "a": "challenge 69.4 (7)", "b": "question 61.9 (4)", "status": "early"},
+    {"name": "Voice re-test", "a": "liam 71.5 (11)", "b": "ash 65.8 (9)", "status": "tie"},
+    {"name": "Ladder re-test", "a": "dots 72.7 (12)", "b": "chip 67.7 (8)", "status": "tie"},
+    {"name": "Rapid ending", "a": "spoken 59.1 (34)", "b": "loop 58.8 (13)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 60.5 (21)", "b": "coral 57.8 (13)", "status": "tie"}
   ],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 9, three days behind.",
+    "Analytics still end at Dec 10, three days behind.",
     "Facebook still shows almost no views."
   ],
   "changes": []
