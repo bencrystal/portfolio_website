@@ -34,6 +34,7 @@ type Data = {
   experiments?: Experiments
   retention?: Record<string, [number, number][]>
   platform_summary?: Record<string, PlatformSummary>
+  platform_daily?: { instagram?: { day: string; views: number; src?: string }[] }
   audience?: Audience
   ypp?: Ypp
   budget?: Budget
@@ -130,7 +131,7 @@ export default function Dashboard() {
         <p className="text-sm mt-1" style={{ color: INK3 }}>Updated {ago(data.generated)} · YouTube Analytics + pipeline ledger · read-only</p>
         {data.channel.daily.length > 0 && data.ypp?.analytics_through && (
           <p className="text-xs mt-2" style={{ color: INK3 }}>
-            Two sources: view counts come from the public pages (live); % viewed, daily views, audience and experiments come from YouTube Analytics, processed through <strong style={{ color: INK2 }}>{data.ypp.analytics_through}</strong> — it runs 2–3 days behind, so those figures cover fewer days than the counts.
+            Two sources: view counts come from the public pages (live); % viewed, YouTube's daily views and audience come from YouTube Analytics, processed through <strong style={{ color: INK2 }}>{data.ypp.analytics_through}</strong> — it runs 2–3 days behind, so those figures cover fewer days than the counts. Test verdicts count YouTube and Instagram views together.
           </p>
         )}
         {!data.channel.daily.length && (
@@ -165,9 +166,11 @@ export default function Dashboard() {
       <SectionHead id="overview" title="Overview" sub="How the channel is doing this week" />
       {/* ---- daily views / subscribers ----------------------------------------------------- */}
       <Card title={dailyMetric === 'views' ? 'Daily views' : 'Subscribers'}
-        sub={dailyMetric === 'views' ? 'Channel-wide, all formats' : 'Cumulative net gain since YouTube Analytics began reporting'}
+        sub={dailyMetric === 'views'
+          ? (data.platform_daily?.instagram?.length ? 'YouTube and Instagram, all formats. YouTube runs 2–3 days behind; Instagram is through yesterday.' : 'YouTube only, all formats. The Instagram line appears after the next nightly update.')
+          : 'YouTube: cumulative net gain since YouTube Analytics began reporting'}
         right={<Seg value={dailyMetric} onChange={(v) => setDailyMetric(v as typeof dailyMetric)} options={[['views', 'Views'], ['subs', 'Subscribers']]} />}>
-        <DailyChart days={data.channel.daily} metric={dailyMetric} />
+        <DailyChart days={data.channel.daily} metric={dailyMetric} ig={data.platform_daily?.instagram ?? []} />
       </Card>
 
       {/* ---- monetisation progress -------------------------------------------------------- */}
@@ -799,27 +802,37 @@ function RetentionChart({ data }: { data: Data }) {
   )
 }
 
-function DailyChart({ days: allDays, metric }: { days: Day[]; metric: 'views' | 'subs' }) {
+function DailyChart({ days: allDays, metric, ig }: { days: Day[]; metric: 'views' | 'subs'; ig: { day: string; views: number }[] }) {
   const [hover, setHover] = useState<number | null>(null)
-  if (!allDays.length) return <p className="text-sm" style={{ color: INK2 }}>No daily data yet.</p>
+  const YT = '#3987e5', IG = '#d55181'
+  const showIg = metric === 'views' && ig.length > 0
+  if (!allDays.length && !showIg) return <p className="text-sm" style={{ color: INK2 }}>No daily data yet.</p>
   // the subs line is cumulative since the first analytics day, so accumulate before windowing to 42 days
   let acc = 0
-  const allVals = allDays.map((d) => metric === 'views' ? d.views : (acc += d.subscribersGained - d.subscribersLost))
-  const days = allDays.slice(-42), vals = allVals.slice(-42)
+  const ytBy = new Map(allDays.map((d) => [d.day, { d, v: metric === 'views' ? d.views : (acc += d.subscribersGained - d.subscribersLost) }]))
+  const igBy = new Map(ig.map((d) => [d.day, d.views]))
+  // one shared day axis: YouTube stops 2–3 days back, Instagram runs through yesterday
+  const dayKeys = Array.from(new Set(Array.from(ytBy.keys()).concat(showIg ? Array.from(igBy.keys()) : []))).sort().slice(-42)
+  const yt = dayKeys.map((k) => ytBy.get(k)?.v ?? null), igv = dayKeys.map((k) => (showIg ? igBy.get(k) ?? null : null))
+  const all = [...yt, ...igv].filter((v): v is number => v != null)
   const W = 900, H = 200, L = 44, R = 12, T = 12, B = 28
-  const lo = Math.min(0, ...vals), max = Math.max(lo + 1, ...vals)
-  const x = (i: number) => L + (i * (W - L - R)) / Math.max(1, days.length - 1)
+  const lo = Math.min(0, ...all), max = Math.max(lo + 1, ...all)
+  const x = (i: number) => L + (i * (W - L - R)) / Math.max(1, dayKeys.length - 1)
   const y = (v: number) => T + (H - T - B) * (1 - (v - lo) / (max - lo))
-  const path = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const line = (vals: (number | null)[]) => {
+    let pen = false
+    return vals.map((v, i) => { if (v == null) { pen = false; return '' } const c = `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; return c }).join(' ')
+  }
   const ticks = [0, 0.5, 1].map((f) => Math.round(lo + (max - lo) * f)).filter((t, i, a) => a.indexOf(t) === i)
+  const hd = hover != null ? ytBy.get(dayKeys[hover])?.d : undefined
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={metric === 'views' ? 'Daily channel views' : 'Cumulative net subscribers'}
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={metric === 'views' ? 'Daily views on YouTube and Instagram' : 'Cumulative net subscribers'}
         onMouseLeave={() => setHover(null)}
         onMouseMove={(e) => {
           const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect()
           const px = ((e.clientX - r.left) / r.width) * W
-          setHover(Math.max(0, Math.min(days.length - 1, Math.round(((px - L) / (W - L - R)) * (days.length - 1)))))
+          setHover(Math.max(0, Math.min(dayKeys.length - 1, Math.round(((px - L) / (W - L - R)) * (dayKeys.length - 1)))))
         }}>
         {ticks.map((t) => (
           <g key={t}>
@@ -827,22 +840,31 @@ function DailyChart({ days: allDays, metric }: { days: Day[]; metric: 'views' | 
             <text x={L - 6} y={y(t) + 4} fontSize={11} textAnchor="end" fill={INK3}>{fmtInt(t)}</text>
           </g>
         ))}
-        {days.map((d, i) => (i % Math.ceil(days.length / 7) === 0 || i === days.length - 1) && (
-          <text key={d.day} x={x(i)} y={H - 8} fontSize={11} textAnchor="middle" fill={INK3}>{d.day.slice(5)}</text>
+        {dayKeys.map((d, i) => (i % Math.ceil(dayKeys.length / 7) === 0 || i === dayKeys.length - 1) && (
+          <text key={d} x={x(i)} y={H - 8} fontSize={11} textAnchor="middle" fill={INK3}>{d.slice(5)}</text>
         ))}
-        <path d={path} fill="none" stroke="#3987e5" strokeWidth={2} strokeLinejoin="round" />
+        <path d={line(yt)} fill="none" stroke={YT} strokeWidth={2} strokeLinejoin="round" />
+        {showIg && <path d={line(igv)} fill="none" stroke={IG} strokeWidth={2} strokeLinejoin="round" />}
         {hover != null && (
           <g>
             <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke={INK3} strokeWidth={1} strokeDasharray="3 3" />
-            <circle cx={x(hover)} cy={y(vals[hover])} r={4} fill="#3987e5" stroke="#1a1a19" strokeWidth={2} />
+            {yt[hover] != null && <circle cx={x(hover)} cy={y(yt[hover] as number)} r={4} fill={YT} stroke="#1a1a19" strokeWidth={2} />}
+            {igv[hover] != null && <circle cx={x(hover)} cy={y(igv[hover] as number)} r={4} fill={IG} stroke="#1a1a19" strokeWidth={2} />}
           </g>
         )}
       </svg>
+      {showIg && (
+        <div className="flex flex-wrap gap-4 text-xs mt-2">
+          <span style={{ color: INK2 }}><Swatch color={YT} />YouTube</span>
+          <span style={{ color: INK2 }}><Swatch color={IG} />Instagram</span>
+        </div>
+      )}
       {hover != null && (
         <div className="absolute top-2 right-3 text-xs rounded border px-2 py-1" style={{ borderColor: GRID, background: '#1a1a19', color: INK }}>
           {metric === 'views'
-            ? <>{days[hover].day}: {fmtInt(days[hover].views)} views · {fmtInt(Math.round(days[hover].estimatedMinutesWatched))} min · +{days[hover].subscribersGained} subs</>
-            : <>{days[hover].day}: {fmtInt(vals[hover])} net subs · +{days[hover].subscribersGained} / −{days[hover].subscribersLost} that day</>}
+            ? <>{dayKeys[hover]}: {hd ? <>YouTube {fmtInt(hd.views)} views · {fmtInt(Math.round(hd.estimatedMinutesWatched))} min · +{hd.subscribersGained} subs</> : <>YouTube not reported yet</>}
+                {igv[hover] != null && <> · Instagram {fmtInt(igv[hover] as number)} views</>}</>
+            : <>{dayKeys[hover]}: {yt[hover] == null ? '—' : fmtInt(yt[hover] as number)} net subs{hd ? <> · +{hd.subscribersGained} / −{hd.subscribersLost} that day</> : null}</>}
         </div>
       )}
     </div>
