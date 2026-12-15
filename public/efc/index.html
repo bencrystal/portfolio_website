@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-Cc00rDIH.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-njLtNaJB.css">
+  <script type="module" crossorigin src="/efc/assets/index-By9u1san.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-Ui5hU4R0.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -48,13 +48,7 @@
       <button id="share" class="btn online-only">Copy invite link</button>
       <ul id="players"></ul>
       <div id="fighter">
-        <div class="small">Your stand-in fighter</div>
-        <div class="fighter-row">
-          <button id="bodyPrev" class="btn x" aria-label="Previous body">&lsaquo;</button>
-          <img id="bodyImg" alt="">
-          <div class="fighter-text"><b id="bodyName"></b><span id="bodyDesc" class="chips" style="justify-content:flex-start"></span></div>
-          <button id="bodyNext" class="btn x" aria-label="Next body">&rsaquo;</button>
-        </div>
+        <div class="small">Your fighter's legs</div>
         <div class="row three" id="styles">
           <button class="btn style" data-style="doll">Paper doll</button>
           <button class="btn style" data-style="doodle">Doodle</button>
@@ -85,9 +79,13 @@
         <button class="tile" id="tileBody" type="button"><img alt=""><b>Your fighter</b><span>Tap to take a photo</span></button>
         <button class="tile" id="tileWeapon" type="button"><img alt=""><b>Your weapon</b><span>Tap to take a photo</span></button>
       </div>
+      <div class="tiles dice">
+        <button id="diceBody" class="btn" type="button">🎲 Surprise me</button>
+        <button id="diceWeapon" class="btn" type="button">🎲 Surprise me</button>
+      </div>
       <button id="lastBody" class="btn hidden" type="button">Use my last fighter again</button>
       <ul id="photoWho"></ul>
-      <p class="small hint">Big = tough and slow. Small = quick. What it is picks its power.</p>
+      <p class="small hint">Big = tough and slow. Small = quick. What it is picks its power. Skip one and you get something random.</p>
       <input id="fileBody" type="file" accept="image/*" capture="environment" hidden>
       <input id="fileWeapon" type="file" accept="image/*" capture="environment" hidden>
     </div>
@@ -124,6 +122,7 @@
         </div>
       </div>
       <div id="readyRow"></div>
+      <button id="readyBtn" class="btn primary hidden" type="button">Ready</button>
       <button id="introMore" class="btn x" type="button" aria-label="Explain in words">?</button>
       <p id="introText" class="small hidden"></p>
     </div>
