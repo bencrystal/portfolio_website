@@ -1,35 +1,37 @@
 {
-  "date": "2026-12-14", "written_at": "2026-12-14T12:40:00Z",
-  "headline": "Ear tests and music-skill Shorts shipping; no failures, no decisions waiting.",
+  "date": "2026-12-15", "written_at": "2026-12-15T12:40:00Z",
+  "headline": "Liam wins the voice re-test; color memory Short went out; nothing needs you.",
   "metrics": [
-    {"label": "Subscribers", "value": "128", "delta": "+0"},
-    {"label": "Views · Dec 11", "value": "6,219"},
+    {"label": "Subscribers", "value": "130", "delta": "+2"},
+    {"label": "Views · Dec 12", "value": "3,313"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "317,896", "delta": "+36,544"},
-    {"label": "ElevenLabs credits used", "value": "672 / 53,448"}
+    {"label": "Instagram views", "value": "351,941", "delta": "+34,045"},
+    {"label": "ElevenLabs credits used", "value": "724 / 53,448"}
   ],
   "happened": [
-    "Major or minor and Which interval Shorts went out for the first time.",
-    "Pokémon with runner strip was dropped, below the channel's median views.",
-    "The only ear test judged so far sits far under the channel's median.",
-    "Ear tests are now the bulk of uploads, four a day."
+    "Voice re-test decided: liam kept as the voice.",
+    "The first color memory Short, Which color did you see, went out.",
+    "Four ear Shorts and one Pokémon rapid-fire uploaded since yesterday."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Title", "a": "challenge 66.8 (8)", "b": "question 61.9 (4)", "status": "early"},
-    {"name": "Voice re-test", "a": "liam 69.8 (12)", "b": "ash 65.7 (9)", "status": "tie"},
-    {"name": "Ladder re-test", "a": "dots 72.7 (12)", "b": "chip 66.2 (9)", "status": "tie"},
-    {"name": "Rapid ending", "a": "spoken 59.1 (34)", "b": "loop 58.7 (13)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 60.5 (21)", "b": "coral 57.7 (13)", "status": "tie"}
+    {"name": "Voice re-test", "a": "liam 72.4 (12)", "b": "ash 63.8 (10)", "status": "decided", "note": "liam kept, leads 14%"},
+    {"name": "Title", "a": "challenge 66.7 (8)", "b": "question 61.8 (5)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.5 (13)", "b": "chip 66.2 (9)", "status": "tie"},
+    {"name": "Rapid ending", "a": "spoken 59.0 (34)", "b": "loop 58.7 (13)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 60.4 (21)", "b": "coral 57.7 (13)", "status": "tie"}
+  ],
+  "viewers": [
+    "YouTube: a musician says chord difficulty levels are \"made up\". The Dec 14 rule already covers it."
   ],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 11, three days behind.",
-    "Facebook still shows almost no views."
+    "Analytics still end at Dec 12, three days behind.",
+    "Facebook has 3 views across 316 posts."
   ],
   "changes": [
-    "Two more ear A/B tests were queued: loop-ready ending and decide time.",
-    "Ledger now numbers repeated slugs so same-day ear tests stop overwriting."
+    "Verdicts now count YouTube plus Instagram views.",
+    "Instagram comments now feed the dashboard and this brief."
   ]
 }
