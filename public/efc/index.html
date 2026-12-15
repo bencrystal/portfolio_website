@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-BC-Qhqm-.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-C5aXFYLn.css">
+  <script type="module" crossorigin src="/efc/assets/index-Cc00rDIH.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-njLtNaJB.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -52,7 +52,7 @@
         <div class="fighter-row">
           <button id="bodyPrev" class="btn x" aria-label="Previous body">&lsaquo;</button>
           <img id="bodyImg" alt="">
-          <div class="fighter-text"><b id="bodyName"></b><span id="bodyDesc"></span></div>
+          <div class="fighter-text"><b id="bodyName"></b><span id="bodyDesc" class="chips" style="justify-content:flex-start"></span></div>
           <button id="bodyNext" class="btn x" aria-label="Next body">&rsaquo;</button>
         </div>
         <div class="row three" id="styles">
@@ -60,7 +60,7 @@
           <button class="btn style" data-style="doodle">Doodle</button>
           <button class="btn style" data-style="stick">Stick puppet</button>
         </div>
-        <p class="small">When the host starts, everyone gets 75 seconds to photograph a fighter and a weapon. Skip a photo and you get the stand-in above.</p>
+        <p class="small">Start gives everyone 75 seconds to photograph a fighter and a weapon.</p>
       </div>
       <div id="addbots" class="hidden">
         <div class="small">Add a bot</div>
@@ -72,7 +72,7 @@
       </div>
       <button id="start" class="btn primary hidden">Start match</button>
       <p id="waiting" class="small hidden">Waiting for the host to start</p>
-      <p class="small hint">Stick to move. A swings after a short wind-up, so watch for theirs. B throws, hold it to throw harder. C dashes, and a dash goes straight through an attack. The ring under you shows when your dash is back. Grab tape off the floor to survive one extra hit. The star is your fighter's own power, which depends on what they are. With empty hands, A is a shove. Glue slows you, drawing pins hurt, and after a while the edges of the picture close in. Small things are fast and fragile. Big things are slow and tough.</p>
+<button id="helpBtn" class="btn quiet" type="button">How to play ?</button>
       <button id="leave" class="btn quiet">Leave room</button>
     </div>
   </div>
@@ -87,7 +87,7 @@
       </div>
       <button id="lastBody" class="btn hidden" type="button">Use my last fighter again</button>
       <ul id="photoWho"></ul>
-      <p class="small hint">Big things make slow, tough fighters. Small things make quick, fragile ones. Long things become polearms, small things throwing stars, chunky things hammers. You open with your own weapon, then they get passed round.</p>
+      <p class="small hint">Big = tough and slow. Small = quick. What it is picks its power.</p>
       <input id="fileBody" type="file" accept="image/*" capture="environment" hidden>
       <input id="fileWeapon" type="file" accept="image/*" capture="environment" hidden>
     </div>
@@ -109,8 +109,23 @@
     <div id="scores"></div>
     <div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
     <div id="intro" class="hidden">
-      <img id="introImg" alt="">
-      <div><div class="small">This round you hold</div><b id="introTitle"></b><span id="introKind"></span><span id="introHow"></span><span id="introPower"></span></div>
+      <div class="intro-cols">
+        <div class="intro-col">
+          <div class="tiny">You hold</div>
+          <img id="introImg" alt="">
+          <b id="introTitle"></b>
+          <div id="introChips" class="chips"></div>
+        </div>
+        <div class="intro-col">
+          <div class="tiny">Your power ★</div>
+          <canvas id="introDemo" width="220" height="140"></canvas>
+          <b id="introPowerName"></b>
+          <div id="introPowerWords" class="chips"></div>
+        </div>
+      </div>
+      <div id="readyRow"></div>
+      <button id="introMore" class="btn x" type="button" aria-label="Explain in words">?</button>
+      <p id="introText" class="small hidden"></p>
     </div>
     <div id="stickzone"></div>
     <div id="stick" class="hidden"><div id="knob"></div></div>
@@ -119,6 +134,22 @@
     <button id="btnC" class="pad">C<small>dash</small></button>
     <button id="btnB" class="pad">B<small>throw</small></button>
     <button id="btnA" class="pad">A<small>swing</small></button>
+  </div>
+
+  <div id="help" class="screen hidden">
+    <div class="card wide">
+      <div class="help-grid">
+        <div><span class="key a">A</span><b>Swing</b><i>miss and you are stuck a moment</i></div>
+        <div><span class="key b">B</span><b>Throw</b><i>hold to throw harder, then fetch it</i></div>
+        <div><span class="key c">C</span><b>Dash</b><i>goes straight through attacks</i></div>
+        <div><span class="key s">★</span><b>Power</b><i>your fighter's own trick, when it glows</i></div>
+        <div><span class="key p">♥</span><b>Hearts</b><i>small is fast, big is tough</i></div>
+        <div><span class="key p">✚</span><b>Tape</b><i>pick it up to survive one hit</i></div>
+        <div><span class="key p">▲</span><b>Pins and glue</b><i>pins hurt, glue slows</i></div>
+        <div><span class="key p">🔥</span><b>The edges burn</b><i>stay inside the picture</i></div>
+      </div>
+      <button id="helpClose" class="btn primary" type="button">Got it</button>
+    </div>
   </div>
 
   <div id="menu" class="screen hidden">
