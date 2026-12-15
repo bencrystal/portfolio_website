@@ -1,0 +1,85 @@
+{
+  "sfx": {
+    "swing": [
+      "swing-1.mp3",
+      "swing-2.mp3",
+      "swing-3.mp3"
+    ],
+    "throw": [
+      "throw-1.mp3",
+      "throw-2.mp3",
+      "throw-3.mp3"
+    ],
+    "hurt": [
+      "hurt-1.mp3",
+      "hurt-2.mp3",
+      "hurt-3.mp3"
+    ],
+    "kill": [
+      "kill-1.mp3",
+      "kill-2.mp3",
+      "kill-3.mp3"
+    ],
+    "clash": [
+      "clash-1.mp3",
+      "clash-2.mp3",
+      "clash-3.mp3"
+    ],
+    "deflect": [
+      "deflect-1.mp3",
+      "deflect-2.mp3",
+      "deflect-3.mp3"
+    ],
+    "dodge": [
+      "dodge-1.mp3",
+      "dodge-2.mp3",
+      "dodge-3.mp3"
+    ],
+    "block": [
+      "block-1.mp3",
+      "block-2.mp3",
+      "block-3.mp3"
+    ],
+    "tape": [
+      "tape-1.mp3",
+      "tape-2.mp3",
+      "tape-3.mp3"
+    ],
+    "pickup": [
+      "pickup-1.mp3",
+      "pickup-2.mp3",
+      "pickup-3.mp3"
+    ],
+    "land": [
+      "land-1.mp3",
+      "land-2.mp3",
+      "land-3.mp3"
+    ],
+    "bounce": [
+      "bounce-1.mp3",
+      "bounce-2.mp3",
+      "bounce-3.mp3"
+    ],
+    "dash": [
+      "dash-1.mp3",
+      "dash-2.mp3"
+    ],
+    "count": [
+      "count-1.mp3",
+      "count-2.mp3"
+    ],
+    "go": [
+      "go-1.mp3",
+      "go-2.mp3"
+    ],
+    "win": [
+      "win-1.mp3",
+      "win-2.mp3",
+      "win-3.mp3"
+    ]
+  },
+  "music": [
+    "loop-1.mp3",
+    "loop-2.mp3"
+  ]
+}
