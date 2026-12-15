@@ -16,7 +16,7 @@ type Ypp = { subscribers: number; subscribers_needed: number; watch_hours_365d: 
 type Budget = { elevenlabs?: { tier?: string; used?: number; limit?: number; resets?: string | null; error?: string } }
 type Day = { day: string; views: number; estimatedMinutesWatched: number; subscribersGained: number; subscribersLost: number }
 type Episode = { slug: string; pack: string; title: string; theme: string; status: string; youtube_id: string | null; created_at: number }
-type Comment = { video: string; title: string; author: string; text: string; likes: number; at: string }
+type Comment = { video: string | null; title: string; author: string; text: string; likes: number; at: string; platform?: 'youtube' | 'instagram'; url?: string | null }
 type ExpVariantRow = { n: number; avp: number | null; views: number | null; subs?: number | null; score?: number | null; metric?: string; rel?: number; packs?: Record<string, { n: number; score: number | null }> }
 type Experiments = {
   config: { min_n: number; max_n: number; min_lead: number; experiments: { id: string; question: string; parallel?: boolean; min_n?: number; max_n?: number; min_lead?: number; variants: Record<string, Record<string, unknown>> }[] }
@@ -30,6 +30,7 @@ type Data = {
   videos: Video[]
   ledger: { episodes: Episode[]; used: Record<string, Record<string, number>> }
   comments?: Comment[]
+  comments_note?: string | null
   formats?: Record<string, { n: number; median_views: number; avp: number | null; fitness: number; slot: string; mech: string; cue: string; twist: string; label: string }>
   experiments?: Experiments
   retention?: Record<string, [number, number][]>
@@ -430,18 +431,21 @@ export default function Dashboard() {
 
       <SectionHead id="viewers" title="Viewers" sub="What people say in the comments" />
       {/* ---- comments --------------------------------------------------------------------- */}
-      <Card title="Recent comments" sub="Top comments on the newest videos — the qualitative side of the numbers" right={
+      <Card title="Recent comments" sub={data.comments_note ?? 'Newest comments from YouTube and Instagram, updated nightly'} right={
         (data.comments?.length ?? 0) > 8 && (
           <button onClick={() => setAllComments(!allComments)} className="text-xs rounded-md border px-2.5 py-1" style={{ borderColor: GRID, color: INK2 }}>
-            {allComments ? 'Show fewer' : `Show all ${Math.min(data.comments!.length, 30)}`}
+            {allComments ? 'Show fewer' : `Show all ${Math.min(data.comments!.length, 60)}`}
           </button>
         )}>
         {data.comments?.length ? (
           <ul className="space-y-3 text-sm">
-            {data.comments.slice(0, allComments ? 30 : 8).map((c, i) => (
+            {data.comments.slice(0, allComments ? 60 : 8).map((c, i) => (
               <li key={i} className="border-t pt-3" style={{ borderColor: GRID }}>
                 <p style={{ color: INK }}>{c.text}</p>
-                <p className="text-xs mt-1" style={{ color: INK3 }}>{c.author} · {c.likes} likes · <a href={`https://youtu.be/${c.video}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{c.title}</a> · {ago(c.at)}</p>
+                <p className="text-xs mt-1" style={{ color: INK3 }}>
+                  <span style={{ color: c.platform === 'instagram' ? '#d55181' : '#3987e5' }}>{c.platform === 'instagram' ? 'Instagram' : 'YouTube'}</span>
+                  {' · '}{c.author} · {c.likes} likes · <a href={c.platform === 'instagram' ? (c.url ?? '#') : `https://youtu.be/${c.video}`} target="_blank" rel="noopener noreferrer" className="hover:underline">{c.title || 'reel'}</a> · {ago(c.at)}
+                </p>
               </li>
             ))}
           </ul>
@@ -580,7 +584,7 @@ type BriefTest = { name: string; a: string; b: string; status: 'early' | 'leadin
 type Brief = {
   date: string; written_at: string; headline: string
   metrics?: BriefMetric[]; tests?: BriefTest[]
-  happened: string[]; decisions: BriefDecision[]; ideas: string[]; watch: string[]; changes?: string[]
+  happened: string[]; decisions: BriefDecision[]; ideas: string[]; watch: string[]; changes?: string[]; viewers?: string[]
 }
 
 // The morning brief: written by the daily Claude task after the analytics job, so Ben reads one panel
@@ -644,6 +648,7 @@ function BriefPanel({ brief }: { brief: Brief }) {
 
       <div className="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-5">
         <Bullets title="What happened" items={brief.happened} />
+        <Bullets title="What viewers said" items={brief.viewers} />
         <Bullets title="Watching" items={brief.watch} />
         <Bullets title="Ideas" items={brief.ideas} />
         <Bullets title="Changed since yesterday" items={brief.changes} />
