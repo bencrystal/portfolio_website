@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#f3e6cf">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-C2tKM60D.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-mLboS0wJ.css">
+  <script type="module" crossorigin src="/efc/assets/index-D9jFn_pd.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-D92d44cB.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -87,6 +87,18 @@
     </div>
   </div>
 
+  <div id="pick" class="screen hidden">
+    <div class="card wide">
+      <h2>Is the bright part your thing?</h2>
+      <p class="small" id="pickHint">If not, tap the thing in the photo.</p>
+      <canvas id="pickCanvas"></canvas>
+      <div class="row">
+        <button id="pickRetake" class="btn" type="button">Retake</button>
+        <button id="pickUse" class="btn primary" type="button">Use it</button>
+      </div>
+    </div>
+  </div>
+
   <div id="hud" class="hidden">
     <div id="scores"></div>
     <div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
@@ -116,6 +128,7 @@
     </div>
   </div>
   <button id="mute" class="btn quiet" type="button">Sound on</button>
+  <div id="flash"></div>
   <div id="toast" class="hidden"></div>
   <div id="rotate"><div>Turn your phone sideways</div></div>
 </body>
