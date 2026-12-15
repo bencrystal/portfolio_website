@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-By9u1san.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-Ui5hU4R0.css">
+  <script type="module" crossorigin src="/efc/assets/index-BmUkOw31.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-Cx_aY2zD.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -21,8 +21,10 @@
   <div id="home" class="screen">
     <div class="card">
       <h1><span>Everything</span><span>Fight</span><span>Club</span></h1>
-      <label for="name">Your name</label>
-      <input id="name" maxlength="12" autocomplete="off" placeholder="Player">
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" maxlength="12" autocomplete="off" placeholder="Player">
+      </div>
       <button id="create" class="btn primary">Create a room</button>
       <p class="small solo-only">This page plays against bots on your own device. Online rooms with friends and AI-named photos need the full version.</p>
       <div class="or online-only">or join one</div>
@@ -55,6 +57,14 @@
           <button class="btn style" data-style="stick">Stick puppet</button>
         </div>
         <p class="small">Start gives everyone 75 seconds to photograph a fighter and a weapon.</p>
+      </div>
+      <div id="stagepick">
+      <div class="small">Stage <span id="stageNote"></span></div>
+      <div class="row three" id="stages">
+        <button class="btn stagebtn" data-stage="desk" type="button">Classroom</button>
+        <button class="btn stagebtn" data-stage="campfire" type="button">Campfire</button>
+        <button class="btn stagebtn" data-stage="office" type="button">Office</button>
+      </div>
       </div>
       <div id="addbots" class="hidden">
         <div class="small">Add a bot</div>
@@ -129,6 +139,8 @@
     <div id="stickzone"></div>
     <div id="stick" class="hidden"><div id="knob"></div></div>
     <button id="menuBtn" class="btn quiet" type="button">Menu</button>
+    <button id="emoteBtn" class="btn quiet" type="button" aria-label="Stickers">☺</button>
+    <div id="emotes" class="hidden"></div>
     <button id="btnS" class="pad">★<small id="btnSLabel">power</small></button>
     <button id="btnC" class="pad">C<small>dash</small></button>
     <button id="btnB" class="pad">B<small>throw</small></button>
