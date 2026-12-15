@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-Ckwak3GC.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-DvzVMLyY.css">
+  <script type="module" crossorigin src="/efc/assets/index-BC-Qhqm-.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-C5aXFYLn.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -72,7 +72,7 @@
       </div>
       <button id="start" class="btn primary hidden">Start match</button>
       <p id="waiting" class="small hidden">Waiting for the host to start</p>
-      <p class="small hint">Stick to move. A swings after a short wind-up, so watch for theirs. B throws, hold it to throw harder. C dashes, and a dash goes straight through an attack. The ring under you shows when your dash is back. Grab tape off the floor to survive one extra hit. With empty hands, A is a shove. Glue slows you, drawing pins hurt, and after a while the edges of the picture close in. Small things are fast and fragile. Big things are slow and tough.</p>
+      <p class="small hint">Stick to move. A swings after a short wind-up, so watch for theirs. B throws, hold it to throw harder. C dashes, and a dash goes straight through an attack. The ring under you shows when your dash is back. Grab tape off the floor to survive one extra hit. The star is your fighter's own power, which depends on what they are. With empty hands, A is a shove. Glue slows you, drawing pins hurt, and after a while the edges of the picture close in. Small things are fast and fragile. Big things are slow and tough.</p>
       <button id="leave" class="btn quiet">Leave room</button>
     </div>
   </div>
@@ -85,6 +85,7 @@
         <button class="tile" id="tileBody" type="button"><img alt=""><b>Your fighter</b><span>Tap to take a photo</span></button>
         <button class="tile" id="tileWeapon" type="button"><img alt=""><b>Your weapon</b><span>Tap to take a photo</span></button>
       </div>
+      <button id="lastBody" class="btn hidden" type="button">Use my last fighter again</button>
       <ul id="photoWho"></ul>
       <p class="small hint">Big things make slow, tough fighters. Small things make quick, fragile ones. Long things become polearms, small things throwing stars, chunky things hammers. You open with your own weapon, then they get passed round.</p>
       <input id="fileBody" type="file" accept="image/*" capture="environment" hidden>
@@ -109,11 +110,12 @@
     <div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
     <div id="intro" class="hidden">
       <img id="introImg" alt="">
-      <div><div class="small">This round you hold</div><b id="introTitle"></b><span id="introKind"></span><span id="introHow"></span></div>
+      <div><div class="small">This round you hold</div><b id="introTitle"></b><span id="introKind"></span><span id="introHow"></span><span id="introPower"></span></div>
     </div>
     <div id="stickzone"></div>
     <div id="stick" class="hidden"><div id="knob"></div></div>
     <button id="menuBtn" class="btn quiet" type="button">Menu</button>
+    <button id="btnS" class="pad">★<small id="btnSLabel">power</small></button>
     <button id="btnC" class="pad">C<small>dash</small></button>
     <button id="btnB" class="pad">B<small>throw</small></button>
     <button id="btnA" class="pad">A<small>swing</small></button>
