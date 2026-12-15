@@ -12,73 +12,78 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-Bo2X0KUD.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-80zkP7-2.css">
+  <script type="module" crossorigin src="/efc/assets/index-DLomDCl0.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-lvzLs2Lc.css">
 </head>
 <body>
   <canvas id="c"></canvas>
 
   <div id="home" class="screen">
-    <div class="card">
-      <h1><span>Everything</span><span>Fight</span><span>Club</span></h1>
-      <div>
+    <div class="card"><div class="cols">
+      <div class="col">
+        <h1><span>Everything</span><span>Fight</span><span>Club</span></h1>
         <label for="name">Your name</label>
         <input id="name" maxlength="12" autocomplete="off" placeholder="Player">
       </div>
-      <button id="create" class="btn primary">Create a room</button>
-      <p class="small solo-only">This page plays against bots on your own device. Online rooms with friends and AI-named photos need the full version.</p>
-      <div class="or online-only">or join one</div>
-      <div class="row online-only">
-        <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
-        <button id="join" class="btn">Join</button>
+      <div class="col">
+        <button id="create" class="btn primary">Create a room</button>
+        <p class="small solo-only">This page plays against bots on your own device. Online rooms with friends and AI-named photos need the full version.</p>
+        <div class="or online-only">or join one</div>
+        <div class="row online-only">
+          <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
+          <button id="join" class="btn">Join</button>
+        </div>
+        <div class="or">or practise against a bot</div>
+        <div class="row three">
+          <button class="btn botplay" data-level="0">Easy</button>
+          <button class="btn botplay" data-level="1">Medium</button>
+          <button class="btn botplay" data-level="2">Hard</button>
+        </div>
+        <p id="installHint" class="small hidden">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>
+        <p id="err" class="err"></p>
       </div>
-      <div class="or">or practise against a bot</div>
-      <div class="row three">
-        <button class="btn botplay" data-level="0">Easy</button>
-        <button class="btn botplay" data-level="1">Medium</button>
-        <button class="btn botplay" data-level="2">Hard</button>
-      </div>
-      <p id="installHint" class="small hidden">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>
-      <p id="err" class="err"></p>
-    </div>
+    </div></div>
   </div>
 
   <div id="lobby" class="screen hidden">
-    <div class="card">
-      <div class="small online-only">Room code</div>
-      <div id="roomcode" class="code online-only"></div>
-      <button id="share" class="btn online-only">Copy invite link</button>
-      <ul id="players"></ul>
-      <div id="fighter">
-        <div class="small">Your fighter's legs</div>
-        <div class="row three" id="styles">
-          <button class="btn style" data-style="doll">Paper doll</button>
-          <button class="btn style" data-style="doodle">Doodle</button>
-          <button class="btn style" data-style="stick">Stick puppet</button>
-        </div>
-        <p class="small">Start gives everyone 75 seconds to photograph a fighter and a weapon.</p>
-      </div>
-      <div id="stagepick">
-      <div class="small">Stage <span id="stageNote"></span></div>
-      <div class="row three" id="stages">
-        <button class="btn stagebtn" data-stage="desk" type="button">Classroom</button>
-        <button class="btn stagebtn" data-stage="campfire" type="button">Campfire</button>
-        <button class="btn stagebtn" data-stage="office" type="button">Office</button>
-      </div>
-      </div>
-      <div id="addbots" class="hidden">
-        <div class="small">Add a bot</div>
-        <div class="row three">
-          <button class="btn addbot" data-level="0">Easy</button>
-          <button class="btn addbot" data-level="1">Medium</button>
-          <button class="btn addbot" data-level="2">Hard</button>
+    <div class="card"><div class="cols">
+      <div class="col">
+        <div class="small online-only">Room code</div>
+        <div id="roomcode" class="code online-only"></div>
+        <button id="share" class="btn online-only">Copy invite link</button>
+        <ul id="players"></ul>
+        <div id="fighter">
+          <div class="small">Your fighter's legs</div>
+          <div class="row three" id="styles">
+            <button class="btn style" data-style="doll">Paper doll</button>
+            <button class="btn style" data-style="doodle">Doodle</button>
+            <button class="btn style" data-style="stick">Stick puppet</button>
+          </div>
         </div>
       </div>
-      <button id="start" class="btn primary hidden">Start match</button>
-      <p id="waiting" class="small hidden">Waiting for the host to start</p>
-<button id="helpBtn" class="btn quiet" type="button">How to play ?</button>
-      <button id="leave" class="btn quiet">Leave room</button>
-    </div>
+      <div class="col">
+        <div class="small">Stage <span id="stageNote"></span></div>
+        <div class="row three" id="stages">
+          <button class="btn stagebtn" data-stage="desk" type="button">Classroom</button>
+          <button class="btn stagebtn" data-stage="campfire" type="button">Campfire</button>
+          <button class="btn stagebtn" data-stage="office" type="button">Office</button>
+        </div>
+        <div id="addbots" class="hidden">
+          <div class="small">Add a bot</div>
+          <div class="row three">
+            <button class="btn addbot" data-level="0">Easy</button>
+            <button class="btn addbot" data-level="1">Medium</button>
+            <button class="btn addbot" data-level="2">Hard</button>
+          </div>
+        </div>
+        <button id="start" class="btn primary hidden">Start match</button>
+        <p id="waiting" class="small hidden">Waiting for the host to start</p>
+        <div class="row two">
+          <button id="helpBtn" class="btn" type="button">How to play</button>
+          <button id="leave" class="btn" type="button">Leave room</button>
+        </div>
+      </div>
+    </div></div>
   </div>
 
   <div id="photos" class="screen hidden">
@@ -94,6 +99,7 @@
         <button id="diceWeapon" class="btn" type="button">🎲 Surprise me</button>
       </div>
       <button id="lastBody" class="btn hidden" type="button">Use my last fighter again</button>
+      <button id="photoReady" class="btn primary hidden" type="button" disabled>Ready</button>
       <ul id="photoWho"></ul>
       <p class="small hint">Big = tough and slow. Small = quick. What it is picks its power. Skip one and you get something random.</p>
       <input id="fileBody" type="file" accept="image/*" capture="environment" hidden>
@@ -141,10 +147,11 @@
     <button id="menuBtn" class="btn quiet" type="button">Menu</button>
     <button id="emoteBtn" class="btn quiet" type="button" aria-label="Stickers">☺</button>
     <div id="emotes" class="hidden"></div>
-    <button id="btnS" class="pad">★<small id="btnSLabel">power</small></button>
-    <button id="btnC" class="pad">C<small>dash</small></button>
-    <button id="btnB" class="pad">B<small>throw</small></button>
-    <button id="btnA" class="pad">A<small>swing</small></button>
+    <button id="btnS" class="pad">★<small id="btnSLabel">power</small><kbd>I</kbd></button>
+    <button id="btnC" class="pad">C<small>dash</small><kbd>L</kbd></button>
+    <button id="btnB" class="pad">B<small>throw</small><kbd>K</kbd></button>
+    <button id="btnA" class="pad">A<small>swing</small><kbd>J</kbd></button>
+    <div id="keysHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
   </div>
 
   <div id="help" class="screen hidden">
@@ -158,26 +165,32 @@
         <div><span class="key p">✚</span><b>Tape</b><i>pick it up to survive one hit</i></div>
         <div><span class="key p">▲</span><b>Pins and glue</b><i>pins hurt, glue slows</i></div>
         <div><span class="key p">🔥</span><b>The edges burn</b><i>stay inside the picture</i></div>
+        <div class="keys-only"><span class="key p">⌨</span><b>On a laptop</b><i>WASD move · J swing · K throw · L dash · I power</i></div>
+        <div class="keys-only"><span class="key p">🖱</span><b>Or a mouse</b><i>click swings · right-click throws</i></div>
       </div>
       <button id="helpClose" class="btn primary" type="button">Got it</button>
     </div>
   </div>
 
   <div id="menu" class="screen hidden">
-    <div class="card">
-      <h2>Paused for you only</h2>
-      <p class="small">The match carries on while this is open.</p>
-      <button id="menuResume" class="btn primary" type="button">Back to the fight</button>
-      <button id="menuSfx" class="btn" type="button">Sound effects: on</button>
-      <button id="menuMusic" class="btn" type="button">Music: on</button>
-      <button id="menuFull" class="btn" type="button">Full screen</button>
-      <p id="fullHint" class="small hidden">On an iPhone, a web page cannot fill the screen by itself. Tap Share, then Add to Home Screen, and open the game from that icon.</p>
-      <button id="menuLook" class="btn" type="button">Look</button>
-      <button id="menuBuild" class="btn" type="button">Fighter</button>
-      <button id="menuTint" class="btn" type="button">Paper</button>
-      <button id="menuLeave" class="btn" type="button">Leave to main menu</button>
-      <p class="small hint">Laptop: WASD moves, click swings, right-click throws, Shift dashes, Q is your power. Esc opens this menu. V switches the cut, B the fighter build, N the paper.</p>
-    </div>
+    <div class="card"><div class="cols">
+      <div class="col">
+        <h2>Paused for you only</h2>
+        <p class="small">The match carries on while this is open.</p>
+        <button id="menuResume" class="btn primary" type="button">Back to the fight</button>
+        <button id="menuSfx" class="btn" type="button">Sound effects: on</button>
+        <button id="menuMusic" class="btn" type="button">Music: on</button>
+        <button id="menuFull" class="btn" type="button">Full screen</button>
+        <p id="fullHint" class="small hidden">On an iPhone, a web page cannot fill the screen by itself. Tap Share, then Add to Home Screen, and open the game from that icon.</p>
+      </div>
+      <div class="col">
+        <button id="menuLook" class="btn" type="button">Look</button>
+        <button id="menuBuild" class="btn" type="button">Fighter</button>
+        <button id="menuTint" class="btn" type="button">Paper</button>
+        <button id="menuLeave" class="btn" type="button">Leave to main menu</button>
+        <p class="small hint keys-only">Keys: WASD move · J swing · K throw · L dash · I power · Esc menu. A mouse click swings and a right-click throws.</p>
+      </div>
+    </div></div>
   </div>
   <button id="mute" class="btn quiet" type="button">Sound on</button>
   <div id="flash"></div>
