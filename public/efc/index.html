@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#f3e6cf">
+  <meta name="theme-color" content="#5a4332">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fight Club">
+  <link rel="manifest" href="/efc/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-D9jFn_pd.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-D92d44cB.css">
+  <script type="module" crossorigin src="/efc/assets/index-Ckwak3GC.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-DvzVMLyY.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -32,6 +36,7 @@
         <button class="btn botplay" data-level="1">Medium</button>
         <button class="btn botplay" data-level="2">Hard</button>
       </div>
+      <p id="installHint" class="small hidden">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>
       <p id="err" class="err"></p>
     </div>
   </div>
@@ -120,6 +125,8 @@
       <p class="small">The match carries on while this is open.</p>
       <button id="menuResume" class="btn primary" type="button">Back to the fight</button>
       <button id="menuSound" class="btn" type="button">Sound on</button>
+      <button id="menuFull" class="btn" type="button">Full screen</button>
+      <p id="fullHint" class="small hidden">On an iPhone, a web page cannot fill the screen by itself. Tap Share, then Add to Home Screen, and open the game from that icon.</p>
       <button id="menuLook" class="btn" type="button">Look</button>
       <button id="menuBuild" class="btn" type="button">Fighter</button>
       <button id="menuTint" class="btn" type="button">Paper</button>
