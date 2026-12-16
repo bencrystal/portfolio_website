@@ -1,37 +1,32 @@
 {
-  "date": "2026-12-15", "written_at": "2026-12-15T12:40:00Z",
-  "headline": "Liam wins the voice re-test; color memory Short went out; nothing needs you.",
+  "date": "2026-12-16", "written_at": "2026-12-16T12:45:00Z",
+  "headline": "Ear test \"Which note is higher?\" promoted; nothing needs you today.",
   "metrics": [
-    {"label": "Subscribers", "value": "130", "delta": "+2"},
-    {"label": "Views · Dec 12", "value": "3,313"},
+    {"label": "Subscribers", "value": "132", "delta": "+2"},
+    {"label": "Views · Dec 13", "value": "3,651"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "351,941", "delta": "+34,045"},
-    {"label": "ElevenLabs credits used", "value": "724 / 53,448"}
+    {"label": "Instagram views", "value": "372,600", "delta": "+20,659"},
+    {"label": "ElevenLabs credits used", "value": "737 / 53,448"}
   ],
   "happened": [
-    "Voice re-test decided: liam kept as the voice.",
-    "The first color memory Short, Which color did you see, went out.",
-    "Four ear Shorts and one Pokémon rapid-fire uploaded since yesterday."
+    "Explorer verdict: Which note is higher? promoted into the rapid-fire rotation.",
+    "Four ear Shorts and one Pokémon shadows rapid-fire uploaded since yesterday."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Voice re-test", "a": "liam 72.4 (12)", "b": "ash 63.8 (10)", "status": "decided", "note": "liam kept, leads 14%"},
-    {"name": "Title", "a": "challenge 66.7 (8)", "b": "question 61.8 (5)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.5 (13)", "b": "chip 66.2 (9)", "status": "tie"},
-    {"name": "Rapid ending", "a": "spoken 59.0 (34)", "b": "loop 58.7 (13)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 60.4 (21)", "b": "coral 57.7 (13)", "status": "tie"}
+    {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 62.0 (6)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.5 (14)", "b": "chip 66.2 (9)", "status": "tie"},
+    {"name": "Rapid ending", "a": "spoken 59.0 (34)", "b": "loop 58.6 (13)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 60.4 (21)", "b": "coral 57.6 (13)", "status": "tie"},
+    {"name": "Motion", "a": "calm 3,985 (5)", "b": "lively 1,169 (5)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": [
-    "YouTube: a musician says chord difficulty levels are \"made up\". The Dec 14 rule already covers it."
-  ],
+  "viewers": [],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 12, three days behind.",
-    "Facebook has 3 views across 316 posts."
+    "Analytics still end at Dec 13, three days behind.",
+    "Theme fitness rates Which note is higher at 0.4 despite the promotion.",
+    "Facebook has 3 views across 321 posts."
   ],
-  "changes": [
-    "Verdicts now count YouTube plus Instagram views.",
-    "Instagram comments now feed the dashboard and this brief."
-  ]
+  "changes": []
 }
