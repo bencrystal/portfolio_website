@@ -1,0 +1,110 @@
+[
+  {
+    "id": "duck",
+    "name": "Rubber Duck",
+    "title": "Squeaky Menace",
+    "kind": "star",
+    "img": "duck.jpg",
+    "mask": "duck-mask.png",
+    "size": 0.09
+  },
+  {
+    "id": "scissors",
+    "name": "Scissors",
+    "title": "The Tailor's Regret",
+    "kind": "star",
+    "img": "scissors.jpg",
+    "mask": "scissors-mask.png",
+    "size": 0.15
+  },
+  {
+    "id": "spoon",
+    "name": "Spoon",
+    "title": "Soup Lance",
+    "kind": "pole",
+    "img": "spoon.jpg",
+    "mask": "spoon-mask.png",
+    "size": 0.18
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "title": "Slightly Bruised Banana",
+    "kind": "star",
+    "img": "banana.jpg",
+    "mask": "banana-mask.png",
+    "size": 0.2
+  },
+  {
+    "id": "shoe",
+    "name": "Old Shoe",
+    "title": "Grandpa's Left Boot",
+    "kind": "hammer",
+    "img": "shoe.jpg",
+    "mask": "shoe-mask.png",
+    "size": 0.25
+  },
+  {
+    "id": "cat",
+    "name": "Cat",
+    "title": "Furious Fluff",
+    "kind": "star",
+    "img": "cat.jpg",
+    "mask": "cat-mask.png",
+    "size": 0.46
+  },
+  {
+    "id": "chair",
+    "name": "Chair",
+    "title": "Seat of Power",
+    "kind": "hammer",
+    "img": "chair.jpg",
+    "mask": "chair-mask.png",
+    "size": 0.9
+  },
+  {
+    "id": "guitar",
+    "name": "Guitar",
+    "title": "Six-String Halberd",
+    "kind": "pole",
+    "img": "guitar.jpg",
+    "mask": "guitar-mask.png",
+    "size": 0.95
+  },
+  {
+    "id": "vincent",
+    "name": "Vincent",
+    "title": "Starry Knight",
+    "kind": "hammer",
+    "img": "face.jpg",
+    "mask": "face-mask.png",
+    "size": 1.7
+  },
+  {
+    "id": "car",
+    "name": "Small Car",
+    "title": "Tiny Road Rage",
+    "kind": "hammer",
+    "img": "car.jpg",
+    "mask": "car-mask.png",
+    "size": 2.7
+  },
+  {
+    "id": "house",
+    "name": "House",
+    "title": "The Mortgage",
+    "kind": "hammer",
+    "img": "house.jpg",
+    "mask": "house-mask.png",
+    "size": 12
+  },
+  {
+    "id": "empire-state",
+    "name": "Empire State Building",
+    "title": "The Very Tall Pointy One",
+    "kind": "pole",
+    "img": "empire-state.jpg",
+    "mask": "empire-state-mask.png",
+    "size": 443
+  }
+]
