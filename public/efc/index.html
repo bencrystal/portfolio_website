@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-BDaAUTA_.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-DvujtWgE.css">
+  <script type="module" crossorigin src="/efc/assets/index-B4PYA2t_.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-_2fue9JN.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -131,16 +131,20 @@
     <div id="intro" class="hidden">
       <div class="intro-cols">
         <div class="intro-col">
-          <div class="tiny">You hold</div>
-          <img id="introImg" alt="">
-          <b id="introTitle"></b>
-          <div id="introChips" class="chips"></div>
+          <figure class="snap left">
+            <span class="dots" aria-hidden="true"><i class="dot a"></i><i class="dot b"></i></span>
+            <img id="introImg" alt="What you hold">
+            <figcaption id="introTitle"></figcaption>
+          </figure>
+          <div id="introGauges" class="gauges"></div>
         </div>
         <div class="intro-col">
-          <div class="tiny">Your power ★</div>
-          <canvas id="introDemo" width="220" height="140"></canvas>
-          <b id="introPowerName"></b>
-          <div id="introPowerWords" class="chips"></div>
+          <figure class="snap right">
+            <span class="dots" aria-hidden="true"><i class="dot s">★</i></span>
+            <canvas id="introDemo" width="220" height="140" aria-label="Your power"></canvas>
+            <figcaption id="introPowerName"></figcaption>
+          </figure>
+          <div id="introPowerWords" class="gauges"></div>
         </div>
       </div>
       <div id="readyRow"></div>
