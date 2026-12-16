@@ -692,6 +692,33 @@ export default function ListView({ token }: { token: string }) {
 
   // ---- derived lists ----
 
+  // Jump to a task from the Ask panel: open the bucket it lives in (or
+  // Unsorted), drop any search, light its row for a moment and scroll it
+  // into view so it can be checked off right there.
+  function locateTodo(id: string) {
+    const todo = todos?.find((t) => t.id === id);
+    if (!todo) {
+      refresh();
+      return;
+    }
+    setSearch("");
+    setView(todo.bucket_id ?? UNSORTED);
+    if (todo.done) setDoneOpen(true);
+    setFlashIds((f) => {
+      const next = new Set(Array.from(f));
+      next.add(id);
+      return next;
+    });
+    setTimeout(() => {
+      setFlashIds((f) => {
+        const next = new Set(f);
+        next.delete(id);
+        return next;
+      });
+    }, 2500);
+    // The row may not exist until the view change renders.
+    setTimeout(() => rowRefs.current.get(id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  }
   function isQuiet(bucketId: string | null) {
     return !!bucketId && !!buckets.find((b) => b.id === bucketId)?.quiet;
   }
@@ -1641,7 +1668,7 @@ export default function ListView({ token }: { token: string }) {
           );
         })()}
 
-      <AskPanel open={askOpen} onClose={() => setAskOpen(false)} call={call} onApplied={refresh} />
+      <AskPanel open={askOpen} onClose={() => setAskOpen(false)} call={call} onApplied={refresh} onLocate={locateTodo} />
 
       {lastUndo && (
         <div

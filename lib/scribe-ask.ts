@@ -19,17 +19,23 @@ export type AskAction = {
   slot: SlotName | null;
   text: string | null;
 };
-export type AskReply = { answer: string; actions: AskAction[] };
+export type AskMention = { id: string; text: string };
+export type AskReply = { answer: string; actions: AskAction[]; mentions: AskMention[] };
 
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["answer", "actions"],
+  required: ["answer", "mentions", "actions"],
   properties: {
     answer: {
       type: "string",
       description:
-        "Plain text answer. Short paragraphs separated by blank lines; a line starting with '- ' is a bullet. No markdown headings or bold.",
+        "Plain text answer. Short paragraphs separated by blank lines; a line starting with '- ' is a bullet. No markdown headings or bold. Quote task text exactly as it appears in the data so it can be linked.",
+    },
+    mentions: {
+      type: "array",
+      items: { type: "string" },
+      description: "ids of every task the answer names, so the page can link each one to its row",
     },
     // No maxItems: the structured-output schema rejects it; the cap of
     // six is enforced after parsing instead.
@@ -55,7 +61,7 @@ const SCHEMA = {
 
 const SYSTEM = `You are the task assistant for one person, answering questions about their own to-do list. You see their open tasks (each with an id and the list it lives in), their lists, their goals, this week's Morning/Afternoon plan, and the current local date and time.
 
-Answer the question directly and briefly, in plain text. Name tasks by their text. When asked what to do now or what matters most, reason from the task wording, how long it has waited, the goals, and the time of day; say why in a few words. Be honest when the list does not contain enough to answer.
+Answer the question directly and briefly, in plain text. Name tasks by their exact text as written in the data (the page turns exact quotes into links), and list the id of every task you name in mentions. When asked what to do now or what matters most, reason from the task wording, how long it has waited, the goals, and the time of day; say why in a few words. Be honest when the list does not contain enough to answer.
 
 Propose actions only when they clearly follow from the question or your answer: completing a task that sounds done, moving a misfiled task, putting a task into an empty plan slot, or adding a concrete step toward a goal that is missing. At most six, each with a short button label. Only ever use ids that appear in the data; never invent one. Do not propose actions the person did not ask for or imply.`;
 
@@ -128,7 +134,8 @@ export async function askAgent(messages: AskMessage[]): Promise<AskReply> {
   });
   if (response.stop_reason === "refusal") throw new Error("the model declined to answer");
   const raw = response.content.find((b) => b.type === "text")?.text ?? "{}";
-  const parsed = JSON.parse(raw) as { answer?: unknown; actions?: unknown[] };
+  const parsed = JSON.parse(raw) as { answer?: unknown; mentions?: unknown[]; actions?: unknown[] };
+  const answer = typeof parsed.answer === "string" ? parsed.answer.trim() : "";
 
   // Only actions that point at real things survive.
   const poolIds = new Set(pool.map((t) => t.id));
@@ -163,5 +170,20 @@ export async function askAgent(messages: AskMessage[]): Promise<AskReply> {
     if (actions.length >= 6) break;
   }
 
-  return { answer: typeof parsed.answer === "string" ? parsed.answer.trim() : "", actions };
+  // Tasks the answer talks about, so the page can jump to their rows: the
+  // ids the model listed, plus any task whose text is quoted verbatim in
+  // case it forgot one. Very short texts are skipped as too easy to match
+  // by accident inside other words.
+  const poolById = new Map(pool.map((t) => [t.id, t]));
+  const mentioned = new Set<string>();
+  for (const id of parsed.mentions ?? []) if (typeof id === "string" && poolById.has(id)) mentioned.add(id);
+  for (const a of actions) if (a.todo_id) mentioned.add(a.todo_id);
+  const lower = answer.toLowerCase();
+  for (const t of pool) {
+    if (mentioned.has(t.id) || t.text.trim().length < 6) continue;
+    if (lower.includes(t.text.trim().toLowerCase())) mentioned.add(t.id);
+  }
+  const mentions: AskMention[] = Array.from(mentioned).map((id) => ({ id, text: poolById.get(id)!.text }));
+
+  return { answer, actions, mentions };
 }
