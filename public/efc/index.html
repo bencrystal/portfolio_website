@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-BmI96NDN.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-BOxij49O.css">
+  <script type="module" crossorigin src="/efc/assets/index-C3GDmBrR.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-DEw0zpEN.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -35,11 +35,13 @@
           <button id="join" class="btn">Join</button>
         </div>
         <button id="learn" class="btn" type="button">Learn to play in 30 seconds</button>
-        <div class="or">or practise against a bot</div>
-        <div class="row three">
-          <button class="btn botplay" data-level="0">Easy</button>
-          <button class="btn botplay" data-level="1">Medium</button>
-          <button class="btn botplay" data-level="2">Hard</button>
+        <div class="or">or practise against a bot: 1 is gentle, 5 is fierce</div>
+        <div class="row three five">
+          <button class="btn botplay" data-level="0">1</button>
+          <button class="btn botplay" data-level="1">2</button>
+          <button class="btn botplay" data-level="2">3</button>
+          <button class="btn botplay" data-level="3">4</button>
+          <button class="btn botplay" data-level="4">5</button>
         </div>
         <p id="installHint" class="small hidden">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>
         <p id="err" class="err"></p>
@@ -71,11 +73,13 @@
           <button class="btn stagebtn" data-stage="office" type="button">Office</button>
         </div>
         <div id="addbots" class="hidden">
-          <div class="small">Add a bot</div>
-          <div class="row three">
-            <button class="btn addbot" data-level="0">Easy</button>
-            <button class="btn addbot" data-level="1">Medium</button>
-            <button class="btn addbot" data-level="2">Hard</button>
+          <div class="small">Add a bot: 1 is gentle, 5 is fierce</div>
+          <div class="row three five">
+          <button class="btn addbot" data-level="0">1</button>
+          <button class="btn addbot" data-level="1">2</button>
+          <button class="btn addbot" data-level="2">3</button>
+          <button class="btn addbot" data-level="3">4</button>
+          <button class="btn addbot" data-level="4">5</button>
           </div>
         </div>
         <button id="start" class="btn primary hidden">Start match</button>
@@ -145,16 +149,16 @@
       <p id="introText" class="small hidden"></p>
     </div>
     <div id="coach" class="hidden"><b id="coachText"></b><span id="coachDots"></span></div>
-    <div id="stickzone"></div>
+    <div id="stickzone"><div id="stickGhost"><i></i></div></div>
     <div id="stick" class="hidden"><div id="knob"></div></div>
     <button id="menuBtn" class="btn quiet" type="button">Menu</button>
     <button id="emoteBtn" class="btn quiet" type="button" aria-label="Stickers">☺</button>
     <div id="emotes" class="hidden"></div>
     <button id="btnS" class="pad">★<small id="btnSLabel">power</small><kbd>I</kbd></button>
-    <button id="btnC" class="pad">C<small>dash</small><kbd>L</kbd></button>
-    <button id="btnB" class="pad">B<small>throw</small><kbd>K</kbd></button>
-    <button id="btnA" class="pad">A<small>swing</small><kbd>J</kbd></button>
-    <div id="keysHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
+    <button id="btnC" class="pad"><span class="cap-touch">C</span><span class="cap-key">L</span><small>dash</small></button>
+    <button id="btnB" class="pad"><span class="cap-touch">B</span><span class="cap-key">K</span><small>throw</small></button>
+    <button id="btnA" class="pad"><span class="cap-touch">A</span><span class="cap-key">J</span><small>swing</small></button>
+    <div id="keysHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>click</kbd> swing &nbsp; <kbd>right-click</kbd> throw</div>
   </div>
 
   <div id="help" class="screen hidden">
