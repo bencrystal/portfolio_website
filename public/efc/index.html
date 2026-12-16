@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-Dh4PPZH_.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-BZ7CWNqf.css">
+  <script type="module" crossorigin src="/efc/assets/index-Cb7LAE6G.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-D6_lEIz3.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -33,6 +33,7 @@
           <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
           <button id="join" class="btn">Join</button>
         </div>
+        <button id="learn" class="btn" type="button">Learn to play in 30 seconds</button>
         <div class="or">or practise against a bot</div>
         <div class="row three">
           <button class="btn botplay" data-level="0">Easy</button>
@@ -142,6 +143,7 @@
       <button id="introMore" class="btn x" type="button" aria-label="Explain in words">?</button>
       <p id="introText" class="small hidden"></p>
     </div>
+    <div id="coach" class="hidden"><b id="coachText"></b><span id="coachDots"></span></div>
     <div id="stickzone"></div>
     <div id="stick" class="hidden"><div id="knob"></div></div>
     <button id="menuBtn" class="btn quiet" type="button">Menu</button>
@@ -187,6 +189,7 @@
         <button id="menuLook" class="btn" type="button">Look</button>
         <button id="menuBuild" class="btn" type="button">Fighter</button>
         <button id="menuTint" class="btn" type="button">Paper</button>
+        <button id="menuArt" class="btn" type="button">Stage art</button>
         <button id="menuLeave" class="btn" type="button">Leave to main menu</button>
         <p class="small hint keys-only">Keys: WASD move · J swing · K throw · L dash · I power · Esc menu. A mouse click swings and a right-click throws.</p>
       </div>

@@ -15,6 +15,9 @@ CC0 does not require attribution; this list exists so the sources can be re-chec
 | `paper-white.jpg` | White paper with visible tooth | https://ambientcg.com/view?id=Paper001 (colour map) | ambientCG (Lennart Demes) | CC0 1.0 |
 | `tape-long.png`, `tape-short.png` | Two strips of paper packing tape with their real torn ends. Cut from the atlas using its opacity map, rotated to horizontal | https://ambientcg.com/view?id=Tape005 (colour + opacity maps) | ambientCG (Lennart Demes) | CC0 1.0 |
 | `wood.jpg` | Plain light wood, used for popsicle sticks | https://polyhaven.com/a/plywood (diffuse map) | Poly Haven | CC0 1.0 |
+| `bark.jpg` | Tree bark, for the campfire logs | https://ambientcg.com/view?id=Bark012 (colour map, 512 px) | ambientCG (Lennart Demes) | CC0 1.0 |
+| `rock.jpg` | Dark rock, for the campfire stones | https://ambientcg.com/view?id=Rock058 (colour map, 512 px) | ambientCG (Lennart Demes) | CC0 1.0 |
+| `ground.jpg` | Mossy forest floor, for the campfire ground | https://ambientcg.com/view?id=Ground037 (colour map, 512 px) | ambientCG (Lennart Demes) | CC0 1.0 |
 | `desk-wood.jpg` | Wooden desk surface | https://ambientcg.com/view?id=WoodFloor051 (colour map) | ambientCG (Lennart Demes) | CC0 1.0 |
 | `crayon-strokes.png`, `crayon-fill.png` | Real wax-crayon marks (the green grass strip and the orange colouring-in), converted to white + alpha so they can be tinted. Cropped so no crayon wrappers or brand names are included | https://commons.wikimedia.org/wiki/File:Crayons_%26_Drawing.jpg | Conrad 7 | CC0 1.0 |
 | `googly-eye-1.png`, `googly-eye-2.png` | Two googly eyes, cropped to circles | https://commons.wikimedia.org/wiki/File:Googly_Eyes_Oobi_Hand_Puppet.jpg | Was macht Johand | CC0 1.0 |
