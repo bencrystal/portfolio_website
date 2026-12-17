@@ -19,7 +19,7 @@ type Episode = { slug: string; pack: string; title: string; theme: string; statu
 type Comment = { video: string | null; title: string; author: string; text: string; likes: number; at: string; platform?: 'youtube' | 'instagram'; url?: string | null }
 type ExpVariantRow = { n: number; avp: number | null; views: number | null; subs?: number | null; score?: number | null; metric?: string; rel?: number; packs?: Record<string, { n: number; score: number | null }> }
 type Experiments = {
-  config: { min_n: number; max_n: number; min_lead: number; experiments: { id: string; question: string; parallel?: boolean; min_n?: number; max_n?: number; min_lead?: number; variants: Record<string, Record<string, unknown>> }[] }
+  config: { min_n: number; max_n: number; min_lead: number; experiments: { id: string; question: string; parallel?: boolean; after?: string[]; min_n?: number; max_n?: number; min_lead?: number; variants: Record<string, Record<string, unknown>> }[] }
   state: { decided: Record<string, string>; active: string | null; results?: Record<string, Record<string, ExpVariantRow>>; log: { when: string; experiment: string; winner: string; reason: string }[] }
 }
 const VARIANT_COLORS = ['#9085e9', '#d55181', '#199e70', '#c98500', '#3987e5', '#d95926']
@@ -61,6 +61,14 @@ export default function Dashboard() {
   const [dailyMetric, setDailyMetric] = useState<'views' | 'subs'>('views')
   const [brief, setBrief] = useState<Brief | null>(null)
   const [briefErr, setBriefErr] = useState<string | null>(null)
+  // Sections Ben does not read daily are folded to one line with a peek at their headline number; what he opened stays open.
+  const [open, setOpen] = useState<Record<string, boolean>>({})
+  useEffect(() => { try { setOpen(JSON.parse(localStorage.getItem('quizbot-open') ?? '{}')) } catch {} }, [])
+  const toggle = (id: string, to?: boolean) => setOpen((o) => {
+    const n = { ...o, [id]: to ?? !o[id] }
+    try { localStorage.setItem('quizbot-open', JSON.stringify(n)) } catch {}
+    return n
+  })
 
   useEffect(() => {
     fetch('/api/quizbot', { cache: 'no-store' })
@@ -121,30 +129,61 @@ export default function Dashboard() {
     if (days > 1095) return `years away at the last ${pace.days} d pace`
     return `~${new Date(Date.now() + days * 864e5).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} at the last ${pace.days} d pace`
   })()
+  const ig7 = (() => {
+    const d = data.platform_daily?.instagram ?? []
+    if (d.length < 7) return { now: null as number | null, delta: null as number | null }
+    const sum = (xs: { views: number }[]) => xs.reduce((a, x) => a + x.views, 0)
+    const now = sum(d.slice(-7)), prior = sum(d.slice(-14, -7))
+    return { now, delta: d.length >= 14 && prior ? (100 * (now - prior)) / prior : null }
+  })()
+  // one-line peeks for the folded sections
+  const peeks = (() => {
+    const ps = data.platform_summary ?? {}
+    const k = (n?: number | null) => (n == null ? '—' : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}k` : fmtInt(n))
+    const fits = Object.entries(data.formats ?? {}).map(([id, f]) => ({ id, f: f as { label?: string; fitness?: number | null; n?: number } }))
+      .filter((x) => typeof x.f.fitness === 'number' && (x.f.n ?? 0) >= 2).sort((a, b) => (b.f.fitness as number) - (a.f.fitness as number)).slice(0, 3)
+    const ex = data.experiments
+    const decided = ex ? Object.keys(ex.state?.decided ?? {}).length : 0
+    const total = ex ? (ex.config?.experiments ?? []).length : 0
+    const talk = (data.comments ?? []).find((c) => c.text.length > 24 && !/^\s*\d\s*(\/|out of)/i.test(c.text))
+    return {
+      money: [data.ypp ? `YouTube ${fmtInt(data.ypp.subscribers)} / ${fmtInt(data.ypp.subscribers_needed)} subs` : null, ps.instagram?.followers != null ? `Instagram ${fmtInt(ps.instagram.followers)} / 500` : null].filter(Boolean).join('  ·  '),
+      growth: [`Instagram ${k(ps.instagram?.views)}`, `YouTube ${k(ps.youtube?.views ?? data.channel.views)}`, `Facebook ${k(ps.facebook?.views)}`].join('  ·  ') + ' views',
+      content: fits.length ? fits.map((x) => `${(x.f.label ?? x.id).replace(/\?$/, '')} ${(x.f.fitness as number).toFixed(1)}×`).join('  ·  ') : `${fmtInt(publicCount)} videos`,
+      experiments: ex ? `${Math.max(0, total - decided)} running or queued  ·  ${decided} decided` : 'no data yet',
+      decisions: 'format changes waiting for your yes or no',
+      viewers: talk ? `“${talk.text.slice(0, 90)}${talk.text.length > 90 ? '…' : ''}”` : `${(data.comments ?? []).length} recent`,
+      operations: (() => {
+        const eps = data.ledger.episodes as { status: string; created_at?: number }[]
+        const since = (h: number) => eps.filter((e) => (e.created_at ?? 0) * 1000 > Date.now() - h * 3.6e6)
+        const f7 = since(168).filter((e) => e.status === 'failed').length, up = since(24).filter((e) => e.status === 'uploaded').length
+        return `${f7 || stuck.length ? `✗ ${f7} failed this week  ·  ${stuck.length} stuck` : '✓ nothing failed this week'}  ·  ${up} posted in 24 h`
+      })(),
+    }
+  })()
   const shownVideos = allVideos ? sorted.slice(0, 60) : data.videos.filter((v) => v.privacy === 'public').sort((a, b) => b.published.localeCompare(a.published)).slice(0, 6)
 
   return (
     <Shell>
       {/* ---- headline -------------------------------------------------------------------- */}
-      <header className="mb-10">
-        <p className="text-xs font-bold uppercase tracking-[0.3em] mb-2" style={{ color: '#57f1ff' }}>Play It By Ear</p>
-        <h1 className="text-3xl font-semibold" style={{ color: INK }}>{data.channel.title} — dashboard</h1>
-        <p className="text-sm mt-1" style={{ color: INK3 }}>Updated {ago(data.generated)} · YouTube Analytics + pipeline ledger · read-only</p>
-        {data.channel.daily.length > 0 && data.ypp?.analytics_through && (
-          <p className="text-xs mt-2" style={{ color: INK3 }}>
-            Two sources: view counts come from the public pages (live); % viewed, YouTube's daily views and audience come from YouTube Analytics, processed through <strong style={{ color: INK2 }}>{data.ypp.analytics_through}</strong> — it runs 2–3 days behind, so those figures cover fewer days than the counts. Test verdicts count YouTube and Instagram views together.
+      <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h1 className="text-2xl font-semibold" style={{ color: INK }}>{data.channel.title}</h1>
+        <p className="text-xs" style={{ color: INK3 }}>
+          ↻ {ago(data.generated)}{data.ypp?.analytics_through ? <> · YouTube Analytics through {data.ypp.analytics_through.slice(5)}</> : null}
+        </p>
+        <details className="w-full text-xs" style={{ color: INK3 }}>
+          <summary className="cursor-pointer select-none hover:underline">ⓘ where the numbers come from</summary>
+          <p className="mt-1.5 max-w-3xl">
+            {data.channel.daily.length
+              ? <>View counts come from the public pages (live). % viewed, YouTube&rsquo;s daily views and audience come from YouTube Analytics, which runs 2–3 days behind. Instagram figures come from Meta and run through yesterday. Test verdicts count YouTube and Instagram views together.</>
+              : <>YouTube Analytics has not released retention or daily data yet (it lags the public counters by days). View counts here come from the public pages.</>}
           </p>
-        )}
-        {!data.channel.daily.length && (
-          <p className="text-xs mt-2 rounded border px-3 py-2 inline-block" style={{ borderColor: '#c98500', color: '#c98500' }}>
-            YouTube Analytics has not released retention or daily data for this channel yet (it lags the public counters by days). View counts here come from the public pages; % viewed, experiments and audience fill in once Analytics catches up.
-          </p>
-        )}
+        </details>
       </header>
 
       <nav className="sticky top-0 z-10 -mx-6 px-6 py-2 mb-8 flex gap-4 text-xs overflow-x-auto" style={{ background: 'rgba(26,26,25,0.92)', backdropFilter: 'blur(6px)', borderBottom: `1px solid ${GRID}` }}>
-        {[['brief', 'Today'], ['overview', 'Overview'], ['growth', 'Growth'], ['content', 'Content'], ['experiments', 'Experiments'], ['decisions', 'Decisions'], ['viewers', 'Viewers'], ['operations', 'Operations']].map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="whitespace-nowrap hover:underline" style={{ color: INK2 }}>{label}</a>
+        {([['brief', '☀', 'Today'], ['chart', '📈', 'Views'], ['money', '💰', 'Payout'], ['growth', '🌍', 'Platforms'], ['content', '🎬', 'Videos'], ['experiments', '🧪', 'Tests'], ['decisions', '✋', 'Proposals'], ['viewers', '💬', 'Comments'], ['operations', '⚙', 'Pipeline']] as const).map(([id, icon, label]) => (
+          <a key={id} href={`#${id}`} onClick={() => toggle(id, true)} className="whitespace-nowrap hover:underline" style={{ color: INK2 }}><span aria-hidden>{icon}</span> {label}</a>
         ))}
       </nav>
 
@@ -155,16 +194,15 @@ export default function Dashboard() {
         </section>
       )}
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Stat label="Subscribers" value={fmtInt(data.channel.subscribers)} delta={kpi.subsDelta} deltaLabel="last 7 d" />
-        <Stat label={kpi.live ? 'Views, last 7 days' : 'Views, videos from last 7 d'} value={fmtInt(kpi.views7)} delta={kpi.viewsDelta} deltaLabel="vs prior 7 d" pct />
-        <Stat label="Shorts % viewed, last 7 d" value={kpi.avp7 == null ? '—' : `${Math.round(kpi.avp7)}%`} delta={kpi.avpDelta} deltaLabel="vs prior 7 d" pts />
-        {data.platform_summary?.instagram?.followers != null
-          ? <Stat label="Instagram followers" value={fmtInt(data.platform_summary.instagram.followers)} />
-          : <Stat label="Public videos" value={fmtInt(publicCount)} delta={kpi.videos7} deltaLabel="last 7 d" />}
+      <section className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <Stat label="YT subs" value={fmtInt(data.channel.subscribers)} delta={kpi.subsDelta} deltaLabel="7 d" />
+        <Stat label="IG followers" value={data.platform_summary?.instagram?.followers != null ? fmtInt(data.platform_summary.instagram.followers) : '—'} />
+        <Stat label="IG views · 7 d" value={ig7.now == null ? '—' : fmtInt(ig7.now)} delta={ig7.delta} deltaLabel="vs prior 7 d" pct />
+        <Stat label="YT views · 7 d" value={fmtInt(kpi.views7)} delta={kpi.viewsDelta} deltaLabel="vs prior 7 d" pct />
+        <Stat label="% watched · 7 d" value={kpi.avp7 == null ? '—' : `${Math.round(kpi.avp7)}%`} delta={kpi.avpDelta} deltaLabel="vs prior 7 d" pts />
       </section>
+      <div id="chart" className="scroll-mt-14 mt-6" />
 
-      <SectionHead id="overview" title="Overview" sub="How the channel is doing this week" />
       {/* ---- daily views / subscribers ----------------------------------------------------- */}
       <Card title={dailyMetric === 'views' ? 'Daily views' : 'Subscribers'}
         sub={dailyMetric === 'views'
@@ -174,7 +212,7 @@ export default function Dashboard() {
         <DailyChart days={data.channel.daily} metric={dailyMetric} ig={data.platform_daily?.instagram ?? []} />
       </Card>
 
-      {/* ---- monetisation progress -------------------------------------------------------- */}
+      <Fold id="money" icon="💰" title="Payout progress" peek={peeks.money} open={!!open.money} onToggle={toggle}>
       {(data.ypp || data.platform_summary?.instagram?.followers != null) && (
         <Card title="Road to monetisation" sub="What each platform requires before it pays out.">
           {data.ypp && (
@@ -204,7 +242,8 @@ export default function Dashboard() {
         </Card>
       )}
 
-      <SectionHead id="growth" title="Growth" sub="Where viewers come from, on every platform" />
+      </Fold>
+      <Fold id="growth" icon="🌍" title="Platforms & audience" peek={peeks.growth} open={!!open.growth} onToggle={toggle}>
       {/* ---- platforms --------------------------------------------------------------------- */}
       <Card title="Platforms" sub="The same Shorts, cross-posted. YouTube is the source; Instagram and Facebook figures come from the Meta Graph API per post. TikTok joins when its posting API is approved.">
         {data.platform_summary ? (
@@ -250,7 +289,8 @@ export default function Dashboard() {
         </Card>
       )}
 
-      <SectionHead id="content" title="Content" sub="Which series and videos hold attention" />
+      </Fold>
+      <Fold id="content" icon="🎬" title="Formats & videos" peek={peeks.content} open={!!open.content} onToggle={toggle}>
       {data.formats && Object.keys(data.formats).length > 0 && (
         <Card title="Formats" sub="Every kind of video the channel makes, last 21 days. Fitness is the format's median views over the median of its slot (single Shorts, rapid-fire, long-form); rapid-fire slots are dealt out in proportion to it, so a format earns or loses airtime on its own numbers. New formats start at 1.0.">
           <div className="overflow-x-auto">
@@ -356,7 +396,8 @@ export default function Dashboard() {
         </table>
       </Card>
 
-      <SectionHead id="experiments" title="Experiments" sub="Automated A/B tests on Shorts, judged nightly" />
+      </Fold>
+      <Fold id="experiments" icon="🧪" title="Tests" peek={peeks.experiments} open={!!open.experiments} onToggle={toggle}>
       {/* ---- experiments ------------------------------------------------------------------ */}
       <Card title="Shorts experiments" sub="Tests run one at a time (a parallel voice test alongside), variants alternating per Short. Judged nightly on average % viewed, stratified by pack — the verdict must hold in every pack. Winners become the baseline for everything after; each card below shows its own decision thresholds.">
         {data.experiments ? (<>
@@ -373,9 +414,10 @@ export default function Dashboard() {
               const cfg = data.experiments!.config
               const decided = st.decided[ex.id]
               const firstSequential = cfg.experiments.find((e) => !e.parallel && !st.decided[e.id])?.id
-              const active = !decided && (ex.parallel || ex.id === firstSequential)
+              const waiting = !!ex.after?.length && !ex.after.some((id) => st.decided[id])
+              const active = !decided && !waiting && (ex.parallel || ex.id === firstSequential)
               const rows = st.results?.[ex.id] ?? {}
-              const status = decided ? `decided: ${decided}` : active ? (ex.parallel ? 'running (parallel)' : 'running') : 'queued'
+              const status = decided ? `decided: ${decided}` : active ? (ex.parallel ? 'running (parallel)' : 'running') : waiting ? 'queued: starts when one running test is decided' : 'queued'
               const minN = ex.min_n ?? cfg.min_n, maxN = ex.max_n ?? cfg.max_n, lead = ex.min_lead ?? cfg.min_lead
               return (
                 <div key={ex.id} className="rounded-md border p-4" style={{ borderColor: GRID, opacity: decided || active ? 1 : 0.6 }}>
@@ -426,10 +468,12 @@ export default function Dashboard() {
         </>) : <p className="text-sm" style={{ color: INK2 }}>No experiment data in this export yet.</p>}
       </Card>
 
-      <SectionHead id="decisions" title="Decisions" sub="Format changes the supervisor proposes as pull requests; only Ben approves them" />
+      </Fold>
+      <Fold id="decisions" icon="✋" title="Proposals" peek={peeks.decisions} open={!!open.decisions} onToggle={toggle}>
       <Decisions />
 
-      <SectionHead id="viewers" title="Viewers" sub="What people say in the comments" />
+      </Fold>
+      <Fold id="viewers" icon="💬" title="Comments" peek={peeks.viewers} open={!!open.viewers} onToggle={toggle}>
       {/* ---- comments --------------------------------------------------------------------- */}
       <Card title="Recent comments" sub={data.comments_note ?? 'Newest comments from YouTube and Instagram, updated nightly'} right={
         (data.comments?.length ?? 0) > 8 && (
@@ -452,7 +496,8 @@ export default function Dashboard() {
         ) : <p className="text-sm" style={{ color: INK2 }}>No comments yet.</p>}
       </Card>
 
-      <SectionHead id="operations" title="Operations" sub="Pipeline health from the render ledger" />
+      </Fold>
+      <Fold id="operations" icon="⚙" title="Pipeline" peek={peeks.operations} open={!!open.operations} onToggle={toggle}>
       {/* ---- pipeline -------------------------------------------------------------------- */}
       <Card title="Pipeline" sub="From the render ledger. 'Stuck' = rendered but not uploaded (retried on the next run).">
         <div className="grid md:grid-cols-3 gap-6 text-sm">
@@ -472,6 +517,7 @@ export default function Dashboard() {
           </div>
         </div>
       </Card>
+      </Fold>
     </Shell>
   )
 }
@@ -595,9 +641,10 @@ function BriefPanel({ brief }: { brief: Brief }) {
   const stale = hours > 36
   const CYAN = '#57f1ff', AMBER = '#c98500'
   const tone: Record<string, string> = { decided: '#3fb27f', leading: CYAN, tie: INK3, early: INK3 }
-  const Bullets = ({ title, items }: { title: string; items?: string[] }) => items && items.length ? (
+  const mark: Record<string, [string, string]> = { decided: ['✓', 'decided'], leading: ['▲', 'leading'], tie: ['=', 'tie'], early: ['◔', 'too early'] }
+  const Bullets = ({ icon, title, items }: { icon: string; title: string; items?: string[] }) => items && items.length ? (
     <div>
-      <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: INK3 }}>{title}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: INK3 }}><span aria-hidden className="mr-1.5 text-sm tracking-normal">{icon}</span>{title}</p>
       <ul className="space-y-1.5">
         {items.map((t, i) => (
           <li key={i} className="text-sm leading-snug flex gap-2" style={{ color: INK2 }}>
@@ -621,7 +668,7 @@ function BriefPanel({ brief }: { brief: Brief }) {
             <div key={m.label} className="rounded-lg border px-3 py-2" style={{ borderColor: GRID }}>
               <p className="text-[10px] uppercase tracking-[0.15em]" style={{ color: INK3 }}>{m.label}</p>
               <p className="text-base font-semibold tabular-nums" style={{ color: INK }}>
-                {m.value}{m.delta ? <span className="text-xs font-normal ml-1.5" style={{ color: INK3 }}>{m.delta}</span> : null}
+                {m.value}{m.delta ? <span className="text-xs font-normal ml-1.5" style={{ color: /^\+(?!0\b)/.test(m.delta) ? '#4cc38a' : /^[-−](?!0\b)/.test(m.delta) ? '#e5484d' : INK3 }}>{/^\+(?!0\b)/.test(m.delta) ? '▲ ' : /^[-−](?!0\b)/.test(m.delta) ? '▼ ' : ''}{m.delta.replace(/^[+\-−]/, '')}</span> : null}
               </p>
             </div>
           ))}
@@ -630,7 +677,7 @@ function BriefPanel({ brief }: { brief: Brief }) {
 
       <div className="mt-5">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: brief.decisions.length ? AMBER : INK3 }}>
-          {brief.decisions.length ? `Needs you (${brief.decisions.length})` : 'Nothing needs you today'}
+          {brief.decisions.length ? `⚑ Needs you (${brief.decisions.length})` : '✓ Nothing needs you today'}
         </p>
         <div className="grid md:grid-cols-2 gap-3">
           {brief.decisions.map((d) => (
@@ -647,16 +694,16 @@ function BriefPanel({ brief }: { brief: Brief }) {
       </div>
 
       <div className="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-5">
-        <Bullets title="What happened" items={brief.happened} />
-        <Bullets title="What viewers said" items={brief.viewers} />
-        <Bullets title="Watching" items={brief.watch} />
-        <Bullets title="Ideas" items={brief.ideas} />
-        <Bullets title="Changed since yesterday" items={brief.changes} />
+        <Bullets icon="📌" title="What happened" items={brief.happened} />
+        <Bullets icon="💬" title="What viewers said" items={brief.viewers} />
+        <Bullets icon="👀" title="Watching" items={brief.watch} />
+        <Bullets icon="💡" title="Ideas" items={brief.ideas} />
+        <Bullets icon="🔧" title="Changed since yesterday" items={brief.changes} />
       </div>
 
       {brief.tests && brief.tests.length > 0 && (
         <div className="mt-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: INK3 }}>Tests</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] mb-2" style={{ color: INK3 }}><span aria-hidden className="mr-1.5 text-sm tracking-normal">🧪</span>Tests</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <tbody>
@@ -665,14 +712,14 @@ function BriefPanel({ brief }: { brief: Brief }) {
                     <td className="py-1.5 pr-4 whitespace-nowrap" style={{ color: INK }}>{t.name}</td>
                     <td className="py-1.5 pr-4 tabular-nums whitespace-nowrap">{t.a}</td>
                     <td className="py-1.5 pr-4 tabular-nums whitespace-nowrap">{t.b}</td>
-                    <td className="py-1.5 pr-4 whitespace-nowrap text-xs uppercase tracking-wider" style={{ color: tone[t.status] ?? INK3 }}>{t.status}</td>
+                    <td className="py-1.5 pr-4 whitespace-nowrap text-xs" style={{ color: tone[t.status] ?? INK3 }}>{(mark[t.status] ?? ['·', t.status])[0]} {(mark[t.status] ?? ['·', t.status])[1]}</td>
                     <td className="py-1.5 text-xs" style={{ color: INK3 }}>{t.note ?? ''}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-[11px] mt-1.5" style={{ color: INK3 }}>Score is average % viewed; the number in brackets is how many videos.</p>
+          <p className="text-[11px] mt-1.5" style={{ color: INK3 }}>Each side shows its score and, in brackets, how many videos. ◔ too early · = tie · ▲ leading · ✓ decided</p>
         </div>
       )}
     </section>
@@ -688,10 +735,28 @@ function Stat({ label, value, delta, deltaLabel, pct, pts }: { label: string; va
   const text = delta == null ? null : `${up ? '+' : ''}${pct ? `${Math.round(delta)}%` : pts ? `${delta.toFixed(1)} pts` : fmtInt(Math.round(delta))}`
   return (
     <div className="rounded-lg border p-4" style={{ borderColor: GRID }}>
-      <p className="text-xs uppercase tracking-wider" style={{ color: INK3 }}>{label}</p>
+      <p className="text-[11px] uppercase tracking-wider" style={{ color: INK3 }}>{label}</p>
       <p className="text-2xl font-semibold mt-1" style={{ color: INK }}>{value}</p>
-      <p className="text-xs mt-1" style={{ color: up ? '#4cc38a' : down ? '#e5484d' : INK3 }}>{text ?? '—'}{deltaLabel && text ? ` ${deltaLabel}` : ''}</p>
+      <p className="text-xs mt-1" style={{ color: up ? '#4cc38a' : down ? '#e5484d' : INK3 }}>{text == null ? '\u00a0' : <>{up ? '▲' : down ? '▼' : '='} {text.replace(/^[+-]/, '')}<span style={{ color: INK3 }}>{deltaLabel ? ` ${deltaLabel}` : ''}</span></>}</p>
     </div>
+  )
+}
+
+// A section folded to one line: symbol, name, and a peek at its headline figure. Click to open; the page remembers.
+function Fold({ id, icon, title, peek, open, onToggle, children }: { id: string; icon: string; title: string; peek?: string; open: boolean; onToggle: (id: string) => void; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-14 mb-2">
+      <button type="button" onClick={() => onToggle(id)} aria-expanded={open}
+        className="w-full flex items-center gap-3 rounded-lg border px-4 py-3 text-left hover:bg-white/[0.03]" style={{ borderColor: GRID }}>
+        <span aria-hidden className="text-base w-6 text-center">{icon}</span>
+        <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-0.5">
+          <span className="text-sm font-semibold whitespace-nowrap" style={{ color: INK }}>{title}</span>
+          <span className="text-xs sm:truncate min-w-0" style={{ color: INK2 }}>{peek}</span>
+        </span>
+        <span aria-hidden className="text-xs" style={{ color: INK3 }}>{open ? '▾' : '▸'}</span>
+      </button>
+      {open && <div className="mt-3 mb-6">{children}</div>}
+    </section>
   )
 }
 
