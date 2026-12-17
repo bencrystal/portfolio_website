@@ -1,17 +1,16 @@
 {
-  "date": "2026-12-16", "written_at": "2026-12-16T12:45:00Z",
-  "headline": "Ear test \"Which note is higher?\" promoted; nothing needs you today.",
+  "date": "2026-12-17", "written_at": "2026-12-17T12:45:00Z",
+  "headline": "Quiet day: five uploads, no failures, nothing needs you.",
   "metrics": [
-    {"label": "Subscribers", "value": "132", "delta": "+2"},
+    {"label": "Subscribers", "value": "134", "delta": "+2"},
     {"label": "Views · Dec 13", "value": "3,651"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "372,600", "delta": "+20,659"},
-    {"label": "ElevenLabs credits used", "value": "737 / 53,448"}
+    {"label": "Instagram views", "value": "383,952", "delta": "+11,352"},
+    {"label": "ElevenLabs credits used", "value": "745 / 53,448"}
   ],
   "happened": [
-    "Explorer verdict: Which note is higher? promoted into the rapid-fire rotation.",
-    "Four ear Shorts and one Pokémon shadows rapid-fire uploaded since yesterday."
+    "Four ear Shorts and one Pokémon or dinosaur rapid-fire uploaded since yesterday."
   ],
   "decisions": [],
   "tests": [
@@ -24,9 +23,7 @@
   "viewers": [],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 13, three days behind.",
-    "Theme fitness rates Which note is higher at 0.4 despite the promotion.",
-    "Facebook has 3 views across 321 posts."
+    "Analytics still end at Dec 13, four days behind, and last night's export did not appear."
   ],
   "changes": []
 }
