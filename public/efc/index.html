@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-DzQU21PK.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-D_QhZ40s.css">
+  <script type="module" crossorigin src="/efc/assets/index-DJEondU7.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-B_XDcy9U.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -57,7 +57,7 @@
         <button id="share" class="btn online-only">Copy invite link</button>
         <ul id="players"></ul>
         <div id="fighter">
-          <div class="small">Your fighter's legs</div>
+          <div class="small legs-pick">Your fighter's legs</div>
           <div class="row three" id="styles">
             <button class="btn style" data-style="doll">Paper doll</button>
             <button class="btn style" data-style="doodle">Doodle</button>
@@ -98,6 +98,7 @@
     <div class="card wide">
       <h2>Photograph your fighter and your weapon</h2>
       <p class="small"><b id="photoClock">75</b> seconds. Anything in the room will do.</p>
+      <p id="dare" class="dare hidden"></p>
       <div class="tiles">
         <button class="tile" id="tileBody" type="button"><i class="egg hidden"></i><img alt=""><b>Your fighter</b><span>Tap to take a photo</span></button>
         <button class="tile" id="tileWeapon" type="button"><i class="egg hidden"></i><img alt=""><b>Your weapon</b><span>Tap to take a photo</span></button>
@@ -155,6 +156,7 @@
       <button id="introMore" class="btn x" type="button" aria-label="Explain in words">?</button>
       <p id="introText" class="small hidden"></p>
     </div>
+    <div id="reveal" class="card hidden"><div class="rv-who"><i id="rvDot" class="dot"></i><b id="rvName"></b><span>brings</span><small id="rvCount"></small></div><div class="rv-cards"><figure class="snap left"><img id="rvBody" alt=""><figcaption id="rvBodyTitle"></figcaption></figure><figure class="snap right"><img id="rvWeapon" alt=""><figcaption id="rvWeaponTitle"></figcaption></figure></div><div id="rvChips" class="chips"></div></div>
     <div id="coach" class="hidden"><b id="coachText"></b><span id="coachDots"></span></div>
     <div id="meter" class="hidden"></div>
     <div id="stickzone"><div id="stickGhost"><i></i></div></div>
@@ -174,7 +176,7 @@
       <div class="help-grid">
         <div><span class="key a"><span class="cap-touch">A</span><span class="cap-key">J</span></span><b>Swing</b><i>miss and you are stuck a moment</i></div>
         <div><span class="key b"><span class="cap-touch">B</span><span class="cap-key">K</span></span><b>Throw</b><i>hold to throw harder, then fetch it</i></div>
-        <div><span class="key c"><span class="cap-touch">C</span><span class="cap-key">L</span></span><b>Dash</b><i>goes straight through attacks</i></div>
+        <div><span class="key c"><span class="cap-touch">C</span><span class="cap-key">L</span></span><b>Dash</b><i>goes through attacks, and into a throw to catch it</i></div>
         <div><span class="key s"><span class="cap-touch">★</span><span class="cap-key">I</span></span><b>Power</b><i>your fighter's own trick, when it glows</i></div>
         <div><span class="key p">♥</span><b>Hearts</b><i>small is fast, big is tough</i></div>
         <div><span class="key p">✚</span><b>Tape</b><i>pick it up to survive one hit</i></div>
@@ -209,6 +211,7 @@
       </div>
     </div></div>
   </div>
+  <button id="shareWin" class="btn primary hidden" type="button">📸 Save the picture</button>
   <button id="mute" class="btn quiet" type="button">Sound on</button>
   <div id="toast" class="hidden"></div>
   <div id="rotate"><div>Turn your phone sideways</div></div>
