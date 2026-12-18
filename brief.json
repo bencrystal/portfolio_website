@@ -1,29 +1,25 @@
 {
-  "date": "2026-12-17", "written_at": "2026-12-17T12:45:00Z",
+  "date": "2026-12-18", "written_at": "2026-12-18T12:45:00Z",
   "headline": "Quiet day: five uploads, no failures, nothing needs you.",
   "metrics": [
-    {"label": "Subscribers", "value": "134", "delta": "+2"},
-    {"label": "Views · Dec 13", "value": "3,651"},
+    {"label": "Subscribers", "value": "137", "delta": "+3"},
+    {"label": "Views · Dec 14", "value": "2,256"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "383,952", "delta": "+11,352"},
-    {"label": "ElevenLabs credits used", "value": "745 / 53,448"}
+    {"label": "Instagram views", "value": "398,064", "delta": "+14,112"},
+    {"label": "ElevenLabs credits used", "value": "750 / 53,448"}
   ],
-  "happened": [
-    "Four ear Shorts and one Pokémon or dinosaur rapid-fire uploaded since yesterday."
-  ],
+  "happened": ["Four ear Shorts and one Pokémon rapid-fire uploaded since yesterday."],
   "decisions": [],
   "tests": [
     {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 62.0 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.5 (14)", "b": "chip 66.2 (9)", "status": "tie"},
-    {"name": "Rapid ending", "a": "spoken 59.0 (34)", "b": "loop 58.6 (13)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 60.4 (21)", "b": "coral 57.6 (13)", "status": "tie"},
-    {"name": "Motion", "a": "calm 3,985 (5)", "b": "lively 1,169 (5)", "status": "early", "note": "views in 7 days"}
+    {"name": "Ladder re-test", "a": "dots 72.6 (14)", "b": "chip 66.1 (9)", "status": "tie"},
+    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.5 (34)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 59.7 (21)", "b": "coral 57.7 (13)", "status": "tie"},
+    {"name": "Motion", "a": "calm 3,990 (6)", "b": "lively 1,170 (5)", "status": "early", "note": "views in 7 days"}
   ],
   "viewers": [],
   "ideas": [],
-  "watch": [
-    "Analytics still end at Dec 13, four days behind, and last night's export did not appear."
-  ],
-  "changes": []
+  "watch": ["Analytics still end at Dec 14, four days behind.", "The ear-test A/B queue has no scores yet."],
+  "changes": ["The ear-test hook test and new profile picture were queued yesterday."]
 }
