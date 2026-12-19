@@ -53,3 +53,10 @@ All edits were done with ffmpeg. Files were selected from descriptions, duration
 | win-3.mp3 | win | jingles_PIZZI02.ogg (Kenney Music Jingles pack) | https://kenney.nl/assets/music-jingles | Kenney (kenney.nl) | CC0 1.0 | mono downmix, 70 Hz high-pass, silence trimmed (kept 0.0064s-0.9557s of excerpt), 3 ms fade-in, 30 ms fade-out, gain -2.2dB, MP3 96 kbps mono |
 | loop-1.mp3 | music | Children's March Theme | https://opengameart.org/content/childrens-march-theme | Cleyton Kauffman (OpenGameArt user CleytonKauffman; https://soundcloud.com/cleytonkauffman) | CC0 1.0 | full 64 s WAV from the download zip, untrimmed; mono downmix, MP3 80 kbps mono |
 | loop-2.mp3 | music | Ukulele Forest (Beginning, Loop and End) - forest_loop.ogg only | https://opengameart.org/content/ukulele-forest-beginning-loop-and-end | StarNinjas (OpenGameArt) | CC0 1.0 | the 8.43 s loop segment repeated 4 times back to back (33.7 s); mono downmix, -3 dB gain, MP3 96 kbps mono |
+
+## Voices
+
+The files in `voice/` are Ben's cousins Sol and Rio, recorded as phone voice notes in December 2026 and used with
+their parents' permission. They are not CC0 and are not to be reused outside this game. Each was cut from the
+original with ffmpeg: mono, 90 Hz high-pass, short fades, levelled to about -19 dB RMS with a limiter, MP3 80 kbps.
+
