@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-18", "written_at": "2026-12-18T12:45:00Z",
+  "date": "2026-12-19", "written_at": "2026-12-19T12:40:00Z",
   "headline": "Quiet day: five uploads, no failures, nothing needs you.",
   "metrics": [
-    {"label": "Subscribers", "value": "137", "delta": "+3"},
-    {"label": "Views · Dec 14", "value": "2,256"},
+    {"label": "Subscribers", "value": "142", "delta": "+5"},
+    {"label": "Views · Dec 15", "value": "2,587"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "398,064", "delta": "+14,112"},
-    {"label": "ElevenLabs credits used", "value": "750 / 53,448"}
+    {"label": "Instagram views", "value": "415,547", "delta": "+17,483"},
+    {"label": "ElevenLabs credits used", "value": "760 / 53,448"}
   ],
   "happened": ["Four ear Shorts and one Pokémon rapid-fire uploaded since yesterday."],
   "decisions": [],
   "tests": [
-    {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 62.0 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.6 (14)", "b": "chip 66.1 (9)", "status": "tie"},
-    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.5 (34)", "status": "tie"},
-    {"name": "Rapid voice", "a": "liam 59.7 (21)", "b": "coral 57.7 (13)", "status": "tie"},
-    {"name": "Motion", "a": "calm 3,990 (6)", "b": "lively 1,170 (5)", "status": "early", "note": "views in 7 days"}
+    {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 61.9 (6)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.6 (14)", "b": "chip 66.2 (9)", "status": "tie"},
+    {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.6 (34)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 59.7 (21)", "b": "coral 57.8 (13)", "status": "tie"},
+    {"name": "Motion", "a": "calm 4,019 (6)", "b": "lively 1,173 (6)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": [],
+  "viewers": ["YouTube and Instagram: two viewers say Pupitar is voiced as \"poop-e-tar\" on the Generation 2 rapid-fire."],
   "ideas": [],
-  "watch": ["Analytics still end at Dec 14, four days behind.", "The ear-test A/B queue has no scores yet."],
-  "changes": ["The ear-test hook test and new profile picture were queued yesterday."]
+  "watch": ["Analytics still end at Dec 15, four days behind.", "The ear-test A/B queue has no scores yet.", "Note tests trail color and interval tests on median views."],
+  "changes": []
 }
