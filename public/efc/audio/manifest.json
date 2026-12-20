@@ -180,5 +180,13 @@
         "voice/rio-burn-1.mp3"
       ]
     }
-  }
+  },
+  "noises": [
+    "voice/rio-tease-1.mp3",
+    "voice/rio-tease-2.mp3",
+    "voice/rio-laugh-1.mp3",
+    "voice/rio-laugh-2.mp3",
+    "voice/rio-ko-1.mp3",
+    "voice/sol-ko-1.mp3"
+  ]
 }
