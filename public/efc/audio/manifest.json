@@ -114,9 +114,6 @@
         "voice/sol-tease-1.mp3",
         "voice/sol-tease-2.mp3",
         "voice/sol-tease-3.mp3"
-      ],
-      "lose": [
-        "voice/sol-lose-1.mp3"
       ]
     },
     "rio": {
@@ -149,7 +146,8 @@
         "voice/rio-ko-1.mp3"
       ],
       "tease": [
-        "voice/rio-tease-1.mp3"
+        "voice/rio-tease-1.mp3",
+        "voice/rio-tease-2.mp3"
       ],
       "stuck": [
         "voice/rio-stuck-1.mp3"
