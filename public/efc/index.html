@@ -13,8 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="/efc/logo.svg">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-DK5G6HJ0.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-D3x82lhI.css">
+  <script type="module" crossorigin src="/efc/assets/index-BFHwPSoX.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-DlIxYeqX.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -94,8 +94,9 @@
 
   <div id="photos" class="screen hidden">
     <div class="card wide">
+      <b id="photoClock" aria-label="seconds left">75</b>
+      <button id="photoBack" class="btn hidden" type="button" aria-label="Back to the lobby" title="Back to the lobby">←</button>
       <h2>Photograph your fighter and your weapon</h2>
-      <p class="small clockline"><b id="photoClock">75</b> <span>seconds left. Anything in the room will do.</span></p>
       <p id="dare" class="dare hidden"></p>
       <div class="tiles">
         <button class="tile" id="tileBody" type="button"><i class="egg hidden"></i><img alt=""><b>Your fighter</b><span class="shoot">📷 Take a photo</span></button>
@@ -106,10 +107,8 @@
         <button id="diceWeapon" class="btn" type="button">🎲 Surprise me</button>
       </div>
       <button id="lastBody" class="btn hidden" type="button">Use my last fighter again</button>
-      <button id="photoReady" class="btn primary hidden" type="button" disabled>Ready</button>
       <ul id="photoWho"></ul>
-      <button id="photoBack" class="btn slim hidden" type="button">← Back to the lobby</button>
-      <p class="small hint">Big is tough. Small is quick.</p>
+      <button id="photoReady" class="btn primary hidden" type="button" disabled>Ready</button>
       <input id="fileBody" type="file" accept="image/*" capture="environment" hidden>
       <input id="fileWeapon" type="file" accept="image/*" capture="environment" hidden>
     </div>
