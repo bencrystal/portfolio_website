@@ -13,8 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="/efc/logo.svg">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-C9ZaalXK.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-CFTKJMYA.css">
+  <script type="module" crossorigin src="/efc/assets/index-4-jQDjWH.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-D3x82lhI.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -27,8 +27,7 @@
         <input id="name" maxlength="12" autocomplete="off" placeholder="Player">
       </div>
       <div class="col">
-        <button id="create" class="btn primary">Create a room</button>
-        <p class="small solo-only">This page plays against bots on your own device.</p>
+        <button id="create" class="btn primary play">Play with friends</button>
         <a id="goOnline" class="btn solo-only hidden">Play online with friends</a>
         <div class="or online-only">or join one</div>
         <div class="row online-only">
@@ -37,12 +36,11 @@
         </div>
         <button id="learn" class="btn" type="button">Learn to play in 30 seconds</button>
         <div class="or">or fight a bot</div>
-        <div class="row three five">
-          <button class="btn botplay" data-level="0" aria-label="Sleepy bot" title="Sleepy bot">😴</button>
-          <button class="btn botplay" data-level="1" aria-label="Easy bot" title="Easy bot">🙂</button>
-          <button class="btn botplay" data-level="2" aria-label="Medium bot" title="Medium bot">😏</button>
-          <button class="btn botplay" data-level="3" aria-label="Hard bot" title="Hard bot">😠</button>
-          <button class="btn botplay" data-level="4" aria-label="Expert bot" title="Expert bot">😈</button>
+        <div class="row three five faces">
+          <button class="btn botplay" data-level="0" aria-label="Easy bot"><span>🙂</span><small>Easy</small></button>
+          <button class="btn botplay" data-level="1" aria-label="Medium bot"><span>😏</span><small>Medium</small></button>
+          <button class="btn botplay" data-level="2" aria-label="Hard bot"><span>😠</span><small>Hard</small></button>
+          <button class="btn botplay" data-level="3" aria-label="Expert bot"><span>😈</span><small>Expert</small></button>
         </div>
         <p id="installHint" class="small hidden">For full screen on an iPhone: tap Share, then Add to Home Screen, and open it from there.</p>
         <p id="err" class="err"></p>
@@ -74,19 +72,18 @@
           <button class="btn stagebtn" data-stage="office" type="button"><i class="thumb"></i>Office</button>
           <button class="btn stagebtn" data-stage="plate" type="button"><i class="thumb"></i>Field Guide</button>
         </div>
-        <button id="tossBtn" class="btn slim" type="button">Throw: by weight</button>
         <div id="addbots" class="hidden">
           <div class="small">Add a bot</div>
-          <div class="row three five">
-          <button class="btn addbot" data-level="0" aria-label="Sleepy bot" title="Sleepy bot">😴</button>
-          <button class="btn addbot" data-level="1" aria-label="Easy bot" title="Easy bot">🙂</button>
-          <button class="btn addbot" data-level="2" aria-label="Medium bot" title="Medium bot">😏</button>
-          <button class="btn addbot" data-level="3" aria-label="Hard bot" title="Hard bot">😠</button>
-          <button class="btn addbot" data-level="4" aria-label="Expert bot" title="Expert bot">😈</button>
+          <div class="row three five faces">
+          <button class="btn addbot" data-level="0" aria-label="Easy bot"><span>🙂</span><small>Easy</small></button>
+          <button class="btn addbot" data-level="1" aria-label="Medium bot"><span>😏</span><small>Medium</small></button>
+          <button class="btn addbot" data-level="2" aria-label="Hard bot"><span>😠</span><small>Hard</small></button>
+          <button class="btn addbot" data-level="3" aria-label="Expert bot"><span>😈</span><small>Expert</small></button>
           </div>
         </div>
         <button id="start" class="btn primary play hidden">Play</button>
         <p id="waiting" class="small hidden">Waiting for the host to press Play</p>
+        <details id="more"><summary>More</summary><button id="tossBtn" class="btn slim" type="button">Throw: by weight</button></details>
         <div class="row two">
           <button id="helpBtn" class="btn" type="button">How to play</button>
           <button id="leave" class="btn" type="button">Leave room</button>
@@ -101,7 +98,7 @@
       <p class="small clockline"><b id="photoClock">75</b> <span>seconds left. Anything in the room will do.</span></p>
       <p id="dare" class="dare hidden"></p>
       <div class="tiles">
-        <button class="tile" id="tileBody" type="button"><i class="egg hidden"></i><img alt=""><b>Your fighter</b><span>Tap to take a photo</span></button>
+        <button class="tile" id="tileBody" type="button"><i class="egg hidden"></i><img alt=""><b>Your fighter</b><span class="shoot">📷 Take a photo</span></button>
         <button class="tile" id="tileWeapon" type="button"><i class="egg hidden"></i><img alt=""><b>Your weapon</b><span>Tap to take a photo</span></button>
       </div>
       <div class="tiles dice">
@@ -132,6 +129,7 @@
 
   <div id="hud" class="hidden">
     <div id="scores"></div>
+    <div id="you" class="hidden" aria-hidden="true"><b>YOU</b></div>
     <div id="count" class="hidden" aria-live="assertive"></div>
     <div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
     <div id="intro" class="hidden">
