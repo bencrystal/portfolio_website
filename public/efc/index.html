@@ -10,10 +10,11 @@
   <meta name="apple-mobile-web-app-title" content="Fight Club">
   <link rel="manifest" href="/efc/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/efc/icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="/efc/logo.svg">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-DvxldliB.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-WGp172aL.css">
+  <script type="module" crossorigin src="/efc/assets/index-C9ZaalXK.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-CFTKJMYA.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -21,7 +22,7 @@
   <div id="home" class="screen">
     <div class="card"><div class="cols">
       <div class="col">
-        <h1><span>Everything</span><span>Fight</span><span>Club</span></h1>
+        <div class="brand"><img id="logo" src="/efc/logo.svg" alt="" width="120" height="120"><h1><span>Everything</span><span>Fight</span><span>Club</span></h1></div>
         <label for="name">Your name</label>
         <input id="name" maxlength="12" autocomplete="off" placeholder="Player">
       </div>
@@ -84,8 +85,8 @@
           <button class="btn addbot" data-level="4" aria-label="Expert bot" title="Expert bot">😈</button>
           </div>
         </div>
-        <button id="start" class="btn primary hidden">Start match</button>
-        <p id="waiting" class="small hidden">Waiting for the host to start</p>
+        <button id="start" class="btn primary play hidden">Play</button>
+        <p id="waiting" class="small hidden">Waiting for the host to press Play</p>
         <div class="row two">
           <button id="helpBtn" class="btn" type="button">How to play</button>
           <button id="leave" class="btn" type="button">Leave room</button>
@@ -97,7 +98,7 @@
   <div id="photos" class="screen hidden">
     <div class="card wide">
       <h2>Photograph your fighter and your weapon</h2>
-      <p class="small"><b id="photoClock">75</b> seconds. Anything in the room will do.</p>
+      <p class="small clockline"><b id="photoClock">75</b> <span>seconds left. Anything in the room will do.</span></p>
       <p id="dare" class="dare hidden"></p>
       <div class="tiles">
         <button class="tile" id="tileBody" type="button"><i class="egg hidden"></i><img alt=""><b>Your fighter</b><span>Tap to take a photo</span></button>
@@ -131,6 +132,7 @@
 
   <div id="hud" class="hidden">
     <div id="scores"></div>
+    <div id="count" class="hidden" aria-live="assertive"></div>
     <div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
     <div id="intro" class="hidden">
       <div class="intro-cols">
