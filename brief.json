@@ -1,25 +1,35 @@
 {
-  "date": "2026-12-19", "written_at": "2026-12-19T12:40:00Z",
-  "headline": "Quiet day: five uploads, no failures, nothing needs you.",
+  "date": "2026-12-20", "written_at": "2026-12-20T12:40:00Z",
+  "headline": "Which note is lower? joins the rotation; no failures, nothing needs you.",
   "metrics": [
-    {"label": "Subscribers", "value": "142", "delta": "+5"},
-    {"label": "Views · Dec 15", "value": "2,587"},
+    {"label": "Subscribers", "value": "143", "delta": "+1"},
+    {"label": "Views · Dec 16", "value": "3,355"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "415,547", "delta": "+17,483"},
-    {"label": "ElevenLabs credits used", "value": "760 / 53,448"}
+    {"label": "Instagram views", "value": "434,160", "delta": "+18,613"},
+    {"label": "ElevenLabs credits used", "value": "776 / 53,448"}
   ],
-  "happened": ["Four ear Shorts and one Pokémon rapid-fire uploaded since yesterday."],
+  "happened": [
+    "Which note is lower? was promoted on views, 1.89× the channel median.",
+    "Which note is longer? got an extension after a near miss at 0.96×."
+  ],
   "decisions": [],
   "tests": [
     {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 61.9 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.6 (14)", "b": "chip 66.2 (9)", "status": "tie"},
+    {"name": "Ladder re-test", "a": "dots 72.6 (14)", "b": "chip 66.2 (9)", "status": "leading"},
     {"name": "Rapid ending", "a": "loop 58.8 (13)", "b": "spoken 58.6 (34)", "status": "tie"},
     {"name": "Rapid voice", "a": "liam 59.7 (21)", "b": "coral 57.8 (13)", "status": "tie"},
-    {"name": "Motion", "a": "calm 4,019 (6)", "b": "lively 1,173 (6)", "status": "early", "note": "views in 7 days"}
+    {"name": "Motion", "a": "calm 2,746 (7)", "b": "lively 1,170 (6)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": ["YouTube and Instagram: two viewers say Pupitar is voiced as \"poop-e-tar\" on the Generation 2 rapid-fire."],
+  "viewers": [],
   "ideas": [],
-  "watch": ["Analytics still end at Dec 15, four days behind.", "The ear-test A/B queue has no scores yet.", "Note tests trail color and interval tests on median views."],
-  "changes": []
+  "watch": [
+    "Analytics still end at Dec 16, four days behind.",
+    "The ear-test A/B queue has no scores yet.",
+    "Which interval is it? trails on median views at 0.4× fitness."
+  ],
+  "changes": [
+    "Name check now compares consonants, aimed at the Pupitar mispronunciation.",
+    "The brief now shows Instagram views per video."
+  ]
 }
