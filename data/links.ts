@@ -29,6 +29,12 @@ export const linkEvents: LinkEvent[] = [
 
 export const linkEntries: LinkEntry[] = [
   {
+    label: 'Reharmonizer for Ableton Live',
+    href: 'https://crystalbenjamin.gumroad.com/l/aebtoy',
+    note: 'My Max for Live chord plugin — free or pay what you want',
+    thumbnail: '/reharmonizer_thumb.png',
+  },
+  {
     label: 'Featherbrain on Spotify',
     href: 'https://open.spotify.com/track/74evtzOHAHVgfLy4UyTX8V',
     note: 'New single out now',
