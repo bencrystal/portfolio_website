@@ -22,7 +22,10 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   if (dlErr || !blob) return NextResponse.json({ error: "download failed" }, { status: 502 });
 
   const isXtc = /\.xtc$/i.test(item.filename);
-  return new Response(blob, {
+  // Returned as a stream: the host caps buffered function responses at 4.5 MB
+  // but not streamed ones, and a large book or a long score is bigger than
+  // that. The reader copes with or without a Content-Length.
+  return new Response(blob.stream(), {
     headers: {
       "Content-Type": isXtc ? "application/octet-stream" : "application/epub+zip",
       "Content-Length": String(blob.size),

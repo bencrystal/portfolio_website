@@ -1,7 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { KINDS, KIND_LABELS, SHEET_FITS, SHEET_FIT_LABELS, type Kind, type SheetFit } from "@/lib/inkdrop-types";
+import {
+  KINDS,
+  KIND_LABELS,
+  SHEET_FITS,
+  SHEET_FIT_LABELS,
+  UPLOAD_EXTS,
+  MAX_INLINE_UPLOAD_BYTES,
+  MAX_DIRECT_UPLOAD_BYTES,
+  type Kind,
+  type SheetFit,
+} from "@/lib/inkdrop-types";
 
 interface Item {
   id: string;
@@ -16,16 +26,26 @@ interface Item {
   source_name: string | null;
 }
 
-// Vercel serverless rejects bodies over ~4.5MB before route code runs;
-// check client-side so the user gets a real error message.
-const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-const ACCEPT = ".epub,.md,.markdown,.txt,.html,.htm,.docx,.pdf";
+const MAX_UPLOAD_MB = MAX_DIRECT_UPLOAD_BYTES / (1024 * 1024);
+const ACCEPT = UPLOAD_EXTS.map((e) => `.${e}`).join(",");
 
 type KindChoice = Kind | "auto";
 
 function fmtSize(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+// When the platform kills the function (out of memory, timeout, oversized
+// body) the reply is its own error page, not our JSON, so there is no message
+// to show. Say what most likely happened and what to try instead.
+function failureMessage(status: number, what: string): string {
+  if (status === 413) return `${what} is too large for the server`;
+  if (status === 504) return `${what} took too long to convert and timed out. If it is a long PDF, add it as Book or Article.`;
+  if (status >= 500) {
+    return `The server crashed converting ${what} (${status}), most likely out of memory. If it is a long PDF, add it as Book or Article.`;
+  }
+  return `failed (${status})`;
 }
 
 const selectCls =
@@ -35,6 +55,7 @@ export default function InkdropView({ token }: { token: string }) {
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const [url, setUrl] = useState("");
   const [dragging, setDragging] = useState(false);
   const [nextKind, setNextKind] = useState<KindChoice>("auto");
@@ -58,31 +79,75 @@ export default function InkdropView({ token }: { token: string }) {
     refresh();
   }, [refresh]);
 
-  async function handleResponse(res: Response) {
+  async function handleResponse(res: Response, what: string) {
+    const body = await res.json().catch(() => null);
     if (res.ok) {
       setError(null);
+      setNote(body?.note ?? null);
       await refresh();
     } else {
-      const body = await res.json().catch(() => null);
-      setError(body?.error || `failed (${res.status})`);
+      setNote(null);
+      setError(body?.error || failureMessage(res.status, what));
     }
+  }
+
+  // Small files post straight to the API. Larger ones would be rejected by
+  // the host before our code runs, so they go to storage through a one-time
+  // signed URL and the API converts them from there.
+  async function sendFile(file: File): Promise<void> {
+    const kind = nextKind !== "auto" ? nextKind : undefined;
+    const converting = nextKind === "sheet" ? `Rendering ${file.name}...` : `Converting ${file.name}...`;
+    if (file.size <= MAX_INLINE_UPLOAD_BYTES) {
+      setBusy(converting);
+      const form = new FormData();
+      form.append("file", file);
+      if (kind) form.append("kind", kind);
+      form.append("fit", nextFit);
+      return handleResponse(await fetch(api(""), { method: "POST", body: form }), file.name);
+    }
+
+    setBusy(`Uploading ${file.name} (${fmtSize(file.size)})...`);
+    const ticket = await fetch(api("/upload"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: file.name, size: file.size }),
+    });
+    if (!ticket.ok) return handleResponse(ticket, file.name);
+    const { path, url } = (await ticket.json()) as { path: string; url: string };
+    // Same request the storage client makes for a signed upload.
+    const body = new FormData();
+    body.append("cacheControl", "3600");
+    body.append("", file);
+    const put = await fetch(url, { method: "PUT", headers: { "x-upsert": "false" }, body });
+    if (!put.ok) {
+      const reply = await put.json().catch(() => null);
+      setNote(null);
+      setError(`upload failed for ${file.name}: ${reply?.message || reply?.error || put.status}`);
+      return;
+    }
+
+    setBusy(converting);
+    return handleResponse(
+      await fetch(api(""), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ upload: path, name: file.name, fit: nextFit, ...(kind ? { kind } : {}) }),
+      }),
+      file.name
+    );
   }
 
   async function uploadFiles(files: FileList | File[]) {
     for (const file of Array.from(files)) {
-      if (file.size > MAX_UPLOAD_BYTES) {
-        setError(`${file.name} is over the 4 MB upload limit`);
+      if (file.size > MAX_DIRECT_UPLOAD_BYTES) {
+        setNote(null);
+        setError(`${file.name} is over the ${MAX_UPLOAD_MB} MB upload limit`);
         continue;
       }
-      const isSheet = nextKind === "sheet" || (nextKind === "auto" && /\.pdf$/i.test(file.name));
-      setBusy(isSheet ? `Rendering ${file.name}...` : `Converting ${file.name}...`);
-      const form = new FormData();
-      form.append("file", file);
-      if (nextKind !== "auto") form.append("kind", nextKind);
-      form.append("fit", nextFit);
       try {
-        await handleResponse(await fetch(api(""), { method: "POST", body: form }));
+        await sendFile(file);
       } catch {
+        setNote(null);
         setError(`upload failed: ${file.name}`);
       }
     }
@@ -92,14 +157,15 @@ export default function InkdropView({ token }: { token: string }) {
   async function submitUrl() {
     const u = url.trim();
     if (!u) return;
-    setBusy("Fetching article...");
+    setBusy("Fetching link...");
     try {
       await handleResponse(
         await fetch(api(""), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ url: u, ...(nextKind !== "auto" ? { kind: nextKind } : {}) }),
-        })
+        }),
+        "that link"
       );
       setUrl("");
     } catch {
@@ -109,7 +175,7 @@ export default function InkdropView({ token }: { token: string }) {
   }
 
   async function remove(id: string) {
-    await handleResponse(await fetch(api(`/${id}`), { method: "DELETE" }));
+    await handleResponse(await fetch(api(`/${id}`), { method: "DELETE" }), "that item");
   }
 
   async function patch(item: Item, body: { kind?: Kind; fit?: SheetFit }) {
@@ -121,7 +187,8 @@ export default function InkdropView({ token }: { token: string }) {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
-        })
+        }),
+        item.title
       );
     } catch {
       setError("could not reach server");
@@ -135,14 +202,14 @@ export default function InkdropView({ token }: { token: string }) {
     <main className="mx-auto min-h-screen max-w-xl bg-neutral-950 px-5 py-10 text-neutral-100">
       <h1 className="mb-1 text-xl font-semibold">Inkdrop</h1>
       <p className="mb-6 text-sm text-neutral-400">
-        Drop a file or paste a link. It syncs to your reader within 6 hours, or on the next Sync now, and is filed
-        by type: Books, Articles, Sheet Music, Other.
+        Drop a file or paste a link to an article, PDF or EPUB. It syncs to your reader within 6 hours, or on the
+        next Sync now, and is filed by type: Books, Articles, Sheet Music, Other.
       </p>
 
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
         <span>Add as</span>
         <select value={nextKind} onChange={(e) => setNextKind(e.target.value as KindChoice)} className={selectCls}>
-          <option value="auto">Auto (link = article, epub = book, pdf = sheet music)</option>
+          <option value="auto">Auto (link = article, epub = book, pdf = sheet music, or book/article if it is text)</option>
           {KINDS.map((k) => (
             <option key={k} value={k}>
               {KIND_LABELS[k]}
@@ -180,7 +247,7 @@ export default function InkdropView({ token }: { token: string }) {
         }`}
       >
         Drop files here or click to choose
-        <div className="mt-1 text-xs text-neutral-500">epub, md, txt, html, docx, pdf (max 4 MB)</div>
+        <div className="mt-1 text-xs text-neutral-500">epub, md, txt, html, docx, pdf (max {MAX_UPLOAD_MB} MB)</div>
         <input
           ref={fileInput}
           type="file"
@@ -200,7 +267,7 @@ export default function InkdropView({ token }: { token: string }) {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && submitUrl()}
-          placeholder="https://article-to-read..."
+          placeholder="https://article-or-pdf-link..."
           className="flex-1 rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm placeholder:text-neutral-500"
         />
         <button
@@ -214,6 +281,7 @@ export default function InkdropView({ token }: { token: string }) {
 
       {busy && <p className="mb-4 text-sm text-neutral-400">{busy}</p>}
       {error && <p className="mb-4 text-sm text-red-400">{error}</p>}
+      {note && <p className="mb-4 text-sm text-amber-300">{note}</p>}
 
       <ul className="space-y-2">
         {items.map((item) => (

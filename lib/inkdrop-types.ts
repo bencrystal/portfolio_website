@@ -25,3 +25,13 @@ export const SHEET_FIT_LABELS: Record<SheetFit, string> = {
 export function isSheetFit(v: unknown): v is SheetFit {
   return typeof v === "string" && (SHEET_FITS as string[]).includes(v);
 }
+
+// Uploads. Vercel rejects request bodies over ~4.5 MB before route code runs,
+// so small files post straight to /api/inkdrop and larger ones go to the
+// storage bucket through a signed URL first (see /api/inkdrop/upload).
+export const UPLOAD_EXTS = ["epub", "md", "markdown", "txt", "html", "htm", "docx", "pdf"];
+export const MAX_INLINE_UPLOAD_BYTES = 4 * 1024 * 1024;
+// Under the storage plan's 50 MB per-file ceiling.
+export const MAX_DIRECT_UPLOAD_BYTES = 45 * 1024 * 1024;
+// Bucket folder a direct upload waits in until it is converted.
+export const DIRECT_UPLOAD_DIR = "incoming";

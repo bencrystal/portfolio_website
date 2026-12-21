@@ -24,7 +24,8 @@ const INK_THRESHOLD = 185;
 // Rendering resolution of the PDF page before downscaling; ~2x the output so
 // thin staff lines survive the resample.
 const RENDER_WIDTH = 1200;
-const MAX_PAGES = 60;
+export const MAX_SHEET_PAGES = 60;
+const MAX_PAGES = MAX_SHEET_PAGES;
 // Overlap between the halves of a page so a staff on the seam shows whole on
 // one of them (in landscape screen pixels).
 const HALVES_OVERLAP = 48;
@@ -153,29 +154,39 @@ function screensForPage(src: Canvas, fit: SheetFit): Uint8Array[] {
   return [packScreen(src, box.x, box.y, box.w, box.h, Math.floor((SCREEN_W - dw) / 2), Math.floor((SCREEN_H - dh) / 2), dw, dh)];
 }
 
-async function renderPdfPages(pdf: Buffer): Promise<Canvas[]> {
+// Renders one page at a time and hands each to the caller before drawing the
+// next, so memory stays flat however long the PDF is. Rendering every page up
+// front put a 60-page drop at about 2 GB, the whole of the function's memory.
+async function eachPdfPage(
+  pdf: Buffer,
+  onPage: (page: Canvas) => void
+): Promise<{ total: number; rendered: number }> {
   // Lazy import: pdfjs-dist is fragile under serverless bundling.
   const { PDFParse } = await import("pdf-parse");
   const parser = new PDFParse({ data: new Uint8Array(pdf) });
   try {
-    const shots = await parser.getScreenshot({
-      desiredWidth: RENDER_WIDTH,
-      imageBuffer: true,
-      imageDataUrl: false,
-      first: MAX_PAGES,
-    });
-    const pages: Canvas[] = [];
-    for (const shot of shots.pages) {
-      if (!shot.data) continue;
+    let total = 1; // corrected by the first page's result
+    let rendered = 0;
+    for (let n = 1; n <= Math.min(total, MAX_PAGES); n++) {
+      const shots = await parser.getScreenshot({
+        partial: [n],
+        desiredWidth: RENDER_WIDTH,
+        imageBuffer: true,
+        imageDataUrl: false,
+      });
+      total = shots.total;
+      const shot = shots.pages[0];
+      if (!shot?.data) continue;
       const img = await loadImage(Buffer.from(shot.data));
       const c = createCanvas(img.width, img.height);
       const ctx = c.getContext("2d");
       ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, img.width, img.height);
       ctx.drawImage(img, 0, 0);
-      pages.push(c);
+      onPage(c);
+      rendered++;
     }
-    return pages;
+    return { total, rendered };
   } finally {
     await parser.destroy();
   }
@@ -241,12 +252,20 @@ export function buildXtc(screens: Uint8Array[], title: string, author = "Inkdrop
   return out;
 }
 
-export async function pdfToXtc(pdf: Buffer, title: string, fit: SheetFit): Promise<{ xtc: Buffer; pages: number }> {
-  const pages = await renderPdfPages(pdf);
-  if (pages.length === 0) throw new Error("PDF has no renderable pages");
+export interface XtcResult {
+  xtc: Buffer;
+  pages: number; // screens written
+  pdfPages: number; // pages in the PDF
+  renderedPages: number; // PDF pages that made it in (capped at MAX_SHEET_PAGES)
+}
+
+export async function pdfToXtc(pdf: Buffer, title: string, fit: SheetFit): Promise<XtcResult> {
   const screens: Uint8Array[] = [];
-  for (const p of pages) screens.push(...screensForPage(p, fit));
-  return { xtc: buildXtc(screens, title), pages: screens.length };
+  const { total, rendered } = await eachPdfPage(pdf, (page) => {
+    screens.push(...screensForPage(page, fit));
+  });
+  if (screens.length === 0) throw new Error("PDF has no renderable pages");
+  return { xtc: buildXtc(screens, title), pages: screens.length, pdfPages: total, renderedPages: rendered };
 }
 
 // Decodes one screen of an XTC file to a PNG, for the web preview.

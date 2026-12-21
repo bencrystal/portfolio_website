@@ -82,7 +82,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     .select(ITEM_COLUMNS)
     .single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ item: data });
+  return NextResponse.json({ item: data, ...(converted.note ? { note: converted.note } : {}) });
 }
 
 // DELETE /api/inkdrop/<id>?token=
