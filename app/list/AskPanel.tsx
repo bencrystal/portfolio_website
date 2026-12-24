@@ -91,22 +91,50 @@ export default function AskPanel({ open, onClose, call, onApplied, onLocate }: P
     try {
       const res = await call("ask", "POST", {
         messages: history.map((t) => ({ role: t.role, content: t.content })),
+        stream: true,
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (!res.ok || !res.body) {
+        const data = await res.json().catch(() => ({}));
         setTurns((ts) => [...ts, { role: "assistant", content: data.error ?? "Something went wrong.", error: true }]);
-      } else {
-        setTurns((ts) => [
-          ...ts,
-          {
-            role: "assistant",
-            content: data.answer || "(no answer)",
-            actions: data.actions ?? [],
-            mentions: data.mentions ?? [],
-            applied: new Set(),
-          },
-        ]);
+        return;
       }
+      // The answer arrives as one JSON object per line: pieces of text
+      // while it is written, then the finished reply with its actions.
+      const at = history.length; // index of the assistant turn being written
+      const setLive = (turn: Turn) => setTurns((ts) => [...ts.slice(0, at), turn]);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let live = "";
+      let finished = false;
+      for (;;) {
+        const { value, done } = await reader.read();
+        buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === "delta") {
+            live += ev.text;
+            setLive({ role: "assistant", content: live });
+          } else if (ev.type === "done") {
+            finished = true;
+            setLive({
+              role: "assistant",
+              content: ev.answer || "(no answer)",
+              actions: ev.actions ?? [],
+              mentions: ev.mentions ?? [],
+              applied: new Set(),
+            });
+          } else if (ev.type === "error") {
+            finished = true;
+            setLive({ role: "assistant", content: ev.error ?? "Something went wrong.", error: true });
+          }
+        }
+        if (done) break;
+      }
+      if (!finished) setLive({ role: "assistant", content: "The answer was cut off. Try asking again.", error: true });
     } catch {
       setTurns((ts) => [...ts, { role: "assistant", content: "Could not reach the server.", error: true }]);
     } finally {
