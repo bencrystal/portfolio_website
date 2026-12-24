@@ -13,8 +13,8 @@
   <link rel="icon" type="image/svg+xml" href="/efc/logo.svg">
   <meta name="robots" content="noindex">
   <title>Everything Fight Club</title>
-  <script type="module" crossorigin src="/efc/assets/index-C0830j0L.js"></script>
-  <link rel="stylesheet" crossorigin href="/efc/assets/index-YCCOHyfB.css">
+  <script type="module" crossorigin src="/efc/assets/index-EXqes0HL.js"></script>
+  <link rel="stylesheet" crossorigin href="/efc/assets/index-sb8BJmUv.css">
 </head>
 <body>
   <canvas id="c"></canvas>
@@ -28,6 +28,7 @@
       </div>
       <div class="col">
         <button id="create" class="btn primary play">Play with friends</button>
+        <button id="backRoom" class="btn online-only hidden" type="button"></button>
         <a id="goOnline" class="btn solo-only hidden">Play online with friends</a>
         <div class="or online-only">or join one</div>
         <div class="row online-only">
@@ -52,7 +53,7 @@
     <div class="card"><div class="cols">
       <div class="col">
         <div class="small online-only">Room code</div>
-        <div id="roomcode" class="code online-only"></div>
+        <button id="roomcode" class="code online-only" type="button" aria-label="Copy the room code"></button>
         <button id="share" class="btn online-only">Copy invite link</button>
         <ul id="players"></ul>
         <div id="fighter">
@@ -149,6 +150,7 @@
           <div id="introPowerWords" class="gauges"></div>
         </div>
       </div>
+      <div id="keysCard" class="hidden" aria-hidden="true"><span><i><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></i><small>move</small></span><span><i><kbd class="a">J</kbd></i><small>swing</small></span><span><i><kbd class="b">K</kbd></i><small>throw</small></span><span><i><kbd class="c">L</kbd></i><small>dash</small></span><span><i><kbd class="s">I</kbd></i><small>power</small></span></div>
       <div id="readyRow"></div>
       <button id="readyBtn" class="btn primary hidden" type="button">Ready</button>
       <button id="introMore" class="btn x" type="button" aria-label="Explain in words">?</button>
@@ -181,7 +183,7 @@
         <div><span class="key p">▲</span><b id="helpGlue">Pins and glue</b><i id="helpGlueHow">pins hurt, glue slows</i></div>
         <div><span class="key p">🔥</span><b>The edges burn</b><i>stay inside the picture</i></div>
         <div class="keys-only"><span class="key p">⌨</span><b>Move</b><i>W A S D or the arrow keys</i></div>
-        <div class="keys-only"><span class="key p">◎</span><b>Aim</b><i>swings and throws turn to a fighter in front of you</i></div>
+        <div class="keys-only"><span class="key p">◎</span><b>Aim</b><i>swings and throws turn to a fighter in front of you (the menu can switch this off)</i></div>
       </div>
       <button id="helpClose" class="btn primary" type="button">Got it</button>
     </div>
@@ -196,6 +198,7 @@
         <button id="menuSfx" class="btn" type="button">Sound effects: on</button>
         <button id="menuMusic" class="btn" type="button">Music: on</button>
         <button id="menuVoice" class="btn" type="button">Voices: on</button>
+        <button id="menuAim" class="btn keys-only" type="button">Aim help: on</button>
         <button id="menuMeter" class="btn" type="button">Speed meter: off</button>
         <button id="menuFull" class="btn" type="button">Full screen</button>
         <p id="fullHint" class="small hidden">On an iPhone, a web page cannot fill the screen by itself. Tap Share, then Add to Home Screen, and open the game from that icon.</p>
@@ -205,7 +208,8 @@
         <button id="menuBuild" class="btn dev-only" type="button">Fighter</button>
         <button id="menuTint" class="btn dev-only" type="button">Paper</button>
         <button id="menuArt" class="btn dev-only" type="button">Stage art</button>
-        <button id="menuLeave" class="btn" type="button">Leave to main menu</button>
+        <button id="menuEnd" class="btn hidden" type="button">End match for everyone</button>
+        <button id="menuLeave" class="btn" type="button">Leave room</button>
         <p class="small hint keys-only">Keys: WASD move · J swing · K throw · L dash · I power · Esc menu.</p>
       </div>
     </div></div>
