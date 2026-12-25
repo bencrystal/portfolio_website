@@ -1,40 +1,31 @@
 {
-  "date": "2026-12-24",
-  "written_at": "2026-12-24T12:40:00Z",
-  "headline": "Half the slots now go to note tests; analytics still four days behind.",
+  "date": "2026-12-25", "written_at": "2026-12-25T12:40:00Z",
+  "headline": "Which note is longer? dropped; five uploads, no failures, analytics still behind.",
   "metrics": [
     {"label": "Subscribers", "value": "144", "delta": "+0"},
-    {"label": "Views · Dec 20", "value": "200"},
+    {"label": "Views · Dec 21", "value": "268"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "480,715", "delta": "+10,270"},
-    {"label": "ElevenLabs credits used", "value": "1,012 / 53,448"}
+    {"label": "Instagram views", "value": "495,667", "delta": "+14,952"},
+    {"label": "ElevenLabs credits used", "value": "1,016 / 53,448"}
   ],
-  "happened": [
-    "Which note is higher? and lower? now get about half the slots.",
-    "The 50-cent level now reads as a quarter tone at the reveal."
-  ],
+  "happened": ["Which note is longer? was dropped after five videos, below the channel median."],
   "decisions": [],
   "tests": [
     {"name": "Title", "a": "challenge 69.4 (8)", "b": "question 62.2 (6)", "status": "early"},
     {"name": "Ladder re-test", "a": "dots 72.3 (14)", "b": "chip 66.0 (9)", "status": "leading"},
-    {"name": "Rapid voice", "a": "liam 59.1 (23)", "b": "coral 58.0 (13)", "status": "tie"},
+    {"name": "Rapid voice", "a": "liam 59.2 (23)", "b": "coral 58.0 (13)", "status": "tie"},
     {"name": "Motion", "a": "calm 2,790 (7)", "b": "lively 1,177 (8)", "status": "early", "note": "views in 7 days"},
     {"name": "Opening", "a": "stakes 3,015 (7)", "b": "punch 1,477 (6)", "status": "early", "note": "views in 7 days"},
     {"name": "Rapid motion", "a": "calm 2,415 (3)", "b": "lively 1,220 (4)", "status": "early", "note": "views in 7 days"},
     {"name": "Rapid opening", "a": "spoken 2,084 (3)", "b": "stakes 1,539 (2)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear look", "a": "stage 1,827 (4)", "b": "discs 1,764 (4)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear theme", "a": "dark 3,285 (2)", "b": "light 1,406 (1)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear tail", "a": "loop 2,842 (3)", "b": "spoken 1,286 (4)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear think", "a": "s25 2,084 (4)", "b": "s20 1,778 (3)", "status": "early", "note": "views in 7 days"}
+    {"name": "Ear look", "a": "stage 2,511 (5)", "b": "discs 1,296 (6)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear theme", "a": "dark 3,087 (4)", "b": "light 798 (2)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear tail", "a": "spoken 2,079 (5)", "b": "loop 1,849 (5)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear think", "a": "s25 2,717 (5)", "b": "s20 1,211 (5)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": [],
+  "viewers": ["Instagram: a viewer says all but the last two note pairs sound the same."],
   "ideas": [],
-  "watch": [
-    "Analytics still end at Dec 20, four days behind.",
-    "Newest uploads have too few days of data to score."
-  ],
-  "changes": [
-    "Dropped tests now leave the format rotation."
-  ]
+  "watch": ["Analytics still end at Dec 21, three days behind.", "Newest uploads have too few days of data to score."],
+  "changes": ["Dropped note-length test leaves the format rotation."]
 }
