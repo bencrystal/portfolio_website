@@ -1,31 +1,38 @@
 {
-  "date": "2026-12-25", "written_at": "2026-12-25T12:40:00Z",
-  "headline": "Which note is longer? dropped; five uploads, no failures, analytics still behind.",
+  "date": "2026-12-26", "written_at": "2026-12-26T12:40:00Z",
+  "headline": "Ear look decided: stage wins; five uploads, no failures, analytics four days behind.",
   "metrics": [
     {"label": "Subscribers", "value": "144", "delta": "+0"},
-    {"label": "Views · Dec 21", "value": "268"},
+    {"label": "Views · Dec 22", "value": "477"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "495,667", "delta": "+14,952"},
-    {"label": "ElevenLabs credits used", "value": "1,016 / 53,448"}
+    {"label": "Instagram views", "value": "527,535", "delta": "+31,868"},
+    {"label": "ElevenLabs credits used", "value": "1,034 / 53,448"}
   ],
-  "happened": ["Which note is longer? was dropped after five videos, below the channel median."],
+  "happened": [
+    "Ear look test decided: stage beat discs and stays the baseline."
+  ],
   "decisions": [],
   "tests": [
-    {"name": "Title", "a": "challenge 69.4 (8)", "b": "question 62.2 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.3 (14)", "b": "chip 66.0 (9)", "status": "leading"},
-    {"name": "Rapid voice", "a": "liam 59.2 (23)", "b": "coral 58.0 (13)", "status": "tie"},
-    {"name": "Motion", "a": "calm 2,790 (7)", "b": "lively 1,177 (8)", "status": "early", "note": "views in 7 days"},
-    {"name": "Opening", "a": "stakes 3,015 (7)", "b": "punch 1,477 (6)", "status": "early", "note": "views in 7 days"},
-    {"name": "Rapid motion", "a": "calm 2,415 (3)", "b": "lively 1,220 (4)", "status": "early", "note": "views in 7 days"},
-    {"name": "Rapid opening", "a": "spoken 2,084 (3)", "b": "stakes 1,539 (2)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear look", "a": "stage 2,511 (5)", "b": "discs 1,296 (6)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear theme", "a": "dark 3,087 (4)", "b": "light 798 (2)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear tail", "a": "spoken 2,079 (5)", "b": "loop 1,849 (5)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear think", "a": "s25 2,717 (5)", "b": "s20 1,211 (5)", "status": "early", "note": "views in 7 days"}
+    {"name": "Ear look", "a": "stage 1,709 (7)", "b": "discs 1,403 (7)", "status": "decided", "note": "views in 7 days"},
+    {"name": "Title", "a": "challenge 69.6 (8)", "b": "question 62.3 (6)", "status": "early"},
+    {"name": "Ladder re-test", "a": "dots 72.4 (14)", "b": "chip 66.1 (9)", "status": "leading"},
+    {"name": "Rapid voice", "a": "liam 59.3 (23)", "b": "coral 58.1 (13)", "status": "tie"},
+    {"name": "Motion", "a": "calm 2,795 (7)", "b": "lively 1,178 (8)", "status": "early", "note": "views in 7 days"},
+    {"name": "Opening", "a": "stakes 3,018 (7)", "b": "punch 1,476 (6)", "status": "early", "note": "views in 7 days"},
+    {"name": "Rapid motion", "a": "calm 2,501 (4)", "b": "lively 1,222 (4)", "status": "early", "note": "views in 7 days"},
+    {"name": "Rapid opening", "a": "spoken 2,281 (4)", "b": "stakes 1,542 (2)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear theme", "a": "dark 2,582 (5)", "b": "light 621 (4)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear tail", "a": "spoken 1,694 (7)", "b": "loop 1,539 (6)", "status": "early", "note": "views in 7 days"},
+    {"name": "Ear think", "a": "s25 2,149 (7)", "b": "s20 1,007 (6)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": ["Instagram: a viewer says all but the last two note pairs sound the same."],
+  "viewers": [],
   "ideas": [],
-  "watch": ["Analytics still end at Dec 21, three days behind.", "Newest uploads have too few days of data to score."],
-  "changes": ["Dropped note-length test leaves the format rotation."]
+  "watch": [
+    "Analytics still end at Dec 22, four days behind.",
+    "Newest uploads have too few days of data to score."
+  ],
+  "changes": [
+    "Backwards-words reveal now plays the same take forwards."
+  ]
 }
