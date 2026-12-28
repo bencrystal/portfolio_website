@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-27",
-  "written_at": "2026-12-27T12:40:00Z",
-  "headline": "Ear tail decided: spoken ending wins; five uploads, no failures.",
+  "date": "2026-12-28", "written_at": "2026-12-28T12:40:00Z",
+  "headline": "Dark look and 25-second think time win; ear-animal dropped; no failures.",
   "metrics": [
     {"label": "Subscribers", "value": "144", "delta": "+0"},
-    {"label": "Views · Dec 23", "value": "298"},
+    {"label": "Views · Dec 24", "value": "131"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "546,138", "delta": "+18,603"},
-    {"label": "ElevenLabs credits used", "value": "1,081 / 53,448"}
+    {"label": "Instagram views", "value": "559,535", "delta": "+13,397"},
+    {"label": "ElevenLabs credits used", "value": "1,231 / 53,448"}
   ],
   "happened": [
-    "Ear tail test decided: the spoken ending beats the loop-ready one."
+    "Ear theme decided: the dark look beats the light one.",
+    "Ear think decided: 25 seconds beats 20.",
+    "Dropped after three videos: Which animal says this?",
+    "Ear tail winner, the spoken ending, is now the baseline."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Ear tail", "a": "spoken 2,622 (8)", "b": "loop 1,511 (8)", "status": "decided", "note": "views in 7 days"},
+    {"name": "Ear theme", "a": "dark 4,314 (9)", "b": "light 1,119 (6)", "status": "decided", "note": "views in 7 days"},
+    {"name": "Ear think", "a": "s25 3,015 (11)", "b": "s20 2,259 (8)", "status": "decided", "note": "views in 7 days"},
     {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 62.2 (6)", "status": "early"},
     {"name": "Ladder re-test", "a": "dots 72.4 (14)", "b": "chip 66.1 (9)", "status": "leading"},
-    {"name": "Rapid voice", "a": "liam 59.4 (23)", "b": "coral 58.1 (13)", "status": "tie"},
-    {"name": "Ear theme", "a": "dark 3,496 (7)", "b": "light 580 (5)", "status": "early", "note": "views in 7 days"},
-    {"name": "Ear think", "a": "s25 2,286 (9)", "b": "s20 1,785 (7)", "status": "early", "note": "views in 7 days"},
-    {"name": "Opening", "a": "stakes 3,018 (7)", "b": "punch 1,476 (6)", "status": "early", "note": "views in 7 days"},
-    {"name": "Motion", "a": "calm 2,795 (7)", "b": "lively 1,178 (8)", "status": "early", "note": "views in 7 days"}
+    {"name": "Rapid voice", "a": "liam 59.2 (23)", "b": "coral 58.1 (13)", "status": "tie"},
+    {"name": "Opening", "a": "stakes 3,018 (7)", "b": "punch 1,476 (6)", "status": "early", "note": "views in 7 days"}
   ],
-  "viewers": [
-    "Instagram: two viewers say the backwards word sounded like yellow, not orange."
-  ],
+  "viewers": [],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 23, three days behind.",
-    "Newest uploads have too few days of data to score."
+    "Analytics still end at Dec 24, four days behind.",
+    "YouTube daily views stay under 500 since Dec 19."
   ],
-  "changes": []
+  "changes": [
+    "Reveal-hold and closing-ask tests were added to the ear queue."
+  ]
 }
