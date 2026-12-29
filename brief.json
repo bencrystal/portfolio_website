@@ -1,36 +1,31 @@
 {
-  "date": "2026-12-28", "written_at": "2026-12-28T12:40:00Z",
-  "headline": "Dark look and 25-second think time win; ear-animal dropped; no failures.",
+  "date": "2026-12-29", "written_at": "2026-12-29T12:40:00Z",
+  "headline": "Major or minor? dropped, rapid voice stays coral, no failures.",
   "metrics": [
     {"label": "Subscribers", "value": "144", "delta": "+0"},
-    {"label": "Views · Dec 24", "value": "131"},
+    {"label": "Views · Dec 25", "value": "115"},
     {"label": "Uploads · since yesterday", "value": "5"},
     {"label": "Run failures", "value": "0"},
-    {"label": "Instagram views", "value": "559,535", "delta": "+13,397"},
-    {"label": "ElevenLabs credits used", "value": "1,231 / 53,448"}
+    {"label": "Instagram views", "value": "577,151", "delta": "+17,616"},
+    {"label": "ElevenLabs credits used", "value": "1,304 / 53,448"}
   ],
   "happened": [
-    "Ear theme decided: the dark look beats the light one.",
-    "Ear think decided: 25 seconds beats 20.",
-    "Dropped after three videos: Which animal says this?",
-    "Ear tail winner, the spoken ending, is now the baseline."
+    "Dropped after three videos: Major or minor?",
+    "Rapid voice decided: coral stays, a tie with Liam."
   ],
   "decisions": [],
   "tests": [
-    {"name": "Ear theme", "a": "dark 4,314 (9)", "b": "light 1,119 (6)", "status": "decided", "note": "views in 7 days"},
-    {"name": "Ear think", "a": "s25 3,015 (11)", "b": "s20 2,259 (8)", "status": "decided", "note": "views in 7 days"},
     {"name": "Title", "a": "challenge 69.5 (8)", "b": "question 62.2 (6)", "status": "early"},
-    {"name": "Ladder re-test", "a": "dots 72.4 (14)", "b": "chip 66.1 (9)", "status": "leading"},
-    {"name": "Rapid voice", "a": "liam 59.2 (23)", "b": "coral 58.1 (13)", "status": "tie"},
-    {"name": "Opening", "a": "stakes 3,018 (7)", "b": "punch 1,476 (6)", "status": "early", "note": "views in 7 days"}
+    {"name": "Ladder re-test", "a": "dots 72.3 (14)", "b": "chip 66.1 (9)", "status": "leading"},
+    {"name": "Opening", "a": "stakes 3,015 (7)", "b": "punch 1,475 (6)", "status": "early", "note": "views in 7 days"},
+    {"name": "Rapid opening", "a": "spoken 2,277 (4)", "b": "stakes 1,235 (3)", "status": "early", "note": "views in 7 days"},
+    {"name": "Rapid voice", "a": "liam 59.1 (23)", "b": "coral 58.1 (14)", "status": "decided", "note": "tie, incumbent coral kept"}
   ],
   "viewers": [],
   "ideas": [],
   "watch": [
-    "Analytics still end at Dec 24, four days behind.",
+    "Analytics now end at Dec 25, four days behind.",
     "YouTube daily views stay under 500 since Dec 19."
   ],
-  "changes": [
-    "Reveal-hold and closing-ask tests were added to the ear queue."
-  ]
+  "changes": []
 }
