@@ -52,6 +52,7 @@ const nextConfig = {
       // /quizbot is the audio-quiz channel dashboard; these are its aliases.
       { source: '/audioquiz', destination: '/quizbot', permanent: false },
       { source: '/playitbyear', destination: '/quizbot', permanent: false },
+      { source: '/keptwarm', destination: '/kept-warm', permanent: false },
     ]
   },
   // /index can't be an app route (collides with Next's internal name for /),
@@ -66,6 +67,10 @@ const nextConfig = {
       // Same arrangement for the /modernfamilydentistryjc demo.
       { source: '/modernfamilydentistryjc', destination: '/modernfamilydentistryjc/index.html' },
       { source: '/modernfamilydentistryjc/:path*', destination: '/modernfamilydentistryjc/:path*/index.html' },
+      // /kept-warm is the Kept Warm game (public/kept-warm), copied in by
+      // tools/publish.sh in the kept-warm repo. Its index.html carries a
+      // <base> tag so relative asset paths work without a trailing slash.
+      { source: '/kept-warm', destination: '/kept-warm/index.html' },
     ]
   },
   // Add cache control
