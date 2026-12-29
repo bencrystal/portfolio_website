@@ -48,6 +48,13 @@ type RepoNote = {
   updated_at: string;
 };
 
+// Lifetime counts from GET todos?stats=1, deleted tasks included.
+type StatCounts = { captured: number; completed: number; open: number; dropped: number };
+type Stats = {
+  overall: StatCounts & { completed_7d: number; completed_30d: number; since: string | null };
+  buckets: (StatCounts & { bucket_id: string | null; name: string; archived: boolean })[];
+};
+
 const ALL = "all";
 const UNSORTED = "unsorted";
 // Sentinel value in the repo picker that creates a bucket named after the repo.
@@ -101,6 +108,7 @@ export default function ListView({ token }: { token: string }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [deletedTodos, setDeletedTodos] = useState<Todo[] | null>(null);
+  const [stats, setStats] = useState<Stats | null>(null);
   // Settings: collapsed routing-word overview, which bucket's aliases are
   // being edited, which row's "..." menu is open, and bucket-row dragging.
   const [routingOpen, setRoutingOpen] = useState(false);
@@ -165,6 +173,35 @@ export default function ListView({ token }: { token: string }) {
     }, 1000);
     return () => clearTimeout(t);
   }, [dragging, hoverZone]);
+  // Clears every piece of drag state. Dropping a task on a bucket tile
+  // can unmount its row (it leaves the current view) before the browser
+  // fires dragend on it, so the row's own onDragEnd is not enough: drop
+  // handlers call this too, and a window listener backstops both.
+  function endDrag() {
+    dragId.current = null;
+    setDragging(false);
+    setDragSide(false);
+    setHoverZone(null);
+    setDragOverChip(null);
+    setDragOverRow(null);
+  }
+  useEffect(() => {
+    if (!dragging) return;
+    const end = () => {
+      dragId.current = null;
+      setDragging(false);
+      setDragSide(false);
+      setHoverZone(null);
+      setDragOverChip(null);
+      setDragOverRow(null);
+    };
+    window.addEventListener("drop", end);
+    window.addEventListener("dragend", end);
+    return () => {
+      window.removeEventListener("drop", end);
+      window.removeEventListener("dragend", end);
+    };
+  }, [dragging]);
   // iOS Safari never fires HTML5 drag events, so touch dragging runs on
   // pointer events instead: the drag handle captures the pointer and
   // elementFromPoint hit-tests chips and rows under the finger.
@@ -684,6 +721,11 @@ export default function ListView({ token }: { token: string }) {
     if (res.ok) setDeletedTodos((await res.json()).todos);
   }
 
+  async function loadStats() {
+    const res = await call("todos", "GET", undefined, "&stats=1");
+    if (res.ok) setStats(await res.json());
+  }
+
   async function restore(id: string) {
     setDeletedTodos((ts) => (ts ? ts.filter((t) => t.id !== id) : ts));
     await call("todos", "PATCH", { id, restore: true });
@@ -827,9 +869,15 @@ export default function ListView({ token }: { token: string }) {
         data-chip-id={bucket?.id}
         data-drop-zone={zone}
         onClick={() => {
-          if (dragging) return;
-          if (bucket) setView(bucket.id);
-          else if (zone === "side") setSideOpen((o) => !o);
+          // A click cannot land mid-drag, so if drag state is still set
+          // it is stale: clear it rather than ignoring the click.
+          endDrag();
+          if (zone === "main") {
+            // Back out of the side set to the main grid.
+            setSideOpen(false);
+            if (buckets.some((b) => b.id === view && (b.hidden || b.id === sideBucket?.id))) setView(ALL);
+          } else if (bucket) setView(bucket.id);
+          else setSideOpen((o) => !o);
         }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -842,9 +890,9 @@ export default function ListView({ token }: { token: string }) {
         }}
         onDrop={(e) => {
           e.preventDefault();
-          setHoverZone(null);
-          setDragOverChip(null);
-          if (bucket && dragId.current) moveToBucket(dragId.current, bucket.id);
+          const id = dragId.current;
+          endDrag();
+          if (bucket && id) moveToBucket(id, bucket.id);
         }}
         className={`relative flex h-16 items-start overflow-hidden rounded-lg border-[1.5px] border-dashed p-3 text-left transition-all duration-150 ${
           holding || over ? "scale-105" : "hover:-translate-y-px"
@@ -917,8 +965,9 @@ export default function ListView({ token }: { token: string }) {
             ? undefined
             : (e) => {
                 e.preventDefault();
-                setDragOverChip(null);
-                if (dragId.current) moveToBucket(dragId.current, id === UNSORTED ? null : id);
+                const dragged = dragId.current;
+                endDrag();
+                if (dragged) moveToBucket(dragged, id === UNSORTED ? null : id);
               }
         }
         // Fixed height so every tile is the same drop target. The bucket
@@ -970,8 +1019,9 @@ export default function ListView({ token }: { token: string }) {
       onDragLeave={() => setDragOverRow((r) => (r === todo.id ? null : r))}
       onDrop={(e) => {
         e.preventDefault();
-        setDragOverRow(null);
-        if (dragId.current) reorder(dragId.current, todo.id);
+        const dragged = dragId.current;
+        endDrag();
+        if (dragged) reorder(dragged, todo.id);
       }}
     >
       <div
@@ -988,13 +1038,7 @@ export default function ListView({ token }: { token: string }) {
           setDragging(true);
           setDragSide(sideShown);
         }}
-        onDragEnd={() => {
-          dragId.current = null;
-          setDragging(false);
-          setDragSide(false);
-          setHoverZone(null);
-          setDragOverRow(null);
-        }}
+        onDragEnd={endDrag}
         className={`group relative flex items-center gap-3 border-b border-neutral-800 py-3 transition-colors duration-1000 ${
           copyBuf ? "pr-32" : "pr-20"
         }`}
@@ -1146,6 +1190,28 @@ export default function ListView({ token }: { token: string }) {
     );
   };
 
+  // A bucket holding several repos (side projects collects every repo
+  // without a bucket of its own) shows them as one wrapping line of
+  // chips; tapping a chip opens that repo's full card underneath.
+  const repoChip = (r: RepoNote) => {
+    const open = repoOpen.has(r.repo);
+    return (
+      <button
+        key={r.repo}
+        onClick={() => toggleRepo(r.repo)}
+        title={[r.dirty, `updated ${fmtDate(r.updated_at)}`].filter(Boolean).join(", ")}
+        className={`flex max-w-[12rem] items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs transition-colors ${
+          open
+            ? "border-neutral-500 bg-neutral-800 text-neutral-200"
+            : "border-neutral-800 bg-neutral-900/60 text-neutral-400 hover:border-neutral-600 hover:text-neutral-200"
+        }`}
+      >
+        <span className="truncate">{r.repo}</span>
+        {r.dirty && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-label={r.dirty} />}
+      </button>
+    );
+  };
+
   const bucketRepos = view !== ALL && view !== UNSORTED ? repos.filter((r) => r.bucket_id === view) : [];
   const unassignedRepos = repos.filter((r) => r.bucket_id === null);
 
@@ -1179,7 +1245,10 @@ export default function ListView({ token }: { token: string }) {
           <button
             onClick={() => {
               setSettingsOpen((o) => !o);
-              if (!settingsOpen) loadDeleted();
+              if (!settingsOpen) {
+                loadDeleted();
+                loadStats();
+              }
             }}
             className="rounded-md border border-neutral-700 px-3 py-1 text-sm text-neutral-400 hover:text-neutral-200"
           >
@@ -1488,7 +1557,9 @@ export default function ListView({ token }: { token: string }) {
           <h2 className="mb-2 mt-8 text-sm font-semibold uppercase tracking-wide text-neutral-500">
             Recently deleted
           </h2>
-          <p className="mb-2 text-xs text-neutral-600">Kept for 30 days, then removed for good.</p>
+          <p className="mb-2 text-xs text-neutral-600">
+            Restorable for 30 days. After that they leave this list but still count in Stats.
+          </p>
           {deletedTodos === null && <p className="text-neutral-500">Loading...</p>}
           {deletedTodos?.length === 0 && <p className="text-neutral-500">Nothing here.</p>}
           {deletedTodos?.map((t) => (
@@ -1500,6 +1571,63 @@ export default function ListView({ token }: { token: string }) {
               </button>
             </div>
           ))}
+
+          <h2 className="mb-2 mt-8 text-sm font-semibold uppercase tracking-wide text-neutral-500">Stats</h2>
+          {stats === null ? (
+            <p className="text-neutral-500">Loading...</p>
+          ) : (
+            <>
+              <p className="mb-3 text-sm text-neutral-400">
+                <span className="text-neutral-100">{stats.overall.completed}</span> completed of{" "}
+                <span className="text-neutral-100">{stats.overall.captured}</span> captured
+                {stats.overall.since &&
+                  ` since ${new Date(stats.overall.since).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`}
+                . {stats.overall.completed_7d} in the last 7 days, {stats.overall.completed_30d} in the last 30.
+              </p>
+              <table className="w-full text-sm tabular-nums">
+                <thead>
+                  <tr className="text-xs text-neutral-600">
+                    <th className="py-1 text-left font-normal">Project</th>
+                    <th className="py-1 text-right font-normal">Done</th>
+                    <th className="py-1 text-right font-normal">Open</th>
+                    <th className="py-1 text-right font-normal" title="Deleted without being completed">
+                      Dropped
+                    </th>
+                    <th className="py-1 text-right font-normal">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stats.buckets.map((b) => (
+                    <tr key={b.bucket_id ?? UNSORTED} className="border-t border-neutral-800">
+                      <td className="py-1.5">
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="h-2 w-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: b.bucket_id ? colorOf(b.bucket_id) : "#737373" }}
+                          />
+                          <span className={`truncate ${b.archived ? "text-neutral-500" : "text-neutral-300"}`}>
+                            {b.name}
+                            {b.archived && " (archived)"}
+                          </span>
+                        </span>
+                      </td>
+                      <td className="py-1.5 text-right text-neutral-100">{b.completed}</td>
+                      <td className="py-1.5 text-right text-neutral-400">{b.open}</td>
+                      <td className="py-1.5 text-right text-neutral-600">{b.dropped}</td>
+                      <td className="py-1.5 text-right text-neutral-400">{b.captured}</td>
+                    </tr>
+                  ))}
+                  <tr className="border-t border-neutral-600 font-medium">
+                    <td className="py-1.5 text-neutral-300">Overall</td>
+                    <td className="py-1.5 text-right text-neutral-100">{stats.overall.completed}</td>
+                    <td className="py-1.5 text-right text-neutral-400">{stats.overall.open}</td>
+                    <td className="py-1.5 text-right text-neutral-600">{stats.overall.dropped}</td>
+                    <td className="py-1.5 text-right text-neutral-400">{stats.overall.captured}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </>
+          )}
         </section>
       ) : (
         <>
@@ -1562,7 +1690,14 @@ export default function ListView({ token }: { token: string }) {
           />
 
           {/* Where you left off: recaps for repos filed into this bucket. */}
-          {bucketRepos.length > 0 && <div className="mb-3">{bucketRepos.map(repoCard)}</div>}
+          {bucketRepos.length > 2 ? (
+            <div className="mb-3">
+              <div className="mb-1.5 flex flex-wrap gap-1.5">{bucketRepos.map(repoChip)}</div>
+              {bucketRepos.filter((r) => repoOpen.has(r.repo)).map(repoCard)}
+            </div>
+          ) : (
+            bucketRepos.length > 0 && <div className="mb-3">{bucketRepos.map(repoCard)}</div>
+          )}
 
           {/* New repos the scanner could not confidently match wait here
               for a one-time bucket assignment. */}
