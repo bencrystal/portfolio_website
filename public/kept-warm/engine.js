@@ -41,15 +41,27 @@ function audioInit() {
     for (const n of SOUNDS) A.wait[n] = fetch(`assets/audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => A.ctx.decodeAudioData(b)).then(b => A.buf[n] = b).catch(() => null);
   } catch { A.ctx = null; }
 }
+function buzz(vol = .5) {   // a phone on a soft surface: two short, muffled pulses
+  try { navigator.vibrate?.([170, 110, 170]); } catch { }
+  const c = A.ctx, t = c.currentTime + .02, out = c.createGain(), am = c.createGain(), lp = c.createBiquadFilter();
+  lp.type = 'lowpass'; lp.frequency.value = 380; am.gain.value = .72; out.gain.value = 0; am.connect(lp).connect(out).connect(A.master);
+  const mk = (type, f, g) => { const o = c.createOscillator(), n = c.createGain(); o.type = type; o.frequency.value = f; n.gain.value = g; o.connect(n).connect(am); o.start(t); o.stop(t + 1); return o; };
+  mk('sine', 172, 1); mk('triangle', 344, .18);
+  const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 27; lg.gain.value = .28; l.connect(lg).connect(am.gain); l.start(t); l.stop(t + 1);
+  for (const s of [0, .4]) { out.gain.setValueAtTime(0, t + s); out.gain.linearRampToValueAtTime(vol * .3, t + s + .05); out.gain.setValueAtTime(vol * .3, t + s + .24); out.gain.linearRampToValueAtTime(0, t + s + .33); }
+  setTimeout(() => out.disconnect(), 1400);
+}
 function sfx(name, vol = .6, rate = 1) {
+  if (A.ctx && name === 'phone') return buzz(vol);
   if (!A.ctx || !A.buf[name]) return;
   const s = A.ctx.createBufferSource(), g = A.ctx.createGain();
   s.buffer = A.buf[name]; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(A.master); s.start();
 }
 const BARS = { bgm_home: 52.602744, bgm_street: 27.428571, bgm_door: 25.263175 };   // seconds; from the source loops (16, 8, and 8 bars)
-function loop(name, vol = .5, fade = 2.5) {   // a seamless loop: each pass cross-fades into the next
+function loop(name, vol = .5, fade = 2.5, lp = 0) {   // a seamless loop: each pass cross-fades into the next. lp: low-pass cutoff in Hz, to soften a bright recording
   if (!A.ctx || A.loops[name]) { if (A.loops[name]) A.loops[name].set(vol, fade); return; }
-  const g = A.ctx.createGain(); g.gain.value = 0; g.connect(A.master);
+  const g = A.ctx.createGain(); g.gain.value = 0;
+  if (lp) { const f = A.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = .3; g.connect(f).connect(A.master); } else g.connect(A.master);
   const L = A.loops[name] = { g, alive: true, set(v, f = 1.5) { g.gain.cancelScheduledValues(A.ctx.currentTime); g.gain.setTargetAtTime(v, A.ctx.currentTime, f / 3); } };
   (A.wait[name] || Promise.resolve()).then(() => {
     const b = A.buf[name]; if (!b || !L.alive) return;
@@ -72,7 +84,12 @@ function stopLoop(name, fade = 2) {
 const SCALE = [0, 2, 4, 7, 9, 12, 14];
 function blip(who) {   // the little voice under the text
   const base = { sam: -7, you: 2, house: 5, n: 0 }[who] ?? 0;
-  sfx('note', who === 'n' ? .05 : .09, Math.pow(2, (base + pickOne(SCALE)) / 12));
+  if (!A.ctx || !A.buf.note) return;
+  // Only the pluck of the note: a quick decay keeps fast text from smearing.
+  const s = A.ctx.createBufferSource(), g = A.ctx.createGain(), t = A.ctx.currentTime;
+  s.buffer = A.buf.note; s.playbackRate.value = Math.pow(2, (base + pickOne(SCALE)) / 12);
+  g.gain.setValueAtTime(who === 'n' ? .07 : .11, t); g.gain.exponentialRampToValueAtTime(.0008, t + .17);
+  s.connect(g).connect(A.master); s.start(t); s.stop(t + .2);
 }
 $('#snd').addEventListener('click', e => {
   A.on = !A.on; if (A.master) A.master.gain.value = A.on ? 1 : 0;
@@ -98,41 +115,73 @@ function drawActor(a) {
   ctx.save(); ctx.globalAlpha = a.alpha ?? 1; ctx.translate(a.x, 0); ctx.scale(a.dir < 0 ? -1 : 1, 1);
   ctx.drawImage(G.img.figures, fr[0], fr[1], f.w, f.h, -f.cx, y - f.base, f.w, f.h); ctx.restore();
 }
-function glow(x, y, r, col, a) {
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
+const GLOW = {}, TC = {};
+function glow(x, y, r, col, a) {   // painted once per color, then stamped
+  let s = GLOW[col];
+  if (!s) { s = GLOW[col] = document.createElement('canvas'); s.width = s.height = 128; const c = s.getContext('2d'), g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a; ctx.drawImage(s, x - r, y - r, r * 2, r * 2); ctx.restore();
 }
+function tileSprite(word, kind, size) {   // drawn once so the letters can drift by fractions of a pixel
+  const key = word + '|' + kind + '|' + size; if (TC[key]) return TC[key];
+  const R = 3, c = document.createElement('canvas'), x = c.getContext('2d'), font = `800 ${size}px Figtree, sans-serif`;
+  x.font = font; const w = Math.ceil(x.measureText(word).width + 16), [bg, fg] = TILE[kind];
+  c.width = (w + 4) * R; c.height = 34 * R; x.scale(R, R); x.translate(w / 2 + 2, 16);
+  x.fillStyle = 'rgba(20,18,36,.35)'; x.fillRect(-w / 2 + 1, -11, w, 27);
+  x.fillStyle = bg; x.beginPath(); x.roundRect(-w / 2, -13, w, 26, kind === 'who' ? 13 : kind === 'verb' ? 3 : [3, 10, 3, 10]); x.fill();
+  x.font = font; x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillStyle = fg; x.fillText(word, 0, 1);
+  return TC[key] = { c, w };
+}
+document.fonts?.ready.then(() => { for (const k in TC) delete TC[k]; });
 const TILE = { who: ['#2f6f78', '#fff'], verb: ['#8a4a5c', '#fff'], what: ['#e3a23a', '#1c1a2e'] };
 function drawTiles() {
   for (const t of G.tiles) {
     const k = clamp(.95 / sc, 1, 1.8); ctx.save(); ctx.translate(t.x, t.y); ctx.scale(k, k); ctx.translate(-t.x, -t.y);
-    ctx.font = `800 ${t.size || 15}px Figtree, sans-serif`; ctx.textBaseline = 'middle';
-    const ws = t.words.map(w => ctx.measureText(w[0]).width + 16), total = ws.reduce((a, b) => a + b + 6, -6);
+    const sp = t.words.map(w => tileSprite(w[0], w[1], t.size || 15)), total = sp.reduce((a, b) => a + b.w + 6, -6);
     let x = t.x - total / 2;
-    t.words.forEach((w, i) => {
-      const [bg, fg] = TILE[w[1]]; ctx.save(); ctx.translate(x + ws[i] / 2, t.y + Math.sin(G.t * 1.3 + i * 2 + t.x) * 1.2); ctx.rotate(Math.sin(i * 7.3 + t.x) * .045);
-      ctx.fillStyle = 'rgba(20,18,36,.35)'; ctx.fillRect(-ws[i] / 2 + 1, -11, ws[i], 27);
-      ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(-ws[i] / 2, -13, ws[i], 26, w[1] === 'who' ? 13 : w[1] === 'verb' ? 3 : [3, 10, 3, 10]); ctx.fill();
-      ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(w[0], 0, 1); ctx.restore(); x += ws[i] + 6;
+    sp.forEach((p, i) => {
+      ctx.save(); ctx.translate(x + p.w / 2, t.y + Math.sin(G.t * 1.1 + i * 2 + t.x) * 2.2); ctx.rotate(Math.sin(i * 7.3 + t.x) * .045 + Math.sin(G.t * .8 + i) * .012);
+      ctx.drawImage(p.c, -p.w / 2 - 2, -16, p.w + 4, 34); ctx.restore(); x += p.w + 6;
     });
     ctx.restore();
   }
 }
+// Things you can do. Every one is labelled from the start; a pulse marks the spot, and
+// anything off screen gets a label pinned to that edge.
+const COARSE = matchMedia('(pointer:coarse)').matches;
 function drawHot() {
-  const c = G.ctl; if (G.lock || !c) return;
+  const c = G.ctl; G.labels = []; if (G.lock || !c) return;
   let near = null, best = 80;
   for (const h of G.hot) { const d = Math.abs(h.x - c.x); if (d < best) { best = d; near = h; } }
   G.near = near;
-  for (const h of G.hot) {
-    const p = .5 + .5 * Math.sin(G.t * 3 + h.x);
-    glow(h.x, h.y, 34 + p * 10, 'rgba(255,225,150,1)', h === near ? .75 : .45);
-    ctx.fillStyle = 'rgba(255,246,220,.95)'; ctx.beginPath(); ctx.arc(h.x, h.y, h === near ? 6 : 4, 0, 7); ctx.fill();
+  const k = clamp(1 / sc, 1, 2.2), L = G.cam, R = G.cam + vw, fs = 15 * k;
+  ctx.save(); ctx.font = `700 ${fs}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const pill = (text, x, y, hot, h) => {
+    const w = ctx.measureText(text).width + 24 * k, hh = 30 * k;
+    ctx.fillStyle = hot ? 'rgba(28,26,46,.96)' : 'rgba(28,26,46,.8)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y - hh / 2, w, hh, hh / 2); ctx.fill();
+    if (hot) { ctx.strokeStyle = '#f0c070'; ctx.lineWidth = 2 * k; ctx.stroke(); }
+    ctx.fillStyle = hot ? '#fff' : '#f6eddc'; ctx.fillText(text, x, y + 1);
+    if (h) G.labels.push({ h, x0: x - w / 2, y0: y - hh / 2, x1: x + w / 2, y1: y + hh / 2 });
+  };
+  const placed = [];
+  for (const h of [...G.hot].sort((a, b) => a.x - b.x)) {
+    const w = ctx.measureText(h.label).width + 24 * k;
+    if (h.x < L + 24 || h.x > R - 24) {   // off screen: pin it to the edge, with an arrow
+      const left = h.x < L + 24, t = left ? '‹  ' + h.label : h.label + '  ›', tw = ctx.measureText(t).width + 24 * k;
+      const ex = left ? L + tw / 2 + 10 : R - tw / 2 - 10; let ey = 330;
+      while (placed.some(p => Math.abs(p.x - ex) < (p.w + tw) / 2 + 6 && Math.abs(p.y - ey) < 34 * k)) ey += 36 * k;
+      placed.push({ x: ex, y: ey, w: tw }); pill(t, ex, ey, false, h); continue;
+    }
+    const ph = (G.t * .75 + h.x * .013) % 1, on = h === near;
+    glow(h.x, h.y, 46, 'rgba(255,214,130,1)', on ? .7 : .4);
+    ctx.strokeStyle = `rgba(255,214,130,${(1 - ph) * .9})`; ctx.lineWidth = 2.5 * k; ctx.beginPath(); ctx.arc(h.x, h.y, (9 + ph * 24) * k, 0, 7); ctx.stroke();
+    ctx.fillStyle = 'rgba(28,26,46,.88)'; ctx.beginPath(); ctx.arc(h.x, h.y, (on ? 11 : 9) * k, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.arc(h.x, h.y, (on ? 6.5 : 5) * k, 0, 7); ctx.fill();
+    const x = clamp(h.x, L + w / 2 + 8, R - w / 2 - 8); let y = h.y - 22 * k - 20;
+    while (placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2 + 6 && Math.abs(p.y - y) < 32 * k)) y -= 34 * k;
+    placed.push({ x, y, w }); pill(h.label, x, y, on, h);
+    if (on && !COARSE) { ctx.font = `700 ${12 * k}px Figtree, sans-serif`; ctx.fillStyle = 'rgba(28,26,46,.8)'; const sw = ctx.measureText('press Space').width + 16 * k; ctx.beginPath(); ctx.roundRect(h.x - sw / 2, h.y + 16 * k, sw, 22 * k, 11 * k); ctx.fill(); ctx.fillStyle = '#f0c070'; ctx.fillText('press Space', h.x, h.y + 27 * k + 1); ctx.font = `700 ${fs}px Figtree, sans-serif`; }
   }
-  if (near) {
-    const k = clamp(1 / sc, 1, 2.2), fs = 15 * k; ctx.save(); ctx.font = `700 ${fs}px Figtree, sans-serif`; const w = ctx.measureText(near.label).width + 24 * k, x = clamp(near.x, G.cam + w / 2 + 8, G.cam + vw - w / 2 - 8), y = near.y - 30 - 14 * k;
-    ctx.fillStyle = 'rgba(28,26,46,.9)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 16 * k, w, 32 * k, 16 * k); ctx.fill();
-    ctx.fillStyle = '#f6eddc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(near.label, x, y + 1); ctx.restore();
-  }
+  ctx.restore();
 }
 function drawParts(kind) {
   for (const p of G.parts) {
@@ -191,7 +240,7 @@ function frame(ts) {
   const s = SCN[G.scene];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0f0e1c'; ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(sc * dpr, 0, 0, sc * dpr, -G.cam * sc * dpr, 0);
-  ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingQuality = 'low';   // the paintings are soft already; 'high' costs frames
   if (G.scene === 'house') drawHouse(); else drawStreet();
   ctx.drawImage(G.img[s.fg], -G.cam * (G.world.FG - 1), 0);
   if (G.tint > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(74,86,140,${G.tint})`; ctx.fillRect(G.cam - 10, 0, vw + 20, 720); ctx.restore(); }
@@ -247,14 +296,18 @@ cv.addEventListener('pointerdown', e => {
   if (G.lock) return act();
   const r = cv.getBoundingClientRect(), wx = (e.clientX - r.left) / sc + G.cam, wy = (e.clientY - r.top) / sc;
   let hit = null, best = 80;
-  for (const h of G.hot) { const d = Math.hypot(h.x - wx, (h.y - wy) * .7); if (d < best) { best = d; hit = h; } }
+  for (const l of G.labels || []) if (wx >= l.x0 && wx <= l.x1 && wy >= l.y0 && wy <= l.y1) hit = l.h;
+  if (!hit) for (const h of G.hot) {
+    if (h.box && wx >= h.box[0] && wx <= h.box[2] && wy >= h.box[1] && wy <= h.box[3]) { hit = h; break; }
+    const d = Math.hypot(h.x - wx, (h.y - wy) * .7); if (d < best) { best = d; hit = h; }
+  }
   if (hit) { G.pending = hit; G.target = clamp(hit.x, SCN[G.scene].walk[0], SCN[G.scene].walk[1]); if (Math.abs(G.ctl.x - G.target) < 6) trigger(hit); }
   else { G.pending = null; G.target = wx; }
 });
 
 // ---------------- scene helpers the story uses ----------------
 function setScene(name, opts = {}) {
-  G.scene = name; G.parts = []; G.hot = []; G.tiles = []; G.actors = {}; G.ctl = null; G.camFix = opts.cam ?? null; G.camSnap = true; G.target = null;
+  G.scene = name; G.parts = []; G.hot = []; G.tiles = []; G.actors = {}; G.ctl = null; G.camFix = opts.cam ?? null; G.camSnap = true; G.target = null; G.labels = [];
 }
 function actor(who, x, o = {}) { return G.actors[who] = Object.assign({ who, x, dir: 1, pose: 'idle', dist: 0, vis: true, cake: false, sitY: null }, o); }
 function walkTo(a, x, speed = 150, dir) { a.pose = 'idle'; a.sitY = null; return new Promise(res => { a.goal = { x, speed, dir, res }; }); }
@@ -274,30 +327,42 @@ function tween(obj, key, to, secs) {
 
 // ---------------- the text panel ----------------
 const panel = $('#panel');
-function hint(t) { panel.innerHTML = `<p class="hint in">${t}</p>`; }
+const houseEl = $('#house'), asEl = $('#as');
+// Whose words are on screen. The panel leans a little toward that person's color.
+function speaker(who) { panel.dataset.sp = who === 'n' || !who ? (G.as || '') : who; if (who !== 'house') houseEl.className = ''; }
+function playAs(who) { G.as = who || ''; asEl.textContent = who === 'sam' ? 'You are Sam' : ''; asEl.className = who ? 'on' : ''; speaker('n'); }
+function hint(t) { speaker('n'); panel.innerHTML = `<p class="hint in">${t}</p>`; }
 function say(text, who = 'n', name) {
   return new Promise(res => {
-    const label = name || { sam: 'Sam', you: 'You', house: 'The house' }[who];
-    panel.innerHTML = `${label ? `<p class="who">${label}</p>` : ''}<p class="line ${who}"></p><p class="more" hidden>Tap, or press Space</p>`;
-    const el = panel.querySelector('.line'), more = panel.querySelector('.more');
-    if (window.__auto) { el.textContent = text; return res(); }
-    let i = 0, done = false, timer;
-    const finish = () => { done = true; clearTimeout(timer); el.textContent = text; more.hidden = false; };
-    const step = () => {
-      i++; el.textContent = text.slice(0, i);
-      const ch = text[i - 1];
-      if (i % 2 === 0 && /\w/.test(ch || '')) blip(who);
-      if (i >= text.length) return finish();
-      timer = setTimeout(step, /[.,?!…]/.test(ch) ? 190 : 26);
+    const house = who === 'house', label = name || { sam: 'Sam', you: 'You', house: 'The house' }[who];
+    const line = `<p class="line ${who}"><span></span><span class="rest"></span></p>`, more = '<p class="more" style="visibility:hidden">Tap, or press Space</p>';
+    speaker(who);
+    // The house doesn't talk in the panel like a person. Its words appear in the room.
+    if (house) { houseEl.innerHTML = `<p class="who house">${label}</p>${line}`; houseEl.className = 'on'; panel.innerHTML = more; }
+    else panel.innerHTML = `${label ? `<p class="who ${who}">${label}</p>` : ''}${line}${more}`;
+    const el = (house ? houseEl : panel).querySelector('.line'), a = el.firstChild, b = el.lastChild, m = panel.querySelector('.more');
+    // The whole line is laid out at once and revealed in place, so words never jump to a new row.
+    const show = i => { a.textContent = text.slice(0, i); b.textContent = text.slice(i); };
+    if (window.__auto) { show(text.length); return res(); }
+    let i = 0, done = false, due = performance.now(), raf;
+    const finish = () => { done = true; cancelAnimationFrame(raf); show(text.length); m.style.visibility = ''; };
+    const tick = now => {
+      if (done) return;
+      if (now - due > 400) due = now;
+      let voiced = false;
+      while (now >= due && i < text.length) { const ch = text[i++]; if (i % 2 === 0 && /\w/.test(ch)) voiced = true; due += /[.,?!…]/.test(ch) ? 190 : 26; }
+      if (voiced) blip(who);
+      show(i); if (i >= text.length) return finish();
+      raf = requestAnimationFrame(tick);
     };
-    if (FAST) finish(); else step();
+    if (FAST) finish(); else { show(0); raf = requestAnimationFrame(tick); }
     G.advance = () => { if (!done) return finish(); G.advance = null; sfx('slide', .12); res(); };
   });
 }
 panel.addEventListener('click', e => { if (G.advance && !e.target.closest('button,input,summary,a')) act(); });
 function choose(opts, prompt, cls = '') {
   return new Promise(res => {
-    panel.innerHTML = `${prompt ? `<p class="line n in">${prompt}</p>` : ''}<div class="ch ${cls} in">${opts.map((o, i) => `<button class="b ${o.go ? 'go' : ''}" data-i="${i}">${esc(o.label ?? o)}</button>`).join('')}</div>`;
+    speaker('n'); panel.innerHTML = `${prompt ? `<p class="line n in">${prompt}</p>` : ''}<div class="ch ${cls} in">${opts.map((o, i) => `<button class="b ${o.go ? 'go' : ''}" data-i="${i}">${esc(o.label ?? o)}</button>`).join('')}</div>`;
     const done = i => { sfx('card', .35); res(opts[i].key ?? i); };
     panel.querySelectorAll('.b').forEach(b => b.onclick = () => done(+b.dataset.i));
     if (window.__auto) shot('choose').then(() => done(Math.random() * opts.length | 0));
@@ -308,19 +373,20 @@ function choose(opts, prompt, cls = '') {
 function slots(cols, { prompt, go = 'Say it', note, extra, tpl } = {}) {
   return new Promise(res => {
     const v = {}; cols.forEach(c => v[c.key] = c.val || null);
+    speaker('you'); document.body.classList.add('picking');   // the words float over the dimmed room
     const optsOf = c => typeof c.opts === 'function' ? c.opts(v) : c.opts;
     const draw = () => {
       cols.forEach(c => { const o = optsOf(c); if (v[c.key] && !o.includes(v[c.key])) v[c.key] = c.auto ? o[0] : null; if (c.auto && !v[c.key]) v[c.key] = o[0]; });
       const ready = cols.every(c => v[c.key]);
       const keep = panel.querySelector('.slots')?.scrollTop;
       panel.innerHTML = `${prompt ? `<p class="line n">${prompt}</p>` : ''}<div class="sent">${cols.map(c => `<div class="c-${c.kind}"><div class="slot ${v[c.key] ? 'full' : ''}" data-slot="${c.key}">${esc(v[c.key] || '?')}</div></div>`).join('')}</div>${note ? `<p class="hint">${note(v) || '&nbsp;'}</p>` : ''}<div class="ch"><button class="b go" id="go" ${ready ? '' : 'disabled'}>${typeof go === 'function' ? go(v) : go}</button></div><div class="slots" style="--n:${cols.length};${tpl ? `grid-template-columns:${tpl}` : ''}">${cols.map(c => `<div class="col c-${c.kind}"><h3>${c.label}</h3><div class="opts">${optsOf(c).map(o => `<button class="opt ${o === v[c.key] ? 'on' : ''}" data-key="${c.key}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>${extra || ''}`;
-      panel.querySelector('#go').onclick = () => { sfx('card', .4); res(v); };
+      panel.querySelector('#go').onclick = () => { sfx('card', .4); document.body.classList.remove('picking'); res(v); };
       const f = panel.querySelector('#own'); if (f) f.onsubmit = e => { e.preventDefault(); const w = panel.querySelector('#ownw').value.trim().toUpperCase().slice(0, 24); if (w) { extraAdd(w); set(cols[cols.length - 1].key, w); } };
     };
     const extraAdd = w => { const c = cols[cols.length - 1]; if (Array.isArray(c.opts) && !c.opts.includes(w)) c.opts.push(w); };
     const set = (k, o) => { v[k] = o; sfx('card', .4); blip('you'); draw(); };
     slots.set = set; draw();
-    if (window.__auto) { for (const c of cols) set(c.key, pickOne(optsOf(c))); cols.forEach(c => { if (!optsOf(c).includes(v[c.key])) v[c.key] = pickOne(optsOf(c)); }); draw(); shot('slots').then(() => res(v)); }
+    if (window.__auto) { for (const c of cols) set(c.key, pickOne(optsOf(c))); cols.forEach(c => { if (!optsOf(c).includes(v[c.key])) v[c.key] = pickOne(optsOf(c)); }); draw(); shot('slots').then(() => { document.body.classList.remove('picking'); res(v); }); }
   });
 }
 // tap a word to place it, or drag it up into its slot
@@ -341,7 +407,7 @@ document.addEventListener('click', e => { if (skip) { skip = false; return; } co
 
 const cardEl = $('#card');
 async function card(title, sub, ms = 2400, thin = false) {
-  cardEl.className = thin ? 'on thin' : 'on'; cardEl.innerHTML = `<div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`; panel.innerHTML = '';
+  speaker('n'); cardEl.className = thin ? 'on thin' : 'on'; cardEl.innerHTML = `<div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>`; panel.innerHTML = '';
   await wait(ms); cardEl.className = thin ? 'thin' : ''; await wait(900);
 }
 async function fade(on) { cardEl.innerHTML = ''; cardEl.className = on ? 'on' : ''; await wait(950); }
