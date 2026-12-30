@@ -110,7 +110,7 @@ function drawActor(a) {
   const base = a.who + (a.cake && a.pose !== 'sit' ? '_cake' : '');
   const name = a.pose === 'walk' ? `${base}_walk${(a.dist / f.step | 0) % f.nwalk}` : a.pose === 'sit' ? `${a.who}_sit` : `${base}_idle`;
   const fr = f.frames[name]; if (!fr) return;
-  ctx.save(); ctx.globalAlpha = .28 * (a.alpha ?? 1); ctx.fillStyle = '#15132a';
+  ctx.save(); ctx.globalAlpha = .28 * (a.alpha ?? 1); ctx.fillStyle = PAL('shade');
   ctx.beginPath(); ctx.ellipse(a.x, (a.sitY ? Math.min(feet, y) : feet) + 3, 40, 8, 0, 0, 7); ctx.fill(); ctx.restore();
   ctx.save(); ctx.globalAlpha = a.alpha ?? 1;
   if (f.neck[name]) drawScarf(a, f.neck[name], y);
@@ -158,13 +158,14 @@ function tileSprite(word, kind, size) {   // drawn once so the letters can drift
   const R = 3, c = document.createElement('canvas'), x = c.getContext('2d'), font = `800 ${size}px Figtree, sans-serif`;
   x.font = font; const w = Math.ceil(x.measureText(word).width + 16), [bg, fg] = TILE[kind];
   c.width = (w + 4) * R; c.height = 34 * R; x.scale(R, R); x.translate(w / 2 + 2, 16);
-  x.fillStyle = 'rgba(20,18,36,.35)'; x.fillRect(-w / 2 + 1, -11, w, 27);
+  x.fillStyle = `rgba(${PAL('veil')},.35)`; x.fillRect(-w / 2 + 1, -11, w, 27);
   x.fillStyle = bg; x.beginPath(); x.roundRect(-w / 2, -13, w, 26, kind === 'who' ? 13 : kind === 'verb' ? 3 : [3, 10, 3, 10]); x.fill();
   x.font = font; x.textBaseline = 'middle'; x.textAlign = 'center'; x.fillStyle = fg; x.fillText(word, 0, 1);
   return TC[key] = { c, w };
 }
 document.fonts?.ready.then(() => { for (const k in TC) delete TC[k]; });
-const TILE = { who: ['#2f6f78', '#fff'], verb: ['#8a4a5c', '#fff'], what: ['#e3a23a', '#1c1a2e'] };
+const PAL = k => PAL[k] ??= getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();   // colors come from assets/palette.css
+const TILE = { get who() { return [PAL('who'), '#fff']; }, get verb() { return [PAL('verb'), '#fff']; }, get what() { return [PAL('what'), PAL('night')]; } };
 function drawTiles() {
   for (const t of G.tiles) {
     const k = clamp(.95 / sc, 1, 1.8); ctx.save(); ctx.translate(t.x, t.y); ctx.scale(k, k); ctx.translate(-t.x, -t.y);
@@ -189,7 +190,7 @@ function drawHot() {
   ctx.save(); ctx.font = `700 ${fs}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const pill = (text, x, y, hot, h) => {
     const w = ctx.measureText(text).width + 24 * k, hh = 30 * k;
-    ctx.fillStyle = hot ? 'rgba(28,26,46,.96)' : 'rgba(28,26,46,.8)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y - hh / 2, w, hh, hh / 2); ctx.fill();
+    ctx.fillStyle = `rgba(${PAL('chip')},${hot ? .96 : .8})`; ctx.beginPath(); ctx.roundRect(x - w / 2, y - hh / 2, w, hh, hh / 2); ctx.fill();
     if (hot) { ctx.strokeStyle = '#f0c070'; ctx.lineWidth = 2 * k; ctx.stroke(); }
     ctx.fillStyle = hot ? '#fff' : '#f6eddc'; ctx.fillText(text, x, y + 1);
     if (h) G.labels.push({ h, x0: x - w / 2, y0: y - hh / 2, x1: x + w / 2, y1: y + hh / 2 });
@@ -206,12 +207,12 @@ function drawHot() {
     const ph = (G.t * .75 + h.x * .013) % 1, on = h === near;
     glow(h.x, h.y, 46, 'rgba(255,214,130,1)', on ? .7 : .4);
     ctx.strokeStyle = `rgba(255,214,130,${(1 - ph) * .9})`; ctx.lineWidth = 2.5 * k; ctx.beginPath(); ctx.arc(h.x, h.y, (9 + ph * 24) * k, 0, 7); ctx.stroke();
-    ctx.fillStyle = 'rgba(28,26,46,.88)'; ctx.beginPath(); ctx.arc(h.x, h.y, (on ? 11 : 9) * k, 0, 7); ctx.fill();
+    ctx.fillStyle = `rgba(${PAL('chip')},.88)`; ctx.beginPath(); ctx.arc(h.x, h.y, (on ? 11 : 9) * k, 0, 7); ctx.fill();
     ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.arc(h.x, h.y, (on ? 6.5 : 5) * k, 0, 7); ctx.fill();
     const x = clamp(h.x, L + w / 2 + 8, R - w / 2 - 8); let y = h.y - 22 * k - 20;
     while (placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2 + 6 && Math.abs(p.y - y) < 32 * k)) y -= 34 * k;
     placed.push({ x, y, w }); pill(h.label, x, y, on, h);
-    if (on && !COARSE) { ctx.font = `700 ${12 * k}px Figtree, sans-serif`; ctx.fillStyle = 'rgba(28,26,46,.8)'; const sw = ctx.measureText('press Space').width + 16 * k; ctx.beginPath(); ctx.roundRect(h.x - sw / 2, h.y + 16 * k, sw, 22 * k, 11 * k); ctx.fill(); ctx.fillStyle = '#f0c070'; ctx.fillText('press Space', h.x, h.y + 27 * k + 1); ctx.font = `700 ${fs}px Figtree, sans-serif`; }
+    if (on && !COARSE) { ctx.font = `700 ${12 * k}px Figtree, sans-serif`; ctx.fillStyle = `rgba(${PAL('chip')},.8)`; const sw = ctx.measureText('press Space').width + 16 * k; ctx.beginPath(); ctx.roundRect(h.x - sw / 2, h.y + 16 * k, sw, 22 * k, 11 * k); ctx.fill(); ctx.fillStyle = '#f0c070'; ctx.fillText('press Space', h.x, h.y + 27 * k + 1); ctx.font = `700 ${fs}px Figtree, sans-serif`; }
   }
   ctx.restore();
 }
@@ -226,7 +227,7 @@ function drawHouse() {
   const H = G.world.HOUSE, [x0, y0, x1, y1] = H.window, par = (G.cam + vw / 2 - (x0 + x1) / 2) * .05;
   const pane = (n, al) => { if (al <= 0) return; ctx.globalAlpha = al; ctx.drawImage(G.img[n], 260, 120, 260, 200, H.door[0] - 10, H.door[2], H.door[1] - H.door[0] + 20, 140); ctx.globalAlpha = 1; };
   pane(G.sky.a, 1); pane(G.sky.b, G.sky.k);
-  ctx.fillStyle = '#6f86a8'; ctx.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
+  ctx.fillStyle = PAL('skyfill'); ctx.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
   const sky = (n, al) => { if (al <= 0) return; ctx.globalAlpha = al; ctx.drawImage(G.img[n], x0 - 70 + par, y0 - 46, x1 - x0 + 140, y1 - y0 + 92); ctx.globalAlpha = 1; };
   sky(G.sky.a, 1); sky(G.sky.b, G.sky.k);
   ctx.drawImage(G.img.house, 0, 0);
@@ -246,7 +247,7 @@ function drawHouse() {
     flame(h, wd, '#ffcf7a'); flame(h * .55, wd * .5, '#fff4d0');
   }
   const [kx, ky] = H.clock, m = G.clock[1] + (G.clock[2] || 0), hr = (G.clock[0] % 12 + m / 60) * Math.PI / 6, mn = m * Math.PI / 30;
-  ctx.strokeStyle = '#3a3050'; ctx.lineCap = 'round';
+  ctx.strokeStyle = PAL('plum2'); ctx.lineCap = 'round';
   ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.sin(hr) * 13, ky - Math.cos(hr) * 13); ctx.stroke();
   ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.sin(mn) * 20, ky - Math.cos(mn) * 20); ctx.stroke();
   drawTiles();
@@ -280,12 +281,12 @@ function frame(ts) {
   const dt = Math.min(.05, (ts - (G.last || ts)) / 1000) * (FAST || window.__auto ? 6 : 1); G.last = ts; G.t += dt; G.dt = dt;
   update(dt);
   const s = SCN[G.scene];
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0f0e1c'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = PAL('stage'); ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.setTransform(sc * dpr, 0, 0, sc * dpr, -G.cam * sc * dpr, 0);
   ctx.imageSmoothingQuality = 'low';   // the paintings are soft already; 'high' costs frames
   if (G.scene === 'house') drawHouse(); else drawStreet();
   ctx.drawImage(G.img[s.fg], -G.cam * (G.world.FG - 1), 0);
-  if (G.tint > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(74,86,140,${G.tint})`; ctx.fillRect(G.cam - 10, 0, vw + 20, 720); ctx.restore(); }
+  if (G.tint > 0) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(${PAL('nightmul')},${G.tint})`; ctx.fillRect(G.cam - 10, 0, vw + 20, 720); ctx.restore(); }
   drawHot();
   requestAnimationFrame(frame);
 }
@@ -317,7 +318,7 @@ function update(dt) {
   const kind = G.scene === 'house' ? 'dust' : 'leaf';
   if (G.parts.length < (kind === 'dust' ? 26 : 16)) G.parts.push(kind === 'dust'
     ? { kind, x: rnd(500, 1500), y: rnd(120, 560), vx: rnd(-4, 4), vy: rnd(-5, 2), s: rnd(.8, 2), a: rnd(.1, .3), r: 0, vr: 0, col: '#fff3d0', life: rnd(6, 14) }
-    : { kind, x: G.cam + rnd(0, vw + 300), y: rnd(-40, 300), vx: rnd(-60, -20), vy: rnd(18, 46), s: rnd(4, 7), a: rnd(.5, .9), r: rnd(0, 6), vr: rnd(-2, 2), col: pickOne(['#c98a2c', '#b5533c', '#8c6a3a']), life: rnd(8, 16) });
+    : { kind, x: G.cam + rnd(0, vw + 300), y: rnd(-40, 300), vx: rnd(-60, -20), vy: rnd(18, 46), s: rnd(4, 7), a: rnd(.5, .9), r: rnd(0, 6), vr: rnd(-2, 2), col: pickOne(PAL('leaves').split(',')), life: rnd(8, 16) });
   G.parts = G.parts.filter(p => p.kind === kind && (p.life -= dt) > 0 && p.y < 700);
   for (const p of G.parts) { p.x += (p.vx + Math.sin(G.t * 1.7 + p.s * 9) * 14) * dt; p.y += p.vy * dt; p.r += p.vr * dt; }
 }
